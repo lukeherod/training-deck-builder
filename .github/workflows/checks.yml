@@ -1,0 +1,22 @@
+name: Checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml python-pptx
+      - name: Source files
+        working-directory: sources
+        run: |
+          python check.py | tee check.log
+          ! grep -E "unresolved \['|unknown id refs \['|missing \['|sections missing \['|required_facts off \['|client names \[|em [1-9]" check.log
+      - name: Deck builder
+        working-directory: templates
+        run: python test_build.py

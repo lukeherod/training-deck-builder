@@ -1,0 +1,13 @@
+# Working history, kept outside the repository
+research/
+archive/
+
+# Built decks: rebuild from deck.json, or download from a release
+*.pptx
+~$*
+
+# Packs and caches
+*.zip
+__pycache__/
+templates/screenshots/
+Training Deck Builder Time Tracking.xlsx

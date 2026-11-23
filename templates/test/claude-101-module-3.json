@@ -1,0 +1,80 @@
+{
+  "source": "Module 3 of the shared 101 on Claude, facts from sources/claude/facts.md",
+  "slides": [
+    {"layout": "section", "label": "Module 3 / 2 exercises / 15 min", "headline": "The art of prompting",
+     "sub": "Better prompts in 2 parts: a framework, then the line for the job.",
+     "footer": "Module 3 / The art of prompting"},
+
+    {"layout": "content", "eyebrow": "The art of prompting", "header": "Quality prompts give you quality outputs",
+     "cards": [
+       {"title": "Frameworks", "body": "RCRO builds out the information Claude needs for a personalised result."},
+       {"title": "Get it to help you", "body": "Ask Claude to rewrite or improve your prompt, or to ask you questions first."},
+       {"title": "Reference files", "body": "Upload or link documents to ground outputs in your data."},
+       {"title": "Constraints", "body": "What to use, what to avoid, how to respond. Require evidence and flag gaps."}],
+     "takeaway": "Prompting is a conversation, not a transaction.",
+     "footer": "Module 3 / The art of prompting",
+     "notes": "Transactional vs conversational. This skill is called prompt engineering: the shift to a new dynamic."},
+
+    {"layout": "content", "eyebrow": "The art of prompting", "header": "RCRO: the base for every prompt",
+     "cards": [
+       {"number": "R", "title": "Role", "body": "Who do you want the LLM to be?"},
+       {"number": "C", "title": "Context", "body": "Why are you asking?"},
+       {"number": "R", "title": "Request", "body": "What do you want?"},
+       {"number": "O", "title": "Output", "body": "What should it look like?"}],
+     "takeaway": "Every prompt starts with RCRO, then adds one line for the job.",
+     "footer": "Module 3 / The art of prompting",
+     "notes": "Client example slot: a worked RCRO prompt in the client's world."},
+
+    {"layout": "prompt", "eyebrow": "The art of prompting", "header": "The RCRO template",
+     "label": "Prompt / rcro-template",
+     "prompt": "Role: You are an expert ...\nContext: I am a ... This is my context ... I am trying to ...\nRequest: You need to ...\nOutput: Provide me a list, table, ranking, prioritised by ... (summary, bullet points etc.)",
+     "takeaway": "Fill each line in for your own work before you send it.",
+     "footer": "Module 3 / The art of prompting"},
+
+    {"layout": "prompt", "eyebrow": "The art of prompting", "header": "Get it to help you write the prompt",
+     "label": "Prompt / prompt-feedback",
+     "prompt": "Based on what you know about me, how could I have improved my original prompt to give me a better outcome?",
+     "takeaway": "Use this after any conversation that went badly.",
+     "footer": "Module 3 / The art of prompting"},
+
+    {"layout": "table", "eyebrow": "Part 2", "header": "Match the prompt to the job",
+     "columns": ["Job", "What it does", "Line to add"], "widths": [1.2, 4, 5],
+     "rows": [["Restrict", "Keep Claude to your source and nothing else", "Only use this report. If it's missing, write NOT STATED."],
+              ["Write", "Draft or rewrite in your house voice", "Here are 2 paragraphs from past reports. Match their style."],
+              ["Check", "Stress-test a draft before it goes out", "Act as a senior reviewer. Quote every line you'd question."],
+              ["Think", "Work through a problem that isn't clear yet", "Ask me questions one at a time before you answer."]],
+     "footer": "Module 3 / The art of prompting",
+     "notes": "Generic lines. Client example slot for the wording and the 'use it for' examples."},
+
+    {"layout": "timer", "eyebrow": "Activity / 10 min", "header": "Prompt for your own job",
+     "time": "10:00",
+     "tasks": ["Pick one task from your week", "Name the job: Restrict, Write, Check or Think", "Write it with RCRO and add the line"],
+     "footer": "Module 3 / 10 min",
+     "notes": "Look for: how is the answer different from your one-line version? No task to hand: try Restrict on the sample report."},
+
+    {"layout": "content", "eyebrow": "The art of prompting", "header": "Where did that answer come from?",
+     "cards": [
+       {"title": "Training", "body": "Rebuilt from memory, not looked up. Fails as out of date or made up. Fix: give it the source."},
+       {"title": "Your sources", "body": "Files, pasted text, connectors, search. Fails as missing or misread. Fix: ask it to cite."},
+       {"title": "Inference", "body": "Claude joining the two. Fails as quiet gaps or leaps. Fix: ask what it inferred."}],
+     "takeaway": "A plausible answer is not the same as a checked answer.",
+     "footer": "Module 3 / The art of prompting"},
+
+    {"layout": "content", "eyebrow": "Accuracy guardrails", "header": "Add a strict instruction",
+     "cards": [
+       {"title": "Limit the sources", "body": "Only use information explicitly stated in the provided text. Do not infer, assume, or add context beyond what is written."},
+       {"title": "Require evidence", "body": "For every claim you make, reference the exact phrase or section from the source material that supports it."},
+       {"title": "Flag gaps", "body": "If information is missing or unclear, write [NOT STATED] rather than making an assumption."}],
+     "takeaway": "Show an example of the output you want, then add the guardrail.",
+     "footer": "Module 3 / The art of prompting"},
+
+    {"layout": "content", "eyebrow": "The art of prompting", "header": "Your first prompt is the starting point",
+     "cards": [
+       {"title": "Shorter or simpler", "body": "\"Make it shorter, keep only the key points.\""},
+       {"title": "Change the format", "body": "\"Now put this into a table.\""},
+       {"title": "Go deeper", "body": "\"What are 3 risks with this approach?\""}],
+     "takeaway": "One topic per chat; keep reusable context in a project.",
+     "footer": "Module 3 / The art of prompting",
+     "notes": "Chat best practice uses {{facts.name.saved_workspace}}, resolved from sources/claude/facts.md to 'Projects'."}
+  ]
+}

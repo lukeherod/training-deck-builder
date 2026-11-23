@@ -1,0 +1,34 @@
+name: Weekly update check
+on:
+  schedule:
+    - cron: "0 22 * * 0"   # Monday 09:00 in Sydney (daylight saving time)
+  workflow_dispatch:
+    inputs:
+      days:
+        description: Days of release notes to read
+        default: "7"
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  update-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+      - run: python sources/update_check.py --days "${{ inputs.days || '7' }}"
+      - uses: peter-evans/create-pull-request@v7
+        with:
+          branch: update-check
+          add-paths: updates/*.md
+          commit-message: Weekly update check
+          title: Weekly update check
+          body: |
+            Release-note entries from the last week that name a feature or menu item the course teaches. The full list is in `updates/`.
+
+            For each entry: confirm on screen, then edit the fact in this pull request (value, `source`, `checked`, change-log line), or note that nothing changed. ChatGPT is read in a browser.
+
+            The training lead reviews and merges.

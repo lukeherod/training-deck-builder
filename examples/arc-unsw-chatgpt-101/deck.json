@@ -1,0 +1,2200 @@
+{
+ "source": "sources/_template/101.md (updated 19/11/2026) for ChatGPT, with Arc@UNSW client examples from examples/arc-unsw-chatgpt-101/client.md.",
+ "facts": "../../sources/chatgpt/facts.md",
+ "slides": [
+  {
+   "layout": "title",
+   "headline": "AI Upskilling for Arc@UNSW",
+   "sub": "{{facts.name.platform}} AI 101 Foundations",
+   "meta": "26/10/2026 / UNSW Sydney / Half day",
+   "notes": "Half day, 6 modules, a short break after Module 4 (Arc format). Participant numbers and trainer names are not in the sources: take them from the SOW. No approved Arc logo file yet."
+  },
+  {
+   "layout": "content",
+   "eyebrow": "Introduction",
+   "header": "A little bit about AIRE",
+   "cards": [
+    {
+     "title": "Our goal",
+     "body": "Teams 30 to 40% more productive within 30 days."
+    },
+    {
+     "title": "Your platform",
+     "body": "We train your team on the platform you chose: {{facts.name.platform}}."
+    },
+    {
+     "title": "Your trainers",
+     "body": "[Trainer names, roles and photos]"
+    }
+   ],
+   "takeaway": "Today is hands on: laptops open, workbook open.",
+   "footer": "Introduction"
+  },
+  {
+   "layout": "content",
+   "eyebrow": "Introduction",
+   "header": "More than the skills, we teach control",
+   "cards": [
+    {
+     "title": "Conductors",
+     "body": "We direct the work and decide what good looks like."
+    },
+    {
+     "title": "Teachers",
+     "body": "We give AI the context and examples it needs."
+    },
+    {
+     "title": "Validators",
+     "body": "We check every output before anyone relies on it."
+    }
+   ],
+   "takeaway": "AI isn't replacing humans. It's demanding better ones.",
+   "footer": "Introduction",
+   "notes": "We drive. We are in control. Talk track: Today is about control, not tricks. You will leave able to set the tool up, steer it and check what it gives you."
+  },
+  {
+   "layout": "content",
+   "eyebrow": "Introduction",
+   "header": "How AI feels right now",
+   "cards": [
+    {
+     "title": "Excitement",
+     "body": "The opportunity is real, and everyone can see it."
+    },
+    {
+     "title": "Pressure",
+     "body": "Boards and CEOs want results now."
+    },
+    {
+     "title": "Anxiety",
+     "body": "The fear of falling behind."
+    }
+   ],
+   "takeaway": "Together they drive ready, fire, aim. Everyone feels behind, including the people ahead.",
+   "footer": "Introduction"
+  },
+  {
+   "layout": "stat",
+   "eyebrow": "Introduction",
+   "header": "What we're seeing in our sessions",
+   "stats": [
+    {
+     "figure": "30%",
+     "label": "Little to no use of AI tools"
+    },
+    {
+     "figure": "50%",
+     "label": "A free personal account as a search tool",
+     "risk": true
+    },
+    {
+     "figure": "15%",
+     "label": "Paid account, agents and projects"
+    },
+    {
+     "figure": "5%",
+     "label": "The tool inside a connected system"
+    }
+   ],
+   "takeaway": "If you feel behind, you are in the majority. Today moves you past the 50%.",
+   "source": "AIRE, observations from our own training sessions, 2026",
+   "footer": "Introduction",
+   "notes": "AI adoption is fragmented: enterprise software with a bolt-on model on one side, stand-alone AI platforms such as ChatGPT on the other. Talk track: most teams we meet sit in the 50% using a personal account as a search engine, and today moves you past that."
+  },
+  {
+   "layout": "content",
+   "eyebrow": "Introduction",
+   "header": "Is {{facts.name.platform}} safe for our work?",
+   "cards": [
+    {
+     "title": "Not used for training",
+     "body": "{{facts.data.training_use}}"
+    },
+    {
+     "title": "What apps can see",
+     "body": "{{facts.connectors.visibility}}"
+    },
+    {
+     "title": "A personal account",
+     "body": "Arc work on a personal account. Free and Plus chats may train models unless switched off."
+    },
+    {
+     "title": "Students and staff",
+     "body": "No personal details about students or staff in chats, projects or memory."
+    }
+   ],
+   "takeaway": "Use your work account, and Public and Internal information only.",
+   "footer": "Introduction",
+   "notes": "Talk track: the business account is the safe one. The risk is the personal account on your phone, so keep work inside the work account. Sources: openai.com/business-data, checked 16/11/2026 (facts.md data.training_use and its note on Free and Plus). The students and staff rule is the Arc deck's own (26/10/2026)."
+  },
+  {
+   "layout": "table",
+   "eyebrow": "Introduction",
+   "header": "What we'll cover",
+   "columns": [
+    "Module",
+    "Topic",
+    "You leave able to"
+   ],
+   "widths": [
+    1.2,
+    3.5,
+    6
+   ],
+   "rows": [
+    [
+     "1",
+     "Personalising {{facts.name.platform}}",
+     "Set {{facts.name.platform}} up to work your way"
+    ],
+    [
+     "2",
+     "Platform tour",
+     "Find every control, and use it beside your apps"
+    ],
+    [
+     "3",
+     "The art of prompting",
+     "Write prompts that land first time"
+    ],
+    [
+     "4",
+     "Deep research",
+     "Run a cited report with {{facts.name.long_research}}"
+    ],
+    [
+     "5",
+     "Saved workspaces",
+     "Keep each workstream in one place"
+    ],
+    [
+     "6",
+     "Reusable instructions and personal agents",
+     "Save a task once, and hand jobs to {{facts.name.hand_off}}"
+    ]
+   ],
+   "footer": "Introduction"
+  },
+  {
+   "layout": "content",
+   "eyebrow": "Introduction",
+   "header": "Before you start",
+   "cards": [
+    {
+     "title": "Work account",
+     "body": "Use your work {{facts.name.platform}} account, not a personal one."
+    },
+    {
+     "title": "Public and Internal only",
+     "body": "Nothing above Internal goes into chats, projects or memory."
+    },
+    {
+     "title": "Check every output",
+     "body": "{{facts.name.platform}} prepares, you decide."
+    },
+    {
+     "title": "Fill the brackets",
+     "body": "Replace anything in [square brackets] before you send a prompt."
+    }
+   ],
+   "takeaway": "Open a few {{facts.name.platform}} tabs: separate tabs, separate tasks.",
+   "footer": "Introduction"
+  },
+  {
+   "layout": "content",
+   "eyebrow": "Introduction",
+   "header": "A reminder before we start",
+   "cards": [
+    {
+     "title": "Be open to challenges",
+     "body": "This is a new digital skill set."
+    },
+    {
+     "title": "Be patient",
+     "body": "We all learn at different paces."
+    },
+    {
+     "title": "Be ambitious",
+     "body": "Bring real Arc work to every exercise."
+    }
+   ],
+   "takeaway": "Laptops open, workbook open. Every prompt is in it, ready to copy.",
+   "footer": "Introduction",
+   "notes": "Talk track: this is hands-on. Copy prompts from the workbook rather than typing them, and replace every square bracket before you press send."
+  },
+  {
+   "layout": "section",
+   "label": "Module 1 / 1 exercise / 10 min",
+   "headline": "Personalising {{facts.name.platform}}",
+   "sub": "{{facts.name.platform}} works better when it knows who you are and how you work.",
+   "footer": "Module 1 / Personalising {{facts.name.platform}}"
+  },
+  {
+   "layout": "content",
+   "eyebrow": "Personalising {{facts.name.platform}}",
+   "header": "Context is the foundation for intelligence",
+   "cards": [
+    {
+     "title": "Who am I as a user",
+     "body": "Preferences, goals, communication style and habits."
+    },
+    {
+     "title": "What is my role",
+     "body": "Responsibilities, objectives, priorities and decision scope."
+    },
+    {
+     "title": "What is the business",
+     "body": "Arc: structure, processes, services and strategic goals."
+    },
+    {
+     "title": "What is the industry",
+     "body": "Higher education and student life: regulations, trends, language."
+    }
+   ],
+   "takeaway": "With all 4 set, every conversation starts with better context.",
+   "footer": "Module 1 / Personalising {{facts.name.platform}}",
+   "notes": "Talk track: most people give the tool none of these layers, then wonder why the answer is generic. Today we set the first 2 for you; Arc can set the rest once for everyone in organisation-wide settings."
+  },
+  {
+   "layout": "content",
+   "eyebrow": "Personalising {{facts.name.platform}}",
+   "header": "Context comes from 3 places",
+   "cards": [
+    {
+     "title": "Memory",
+     "body": "What it builds up over time."
+    },
+    {
+     "title": "Custom instructions",
+     "body": "What you tell it once."
+    },
+    {
+     "title": "Your prompt",
+     "body": "What you give it each time."
+    }
+   ],
+   "takeaway": "Most people only use the third. Set the first 2 and every prompt starts from a better place.",
+   "footer": "Module 1 / Personalising {{facts.name.platform}}"
+  },
+  {
+   "layout": "steps",
+   "eyebrow": "Personalising {{facts.name.platform}}",
+   "header": "Have {{facts.name.platform}} interview you",
+   "steps": [
+    {
+     "title": "Run the interview",
+     "body": "Paste the prompt into a new chat. It asks up to 10 questions, one at a time."
+    },
+    {
+     "title": "Answer honestly",
+     "body": "Pick an option or write your own. Each question adapts to your last answer."
+    },
+    {
+     "title": "Review the draft",
+     "body": "It writes 250 to 350 words of instructions. Ask for one revision."
+    },
+    {
+     "title": "Paste and save",
+     "body": "Copy the code block into your custom instructions."
+    }
+   ],
+   "takeaway": "Reflective modelling: ask the tool to ask you the questions.",
+   "footer": "Module 1 / 10 min"
+  },
+  {
+   "layout": "prompt",
+   "eyebrow": "Personalising {{facts.name.platform}}",
+   "header": "The interview prompt",
+   "label": "Prompt / custom-instructions",
+   "prompt": "Help me create my custom instructions for {{facts.name.platform}} for work: a concise, durable, paste-ready set of account-wide instructions that help {{facts.name.platform}} work effectively with me across normal chats and any tasks or tools I have enabled.\n\nRULES\n- Ask a maximum of 10 questions in total, and fewer where possible.\n- Ask one question at a time. Each question covers one topic only.\n\n[... The full prompt is in your workbook.]",
+   "takeaway": "10 minutes. Answer quickly; you can edit the result afterwards.",
+   "footer": "Module 1 / 10 min",
+   "notes": "Talk track: this is reflective modelling: we ask the tool to ask us the questions. Answer honestly and quickly.",
+   "full_prompt": "Help me create my custom instructions for {{facts.name.platform}} for work: a concise, durable, paste-ready set of account-wide instructions that help {{facts.name.platform}} work effectively with me across normal chats and any tasks or tools I have enabled.\n\nInclude only information and preferences that stay useful across my work. No temporary project details, one-off workflows or specific client or colleague information.\n\nRULES\n- Ask a maximum of 10 questions in total, and fewer where possible.\n- Ask one question at a time. Each question covers one topic only.\n- Every question is multiple choice: 3-5 lettered options plus \"Other\". Allow multiple selections where it makes sense.\n- Adapt each question to my earlier answers. Never ask for something I have already confirmed.\n- Do not invent or assume details. If you are unsure, say so.\n- Do not ask about tools, connectors or agentic features unless I tell you I use them.\n\nSTEP 1: WHAT YOU KNOW ABOUT ME\nIf you have reliable knowledge of me from past conversations or memory, briefly summarise your understanding of my role, responsibilities, who I produce work for and my most frequent tasks. Then use up to 3 questions to confirm or correct it.\nIf you have no reliable knowledge of me, skip the summary and use up to 3 questions to establish those same 4 things.\n\nSTEP 2: FILL THE GAPS\nUse the remaining questions to cover, in this order of priority:\n1. My main goals when using {{facts.name.platform}}, and the tasks I most want help with\n2. Detail level, tone, formatting and writing style\n3. Language, spelling variant (for example UK, US or Australian English), units and date format\n4. How I want {{facts.name.platform}} to handle my ideas and decisions: challenge weak assumptions and suggest alternatives, or mainly do what I ask\n5. How proactive I want {{facts.name.platform}} to be, including when to ask before acting\n6. My common audiences\n7. My accuracy and human-review requirements\n8. Anything I want {{facts.name.platform}} to avoid\n9. Systems or sources of truth I rely on (only if I use connected tools)\n\nSTEP 3: WRITE MY INSTRUCTIONS\n# My role and context\n# Goals and priorities\n# How to work with me\n# Response and communication preferences\n# Tools and information sources\n# Accuracy and decision-making\n# Avoid\n\nOutput format:\n- Put the complete instructions in a single code block with no commentary inside it.\n- Keep them to 250-350 words, written as direct instructions to {{facts.name.platform}}, not a summary of the interview.\n- Do not repeat a preference in more than one section.\n- Separate confirmed facts from assumptions.\n- Always include this rule: ask before consequential actions such as sending, publishing, deleting, purchasing or materially changing external information, unless I have explicitly authorised it.\n- Include the challenge-or-execute rule only as I answered in question 4.\n- Omit the \"Tools and information sources\" heading if I use no connected tools.\n\nSTEP 4: REVIEW\nAfter the code block, ask what I would change and make one revision pass."
+  },
+  {
+   "layout": "walkthrough",
+   "eyebrow": "Custom instructions / Step 1 of 3",
+   "header": "Save your instructions",
+   "step": 1,
+   "instruction": "Open your settings",
+   "screenshot": "chatgpt/settings/step-1",
+   "note": "{{facts.path.settings}}.",
+   "footer": "Module 1 / Personalising {{facts.name.platform}}"
+  },
+  {
+   "layout": "walkthrough",
+   "eyebrow": "Custom instructions / Step 2 of 3",
+   "header": "Save your instructions",
+   "step": 2,
+   "instruction": "Open {{facts.path.custom_instructions}}",
+   "screenshot": "chatgpt/custom-instructions/step-1",
+   "note": "Enable customization must be on.",
+   "footer": "Module 1 / Personalising {{facts.name.platform}}",
+   "notes": "Mobile: {{facts.path.custom_instructions.alt}}."
+  },
+  {
+   "layout": "walkthrough",
+   "eyebrow": "Custom instructions / Step 3 of 3",
+   "header": "Save your instructions",
+   "step": 3,
+   "instruction": "Paste your instructions and save",
+   "screenshot": "chatgpt/custom-instructions/step-2",
+   "note": "Keep within {{facts.limit.custom_instructions.paid}} ({{facts.limit.custom_instructions.free_go}} on Free and Go).",
+   "footer": "Module 1 / Personalising {{facts.name.platform}}",
+   "notes": "ChatGPT platform note: custom instructions have a character limit. Changes apply straight away across all chats; start a new chat to see them."
+  },
+  {
+   "layout": "timer",
+   "eyebrow": "Activity / 10 min",
+   "header": "Have it interview you",
+   "time": "10:00",
+   "tasks": [
+    "Run the prompt in a new chat and answer each question",
+    "Read the result top to bottom and fix anything wrong",
+    "Paste it into custom instructions, save, start a new chat"
+   ],
+   "footer": "Module 1 / 10 min",
+   "notes": "Done when your instructions are saved and include the rule to ask before consequential actions."
+  },
+  {
+   "layout": "prompt",
+   "eyebrow": "Optional",
+   "header": "Add the accuracy rules",
+   "label": "Prompt / accuracy-rules",
+   "prompt": "When I give you documents or emails, use only that material unless I say otherwise. Tell me if you go beyond it.\nIf information is missing or unclear, write [NOT STATED] rather than guessing.\nWhen you summarise or extract from a source, say which email, file, page or clause each point came from.\nLabel anything that is your assumption, estimate or interpretation, so I can tell it apart from fact.\nNever invent names, dates, figures, fees, deadlines or attachments.\nIf an email chain has conflicting or updated instructions, use the latest one and flag the conflict.\nIf you're not confident in an answer, say so and tell me what I should check.",
+   "takeaway": "Each line is its own rule. Add the ones you want to the end of your instructions.",
+   "footer": "Module 1 / Personalising {{facts.name.platform}}"
+  },
+  {
+   "layout": "walkthrough",
+   "eyebrow": "Personalising {{facts.name.platform}}",
+   "header": "Memory: what {{facts.name.platform}} keeps between chats",
+   "step": 1,
+   "instruction": "Open {{facts.path.memory}}",
+   "screenshot": "chatgpt/memory/step-1",
+   "note": "Read, edit or delete what it saved. Rules that must always apply go in your instructions.",
+   "footer": "Module 1 / Personalising {{facts.name.platform}}",
+   "notes": "Talk track: memory is what it picks up; instructions are what you decide. Check your memory once a month and delete anything out of date."
+  },
+  {
+   "layout": "content",
+   "eyebrow": "Module 1 / Key learnings",
+   "header": "What you can do now",
+   "cards": [
+    {
+     "title": "Reflective modelling",
+     "body": "Ask the tool to ask you questions before it writes."
+    },
+    {
+     "title": "Personalise your settings",
+     "body": "Custom instructions apply to every chat."
+    },
+    {
+     "title": "Memory and instructions",
+     "body": "Memory is what it picks up. Instructions are what you decide."
+    }
+   ],
+   "takeaway": "You are here: module 1 of 6. Next, a tour of every control you need.",
+   "footer": "Module 1 / Personalising {{facts.name.platform}}"
+  },
+  {
+   "layout": "section",
+   "label": "Module 2 / 2 exercises / 15 min",
+   "headline": "Platform tour",
+   "sub": "The interface changes often. The controls you need stay the same.",
+   "footer": "Module 2 / Platform tour"
+  },
+  {
+   "layout": "walkthrough",
+   "eyebrow": "Platform tour",
+   "header": "The home screen",
+   "step": 1,
+   "instruction": "Find the chat box, the + menu and the sidebar",
+   "screenshot": "chatgpt/home/step-1",
+   "note": "Then find {{facts.name.saved_workspace}}, and where {{facts.name.things_it_makes}} live.",
+   "footer": "Module 2 / Platform tour",
+   "notes": "Talk track: whatever you see today will move within a month. Learn what each control is for, not where it sits.",
+   "tone": "cream"
+  },
+  {
+   "layout": "content",
+   "eyebrow": "Platform tour",
+   "header": "Models: pick the model for the job",
+   "cards": [
+    {
+     "title": "Everyday work",
+     "body": "{{facts.name.models.by_plan.paid}}."
+    },
+    {
+     "title": "Free and Go",
+     "body": "{{facts.name.models.by_plan.free}}."
+    },
+    {
+     "title": "Hard problems",
+     "body": "{{facts.name.models.by_plan.pro_reasoning}}, or a higher reasoning level."
+    },
+    {
+     "title": "In {{facts.name.hand_off}}",
+     "body": "{{facts.name.models.by_plan.work}}."
+    }
+   ],
+   "takeaway": "Start with the default. Step up only when the answer is not good enough.",
+   "footer": "Module 2 / Platform tour",
+   "notes": "Reasoning runs from Instant to Extra High: Instant for quick, simple tasks. Talk track: a bigger model is not always better: it is slower and uses more of your allowance. Check which models Arc's plan shows on screen before the session.",
+   "tone": "cream"
+  },
+  {
+   "layout": "walkthrough",
+   "eyebrow": "Platform tour",
+   "header": "Choose the model",
+   "step": 1,
+   "instruction": "Open the model picker in the chat",
+   "screenshot": "chatgpt/model-picker/step-1",
+   "note": "Pick the model, then the reasoning level.",
+   "footer": "Module 2 / Platform tour",
+   "tone": "cream"
+  },
+  {
+   "layout": "walkthrough",
+   "eyebrow": "Platform tour",
+   "header": "Can {{facts.name.platform}} create images?",
+   "step": 1,
+   "instruction": "Ask for an image in any chat",
+   "screenshot": "chatgpt/images/step-1",
+   "note": "{{facts.name.images}} creates and edits images, and GIFs.",
+   "footer": "Module 2 / Platform tour",
+   "notes": "Saved reference images can be used again as @name (release notes, 04/11/2026).",
+   "tone": "cream"
+  },
+  {
+   "layout": "table",
+   "eyebrow": "Platform tour",
+   "header": "Chat or {{facts.name.hand_off}}: talk it through or hand it over",
+   "columns": [
+    "",
+    "Chat",
+    "{{facts.name.hand_off}}"
+   ],
+   "widths": [
+    2,
+    4,
+    5
+   ],
+   "rows": [
+    [
+     "How it works",
+     "You ask, it answers, you refine",
+     "You describe what done looks like, it plans and does the steps"
+    ],
+    [
+     "Best for",
+     "Drafting, analysis, research reports, quick questions",
+     "Jobs with several steps across files, connected apps or websites"
+    ],
+    [
+     "When it runs",
+     "While you are in the conversation",
+     "It keeps going while you do something else"
+    ]
+   ],
+   "footer": "Module 2 / Platform tour",
+   "notes": "Rule of thumb: if you would hand it to a colleague with a folder and a deadline, use {{facts.name.hand_off}}. Still thinking it through? Stay in Chat. Talk track: hand-off is powerful and uses more of your allowance, and it can do too much. Start with low-stakes tasks and ask it to show you its plan first.",
+   "tone": "cream"
+  },
+  {
+   "layout": "walkthrough",
+   "eyebrow": "Platform tour",
+   "header": "Switch to {{facts.name.hand_off}}",
+   "step": 1,
+   "instruction": "{{facts.path.work}}",
+   "screenshot": "chatgpt/hand-off/step-1",
+   "note": "Start with a low-stakes task. Ask it to show you its plan first.",
+   "footer": "Module 2 / Platform tour",
+   "tone": "cream"
+  },
+  {
+   "layout": "content",
+   "eyebrow": "Platform tour",
+   "header": "Connect {{facts.name.platform}} to your tools",
+   "cards": [
+    {
+     "title": "What apps can see",
+     "body": "{{facts.connectors.visibility}}"
+    },
+    {
+     "title": "On now at Arc",
+     "body": "Outlook, Outlook Calendar and Teams."
+    },
+    {
+     "title": "Later",
+     "body": "The event registration system. Attach an export until a connection is decided."
+    }
+   ],
+   "takeaway": "A connector is not a back door: the permissions you have today still apply.",
+   "footer": "Module 2 / Platform tour",
+   "notes": "On screen they are called {{facts.name.connected_apps}}. They let {{facts.name.platform}} read your email, calendar, files and other systems, so you stop copying and pasting.",
+   "tone": "cream"
+  },
+  {
+   "layout": "walkthrough",
+   "eyebrow": "Platform tour",
+   "header": "Choose an app",
+   "step": 1,
+   "instruction": "Open the + menu and choose an app",
+   "screenshot": "chatgpt/connectors/step-1",
+   "note": "Or name the app in your prompt.",
+   "footer": "Module 2 / Platform tour",
+   "tone": "cream"
+  },
+  {
+   "layout": "content",
+   "eyebrow": "Platform tour",
+   "header": "Known limitations",
+   "cards": [
+    {
+     "title": "Old versions",
+     "body": "It may surface old drafts or outdated documents."
+    },
+    {
+     "title": "The wrong event",
+     "body": "It may ground on another event's or another team's files."
+    },
+    {
+     "title": "Check the grounding",
+     "body": "The right event, the right team and the latest version."
+    }
+   ],
+   "takeaway": "It sees everything you can open, so always check what it used.",
+   "footer": "Module 2 / Platform tour",
+   "tone": "cream"
+  },
+  {
+   "layout": "content",
+   "eyebrow": "Platform tour",
+   "header": "Use {{facts.name.platform}} beside your apps",
+   "cards": [
+    {
+     "title": "Today",
+     "body": "{{facts.name.in_apps}}."
+    },
+    {
+     "title": "Beside the file",
+     "body": "Keep the document, inbox or spreadsheet open and attach the file in the chat."
+    },
+    {
+     "title": "Arc's files",
+     "body": "A policy document, a registration export, a long stallholder email thread."
+    }
+   ],
+   "takeaway": "Start with a file you know well, so you can see what it gets right.",
+   "footer": "Module 2 / Platform tour",
+   "notes": "The template's in-app slide and its screenshots (chatgpt/in-apps/step-1 to step-3) do not fit ChatGPT: facts.md name.in_apps says there is no ChatGPT inside Word or Outlook on most business plans (unconfirmed). Confirm on screen in Arc's tenant before the session. Talk track: the fastest win is the file you already have open.",
+   "tone": "cream"
+  },
+  {
+   "layout": "prompt",
+   "eyebrow": "Platform tour",
+   "header": "Find your best prompts for each app",
+   "label": "Prompt / app-prompts",
+   "prompt": "Look across my recent chats and the apps you can reach to understand the work I actually do: the documents I write and re-write, the emails and threads I handle repeatedly, the meetings I prepare for and follow up on, the data I work with, and the decks I build.\nBased on that, and what you know about my role, responsibilities and goals, give me a summary of how I work in each app and 2 prompts each for the following: email, calendar, documents, slide decks and spreadsheets.",
+   "takeaway": "Works best once Outlook, Calendar and Teams are connected.",
+   "footer": "Module 2 / Platform tour",
+   "tone": "cream"
+  },
+  {
+   "layout": "prompt",
+   "eyebrow": "Platform tour",
+   "header": "Summarise a long email and draft a reply",
+   "label": "Prompt / email-thread-reply",
+   "prompt": "Summarise this thread in 5 bullet points: what the client is asking, any figures or dates, and what they need from us. Then draft a reply in my tone that answers each question. If I need to check something before replying, list it at the top. Don't send anything.",
+   "takeaway": "Arc: try it on a long stallholder thread. Nothing is sent.",
+   "footer": "Module 2 / Platform tour",
+   "tone": "cream"
+  },
+  {
+   "layout": "timer",
+   "eyebrow": "Activity / 10 min",
+   "header": "Use it beside an app",
+   "time": "10:00",
+   "tasks": [
+    "Open a file you are already working on",
+    "Attach it in the chat and ask for one useful change",
+    "Check every figure, date and name, then save the prompt"
+   ],
+   "footer": "Module 2 / 10 min",
+   "notes": "Done when you have one real output, checked, and the prompt saved for next time. Arc files: a policy document into a one-page brief (document-to-briefing); a registration export compared with last month (period-over-period); a stallholder thread (email-thread-reply). Use an approved file or a sanitised copy.",
+   "tone": "cream"
+  },
+  {
+   "layout": "timer",
+   "eyebrow": "Activity / 5 min",
+   "header": "Find the controls",
+   "time": "05:00",
+   "tasks": [
+    "Find the model picker and the switch to {{facts.name.hand_off}}",
+    "Find your settings, {{facts.name.saved_workspace}} and {{facts.name.long_research}}",
+    "Find the + in the chat bar: files, apps and tools"
+   ],
+   "footer": "Module 2 / 5 min",
+   "notes": "Checklist: the model picker; the switch between Chat and {{facts.name.hand_off}} ({{facts.path.work}}); your settings ({{facts.path.settings}}); {{facts.name.saved_workspace}} and {{facts.name.things_it_makes}} in the sidebar; the + in the chat bar, where you add files, apps and {{facts.name.reusable_instructions}}; {{facts.name.long_research}} ({{facts.path.deep_research}}). Done when every box is ticked.",
+   "tone": "cream"
+  },
+  {
+   "layout": "content",
+   "eyebrow": "Platform tour",
+   "header": "What is {{facts.name.platform}} {{facts.name.shared_space}}?",
+   "cards": [
+    {
+     "title": "A shared home",
+     "body": "Pages, files and team work in one place."
+    },
+    {
+     "title": "Edit together",
+     "body": "{{facts.name.things_it_makes}}, which your team edits together in real time."
+    },
+    {
+     "title": "Go test it",
+     "body": "A new feature with a promising future. Try it and share what you learn."
+    }
+   ],
+   "takeaway": "On Pro, Business and Enterprise. Your own projects stay separate.",
+   "footer": "Module 2 / Platform tour",
+   "notes": "ChatGPT platform note. Enterprise sharing is an opt-in preview; check Arc's plan on screen. Voice (GPT-Live) joins the tour after the older voice modes retire on 11/12/2026; this session is before that date, so it is left out.",
+   "tone": "cream"
+  },
+  {
+   "layout": "content",
+   "eyebrow": "Module 2 / Key learnings",
+   "header": "What you can do now",
+   "cards": [
+    {
+     "title": "The chat box",
+     "body": "Models, files, apps and skills all start at the + menu."
+    },
+    {
+     "title": "Chat and {{facts.name.hand_off}}",
+     "body": "Chat for thinking. {{facts.name.hand_off}} for doing."
+    },
+    {
+     "title": "Apps",
+     "body": "They see only what you can see."
+    },
+    {
+     "title": "Beside your apps",
+     "body": "Attach the file you already have open."
+    }
+   ],
+   "takeaway": "Every plan has a limit: a new chat per task, the right model and a short prompt make it go further.",
+   "footer": "Module 2 / Platform tour",
+   "tone": "cream"
+  },
+  {
+   "layout": "section",
+   "label": "Module 3 / 2 exercises / 15 min",
+   "headline": "The art of prompting",
+   "sub": "Better prompts in 2 parts: a framework, then the line for the job.",
+   "footer": "Module 3 / The art of prompting"
+  },
+  {
+   "layout": "content",
+   "eyebrow": "The art of prompting",
+   "header": "Transactional vs conversational",
+   "cards": [
+    {
+     "title": "Transactional",
+     "body": "\"How can I be more productive with AI?\""
+    },
+    {
+     "title": "Conversational",
+     "body": "A role, the context, a clear request and the output you want."
+    },
+    {
+     "title": "Prompt engineering",
+     "body": "The shift to a new dynamic: brief it like a new colleague."
+    }
+   ],
+   "takeaway": "Full context up front, fewer rounds to finish.",
+   "footer": "Module 3 / The art of prompting",
+   "notes": "Talk track: we all learned to search with 3 keywords. This tool works better the way you would brief a new colleague.",
+   "tone": "cream"
+  },
+  {
+   "layout": "content",
+   "eyebrow": "The art of prompting",
+   "header": "Quality prompts give you quality outputs",
+   "cards": [
+    {
+     "title": "Frameworks",
+     "body": "RCRO builds out the information {{facts.name.platform}} needs for a personalised result."
+    },
+    {
+     "title": "Get it to help you",
+     "body": "Ask it to rewrite or improve your prompt, or to ask you questions first."
+    },
+    {
+     "title": "Reference files",
+     "body": "Upload or link documents to ground outputs in your data."
+    },
+    {
+     "title": "Constraints",
+     "body": "What to use, what to avoid, how to respond. Require evidence and flag gaps."
+    }
+   ],
+   "takeaway": "Part 1: use a framework. Part 2: add one line for the job.",
+   "footer": "Module 3 / The art of prompting",
+   "tone": "cream"
+  },
+  {
+   "layout": "content",
+   "eyebrow": "The art of prompting",
+   "header": "RCRO: the base for every prompt",
+   "cards": [
+    {
+     "number": "R",
+     "title": "Role",
+     "body": "Who do you want it to be?"
+    },
+    {
+     "number": "C",
+     "title": "Context",
+     "body": "Why are you asking?"
+    },
+    {
+     "number": "R",
+     "title": "Request",
+     "body": "What do you want?"
+    },
+    {
+     "number": "O",
+     "title": "Output",
+     "body": "What should it look like?"
+    }
+   ],
+   "takeaway": "Every prompt starts with RCRO, then adds one line for the job.",
+   "footer": "Module 3 / The art of prompting",
+   "tone": "cream"
+  },
+  {
+   "layout": "prompt",
+   "eyebrow": "The art of prompting",
+   "header": "The RCRO template",
+   "label": "Prompt / rcro-template",
+   "prompt": "Role: You are an expert ...\nContext: I am a ... This is my context ... I am trying to ...\nRequest: You need to ...\nOutput: Provide me a list, table, ranking, prioritised by ... (summary, bullet points etc.)",
+   "takeaway": "Fill each line in for your own work before you send it.",
+   "footer": "Module 3 / The art of prompting",
+   "tone": "cream"
+  },
+  {
+   "layout": "prompt",
+   "eyebrow": "RCRO / Arc example",
+   "header": "One line, or a full RCRO prompt",
+   "label": "Prompt / rcro-client",
+   "prompt": "Role: You are an AI productivity coach for not-for-profit and service organisations.\nContext: I am a [role] at Arc@UNSW, the UNSW student organisation.\nRequest: Suggest 5 ways I could save time this week.\nOutput: For each, a one-line description, an example prompt, the stakeholders affected and one check before I use the output.",
+   "takeaway": "The one-line version: \"How can AI save me time this week?\" Which answer would you rather get?",
+   "footer": "Module 3 / The art of prompting",
+   "notes": "Client example slot (Arc deck, 26/10/2026). Talk track: read the 2 versions side by side and ask the room which answer they would rather get. The extra 30 seconds of typing is where the quality comes from. The Arc deck's 3 transactional asks by team: general, student services, events and comms.",
+   "tone": "cream"
+  },
+  {
+   "layout": "prompt",
+   "eyebrow": "The art of prompting",
+   "header": "Get it to critique your prompt",
+   "label": "Prompt / critique",
+   "prompt": "Rate my prompt out of 10 using RCRO, then rewrite it.",
+   "takeaway": "Use it on any prompt, before or after you run it.",
+   "footer": "Module 3 / The art of prompting",
+   "tone": "cream"
+  },
+  {
+   "layout": "prompt",
+   "eyebrow": "The art of prompting",
+   "header": "Get it to help you write the prompt",
+   "label": "Prompt / prompt-feedback",
+   "prompt": "Based on what you know about me, how could I have improved my original prompt to give me a better outcome?",
+   "takeaway": "Use this after any conversation that went badly.",
+   "footer": "Module 3 / The art of prompting",
+   "tone": "cream"
+  },
+  {
+   "layout": "table",
+   "eyebrow": "Part 2",
+   "header": "Match the prompt to the job",
+   "columns": [
+    "Job",
+    "What it does",
+    "Line to add",
+    "Use it for at Arc"
+   ],
+   "widths": [
+    1.2,
+    3,
+    4.4,
+    3
+   ],
+   "rows": [
+    [
+     "Restrict",
+     "Keep it to your source and nothing else",
+     "Only use this policy. If it's missing, write NOT STATED.",
+     "Policies, procedures, venue hire terms"
+    ],
+    [
+     "Write",
+     "Draft or rewrite in your house voice",
+     "Here are 2 past Arc event posts. Match their style.",
+     "Event comms, newsletters"
+    ],
+    [
+     "Check",
+     "Stress-test a draft before it goes out",
+     "Act as the policy owner. Quote every line you'd question.",
+     "Policy summaries, budget papers"
+    ],
+    [
+     "Think",
+     "Work through a problem that isn't clear yet",
+     "Ask me questions one at a time before you answer.",
+     "New events, tricky student situations"
+    ]
+   ],
+   "footer": "Module 3 / The art of prompting",
+   "notes": "Talk track: most work fits one of these 4. Restrict when the source is the truth, Write when the voice matters, Check before anything goes out, Think when you don't know the answer yet. Arc lines are an AIRE draft: the Arc deck has no part 2.",
+   "tone": "cream"
+  },
+  {
+   "layout": "timer",
+   "eyebrow": "Activity / 10 min",
+   "header": "Build your own RCRO prompt",
+   "time": "10:00",
+   "tasks": [
+    "Pick one task from your week",
+    "Name the job: Restrict, Write, Check or Think",
+    "Write it with RCRO, add the line, run both versions"
+   ],
+   "footer": "Module 3 / 10 min",
+   "notes": "Done when you can say how the RCRO answer differs from the one-line version.",
+   "tone": "cream"
+  },
+  {
+   "layout": "prompt",
+   "eyebrow": "No task to hand?",
+   "header": "Try Restrict on the sample report",
+   "label": "Prompt / restrict-sample",
+   "prompt": "Using only this report, what is the recommended crowd limit for the event? If anything needed isn't in the report, write NOT STATED. Flag up to 3 gaps that would change the recommendation.",
+   "takeaway": "Upload the sample Roundhouse O-Week event review to a new chat first.",
+   "footer": "Module 3 / 10 min",
+   "notes": "Client example slot: a fictional 2-page Roundhouse O-Week event review, made for the training (AIRE draft, still to write). Known answers: the crowd limit and 2 planted gaps.",
+   "tone": "cream"
+  },
+  {
+   "layout": "content",
+   "eyebrow": "The art of prompting",
+   "header": "Your first prompt is the starting point",
+   "cards": [
+    {
+     "title": "Shorter or simpler",
+     "body": "\"Make it shorter, keep only the key points.\" \"Write it for a non-technical audience.\""
+    },
+    {
+     "title": "Change the format",
+     "body": "\"Now put this into a table.\" \"Rewrite this as 3 bullet points for a slide.\""
+    },
+    {
+     "title": "Go deeper",
+     "body": "\"What are 3 risks with this approach?\" \"What am I missing about this situation?\""
+    }
+   ],
+   "takeaway": "{{facts.name.platform}} remembers the whole conversation: just tell it what to adjust.",
+   "footer": "Module 3 / The art of prompting",
+   "tone": "cream"
+  },
+  {
+   "layout": "content",
+   "eyebrow": "The art of prompting",
+   "header": "Long conversations reduce model performance",
+   "cards": [
+    {
+     "title": "Short inputs",
+     "body": "In published long-context tests, every model scores close to perfect."
+    },
+    {
+     "title": "Longer inputs",
+     "body": "Scores drop as the input grows. None is immune."
+    },
+    {
+     "title": "AIRE's rule of thumb",
+     "body": "One topic per chat, 5 to 10 exchanges, then start fresh."
+    }
+   ],
+   "takeaway": "Start fresh when the task is done, the topic shifts or quality drifts.",
+   "footer": "Module 3 / The art of prompting",
+   "notes": "A content slide, not a chart: the template names no test yet, so the figures stay as AIRE guidance. Talk track: Long chats quietly make the model worse. The habit to take away: new topic, new chat.",
+   "tone": "cream"
+  },
+  {
+   "layout": "content",
+   "eyebrow": "The art of prompting",
+   "header": "Where did that answer come from?",
+   "cards": [
+    {
+     "title": "Training",
+     "body": "Rebuilt from memory, not looked up. Fails as out of date or made up. Fix: give it the source."
+    },
+    {
+     "title": "Your sources",
+     "body": "Files, pasted text, apps, search. Fails as missing or misread. Fix: ask it to cite."
+    },
+    {
+     "title": "Inference",
+     "body": "The 2 combined; the joins are invisible. Fails as quiet gaps or leaps. Fix: ask what it inferred."
+    }
+   ],
+   "takeaway": "A plausible answer is not the same as a checked answer.",
+   "footer": "Module 3 / The art of prompting",
+   "tone": "cream"
+  },
+  {
+   "layout": "prompt",
+   "eyebrow": "Accuracy guardrails",
+   "header": "Add a strict instruction",
+   "label": "Prompt / guardrails-joined",
+   "prompt": "Only use information explicitly stated in the provided text. Do not infer, assume, or add context beyond what is written.\n\nFor every claim you make, reference the exact phrase or section from the source material that supports it.\n\nIf information is missing or unclear, write [NOT STATED] rather than making an assumption.",
+   "takeaway": "Show an example of the output you want, then add the guardrails.",
+   "footer": "Module 3 / The art of prompting",
+   "notes": "Talk track: no tool is 100% accurate. You are the validator, and these 3 lines make the checking fast because every claim points to its source.",
+   "tone": "cream"
+  },
+  {
+   "layout": "content",
+   "eyebrow": "The art of prompting",
+   "header": "Behaviour always on, evidence on demand",
+   "cards": [
+    {
+     "title": "Behaviour",
+     "body": "Custom instructions. The Module 1 accuracy rules run on every answer: set once, always on."
+    },
+    {
+     "title": "Evidence",
+     "body": "A saved prompt. Run it after the answer: it reports the sources used and any it could not reach."
+    },
+    {
+     "title": "Run the check for",
+     "body": "Policy reviews, risk analysis, budget papers, board papers and research reports."
+    },
+    {
+     "title": "Skip it for",
+     "body": "Brainstorming, event ideas, workshop design and social posts."
+    }
+   ],
+   "takeaway": "Start by saving the 3 guardrails as one reusable prompt.",
+   "footer": "Module 3 / The art of prompting",
+   "notes": "Talk track: behaviour stays on in the background. Evidence reporting comes on only when you ask for it.",
+   "tone": "cream"
+  },
+  {
+   "layout": "prompt",
+   "eyebrow": "The art of prompting",
+   "header": "Use our prompt booster",
+   "label": "Prompt / prompt-booster",
+   "prompt": "Based on what you know about me, can you rewrite my prompt to give me a better outcome?\n[INSERT PROMPT]",
+   "takeaway": "Arc's starting prompt: \"I have just started using AI. How do I improve my productivity with AI?\"",
+   "footer": "Module 3 / The art of prompting",
+   "tone": "cream"
+  },
+  {
+   "layout": "timer",
+   "eyebrow": "Activity / 5 min",
+   "header": "Boost, guard and refine",
+   "time": "05:00",
+   "tasks": [
+    "Run the booster on a prompt you wrote today",
+    "Add the 3 guardrails",
+    "Ask one refine question from the list"
+   ],
+   "footer": "Module 3 / 5 min",
+   "notes": "Done when you have one answer with every claim traced to a source or marked [NOT STATED].",
+   "tone": "cream"
+  },
+  {
+   "layout": "prompt",
+   "eyebrow": "Worked prompts for Arc",
+   "header": "Using an accuracy guardrail",
+   "label": "Prompt / accuracy-guardrail-review",
+   "prompt": "Review this [policy summary]. Separate what is stated in the source, what you are assuming and what you are inferring. Flag anything I should verify against the original [policy] or with the [policy owner] before I rely on it.",
+   "takeaway": "Advanced: \"Mark each finding as high or low confidence and tell me what evidence would change your answer.\"",
+   "footer": "Module 3 / The art of prompting",
+   "notes": "ChatGPT platform note: Arc's worked prompts. Use it when the cost of being confidently wrong is high.",
+   "tone": "cream"
+  },
+  {
+   "layout": "prompt",
+   "eyebrow": "Worked prompts for Arc",
+   "header": "Document-to-briefing",
+   "label": "Prompt / document-to-briefing",
+   "prompt": "Summarise this policy and procedure document into a one-page brief: key requirements, deadlines, stakeholders affected, anything that creates risk and the 3 actions I need to take this week.",
+   "takeaway": "Advanced: \"List the open questions I should take to the responsible team or policy owner before acting.\"",
+   "footer": "Module 3 / The art of prompting",
+   "notes": "Arc deck wording says \"three actions\"; written as a figure here under house style.",
+   "tone": "cream"
+  },
+  {
+   "layout": "prompt",
+   "eyebrow": "Worked prompts for Arc",
+   "header": "Period-over-period reporting",
+   "label": "Prompt / period-over-period",
+   "prompt": "Compare this month's figures to last month's. Summarise the key movements, flag anything outside the normal range and write the result as 3 bullet points for a management update.",
+   "takeaway": "Advanced: \"Draft the same summary at 2 levels: one line for the CEO and a detailed version for the team.\"",
+   "footer": "Module 3 / The art of prompting",
+   "notes": "Arc deck wording says \"three bullet points\" and \"two levels\"; written as figures here under house style.",
+   "tone": "cream"
+  },
+  {
+   "layout": "content",
+   "eyebrow": "The art of prompting",
+   "header": "Prompting in a nutshell",
+   "cards": [
+    {
+     "number": "1",
+     "title": "Structure: RCRO",
+     "body": "Role, context, request, output, so the answer is personalised, not generic."
+    },
+    {
+     "number": "2",
+     "title": "Sharpen your prompt",
+     "body": "\"Ask me any questions you need before you begin.\""
+    },
+    {
+     "number": "3",
+     "title": "Ground and constrain",
+     "body": "\"Only use the attached files. Cite each claim. Flag gaps.\""
+    },
+    {
+     "number": "4",
+     "title": "Keep chats contained",
+     "body": "One topic per chat, 5 to 10 exchanges. \"New topic? New chat.\""
+    }
+   ],
+   "takeaway": "4 habits that turn a basic ask into a useful answer.",
+   "footer": "Module 3 / The art of prompting",
+   "tone": "cream"
+  },
+  {
+   "layout": "content",
+   "eyebrow": "Module 3 / Key learnings",
+   "header": "What you can do now",
+   "cards": [
+    {
+     "title": "RCRO first",
+     "body": "Then the line for your job: Restrict, Write, Check or Think."
+    },
+    {
+     "title": "Ask for feedback",
+     "body": "Get it to critique and rewrite your prompt."
+    },
+    {
+     "title": "One topic per chat",
+     "body": "Start fresh when the topic shifts or quality drifts."
+    },
+    {
+     "title": "Guardrails",
+     "body": "Limit the sources, require evidence, flag gaps."
+    }
+   ],
+   "takeaway": "Next: one prompt, hundreds of sources.",
+   "footer": "Module 3 / The art of prompting",
+   "tone": "cream"
+  },
+  {
+   "layout": "section",
+   "label": "Module 4 / 1 exercise / 15 min",
+   "headline": "Deep research",
+   "sub": "One prompt, many sources, one report with every claim cited.",
+   "footer": "Module 4 / Deep research"
+  },
+  {
+   "layout": "content",
+   "eyebrow": "Deep research",
+   "header": "A turbo-charged research tool",
+   "cards": [
+    {
+     "title": "Speed",
+     "body": "Market scans and literature reviews in 5 to 15 minutes."
+    },
+    {
+     "title": "Breadth",
+     "body": "Hundreds of sources at once."
+    },
+    {
+     "title": "Citations",
+     "body": "Every claim links to its source."
+    },
+    {
+     "title": "Always verify",
+     "body": "Reports can still be wrong, so spot-check the citations."
+    }
+   ],
+   "takeaway": "On screen it's called {{facts.name.long_research}}: {{facts.path.deep_research}}.",
+   "footer": "Module 4 / Deep research",
+   "notes": "How we use it: competitor analysis, industry research, insights and statistics for workshops. Talk track: this is for going deep, not for quick facts. Use it when the answer is worth 10 minutes of waiting and you will check the sources."
+  },
+  {
+   "layout": "content",
+   "eyebrow": "Deep research",
+   "header": "We ran a research report on you",
+   "cards": [
+    {
+     "title": "The question",
+     "body": "Generative AI in Australian higher education and student organisations."
+    },
+    {
+     "title": "The brief",
+     "body": "Up to 1,500 words: a 5-point summary, a use case table and the top 3 places to start."
+    },
+    {
+     "title": "The rules",
+     "body": "UK English, dd/mm/yyyy, and any claim older than 24 months flagged."
+    },
+    {
+     "title": "The scale",
+     "body": "[Sources read and minutes taken, from the report]"
+    }
+   ],
+   "takeaway": "Every claim is traceable. Now you'll run one on your own work.",
+   "footer": "Module 4 / Deep research",
+   "notes": "Client example slot (Arc deck, 26/10/2026). The deck text does not record the source count or minutes: read them off the report before the session. AIRE's own example: a Sydney laundromat report, 13 minutes, 743 sources. Talk track: show the report, scroll the citations and open one live."
+  },
+  {
+   "layout": "steps",
+   "eyebrow": "Deep research",
+   "header": "How we'll run it",
+   "steps": [
+    {
+     "title": "Find an idea",
+     "body": "Ask for research ideas tied to a decision."
+    },
+    {
+     "title": "Build the prompt",
+     "body": "Have it help you write a structured research prompt."
+    },
+    {
+     "title": "Run it",
+     "body": "New chat, select Deep research, paste, answer its questions."
+    },
+    {
+     "title": "Check it",
+     "body": "Open 3 citations and confirm they say what the report says."
+    },
+    {
+     "title": "Share it",
+     "body": "Turn it into a document or a deck."
+    }
+   ],
+   "takeaway": "Start it before the break and it will be ready when you come back.",
+   "footer": "Module 4 / Deep research"
+  },
+  {
+   "layout": "prompt",
+   "eyebrow": "Deep research / Step 1",
+   "header": "Find an idea",
+   "label": "Prompt / research-ideas-decision",
+   "prompt": "Based on what you know about me, suggest 5 deep research ideas that could inform a practical business decision. For each, explain the decision it would support.",
+   "takeaway": "Pick the idea tied to a decision you actually face.",
+   "footer": "Module 4 / Deep research"
+  },
+  {
+   "layout": "prompt",
+   "eyebrow": "Deep research / Step 2",
+   "header": "Build the prompt",
+   "label": "Prompt / research-prompt-build",
+   "prompt": "Help me write a deep research prompt for idea [X]. Focus on the decision, audience, stakeholder groups, sources, exclusions and final report structure.",
+   "takeaway": "Run it in the same chat as Step 1.",
+   "footer": "Module 4 / Deep research",
+   "notes": "Shorter version, for a participant who already has an idea: research-prompt-writer, \"Help me write a deep research prompt for [PASTE YOUR IDEA]\"."
+  },
+  {
+   "layout": "walkthrough",
+   "eyebrow": "Deep research / Step 3 / 1 of 3",
+   "header": "Run it",
+   "step": 1,
+   "instruction": "In a new chat, select {{facts.path.deep_research}}",
+   "screenshot": "chatgpt/deep-research/step-1",
+   "note": "Or type /Deepresearch in the chat box.",
+   "footer": "Module 4 / Deep research"
+  },
+  {
+   "layout": "walkthrough",
+   "eyebrow": "Deep research / Step 3 / 2 of 3",
+   "header": "Run it",
+   "step": 2,
+   "instruction": "Paste your prompt and check the research plan",
+   "screenshot": "chatgpt/deep-research/step-2",
+   "note": "It shows a plan you can edit before it starts. Then 5 to 10 minutes.",
+   "footer": "Module 4 / Deep research",
+   "notes": "Talk track: read the plan. Changing the plan now is cheaper than rerunning the report."
+  },
+  {
+   "layout": "walkthrough",
+   "eyebrow": "Deep research / Step 3 / 3 of 3",
+   "header": "Run it",
+   "step": 3,
+   "instruction": "Open the report and download it",
+   "screenshot": "chatgpt/deep-research/step-3",
+   "note": "Download as Markdown, Word or PDF.",
+   "footer": "Module 4 / Deep research",
+   "notes": "ChatGPT platform note: download the report as Markdown, Word or PDF."
+  },
+  {
+   "layout": "timer",
+   "eyebrow": "Activity / 15 min",
+   "header": "Run a research report on your work",
+   "time": "15:00",
+   "tasks": [
+    "Run Steps 1 to 3 and start the report",
+    "Move on while it runs",
+    "When it lands, open 3 citations and check them"
+   ],
+   "footer": "Module 4 / 15 min",
+   "notes": "Done when you have one finished report and 3 citations checked against what the report says."
+  },
+  {
+   "layout": "prompt",
+   "eyebrow": "Deep research / Step 5",
+   "header": "Turn it into something you can share",
+   "label": "Prompt / executive-document",
+   "prompt": "Can you turn these reports into a presentable, 10-page document for executives?",
+   "takeaway": "Then: \"Actually, can you turn this into a 10-page slide deck?\" Very heavy on your allowance.",
+   "footer": "Module 4 / Deep research",
+   "notes": "{{facts.name.platform}} is good at reports and professional documents: {{facts.name.things_it_makes}}."
+  },
+  {
+   "layout": "content",
+   "eyebrow": "Module 4 / Key learnings",
+   "header": "What you can do now",
+   "cards": [
+    {
+     "title": "Start with the decision",
+     "body": "Research ideas tied to a decision you actually face."
+    },
+    {
+     "title": "Build, then run",
+     "body": "Write the prompt before you start the report."
+    },
+    {
+     "title": "Check and share",
+     "body": "Open the citations, then turn the report into a document."
+    }
+   ],
+   "takeaway": "Next, after the break: keep each workstream in one place.",
+   "footer": "Module 4 / Deep research"
+  },
+  {
+   "layout": "section",
+   "label": "Break",
+   "headline": "Short break",
+   "sub": "Start your research report before you go. It will be ready when you're back.",
+   "footer": "Break"
+  },
+  {
+   "layout": "section",
+   "label": "Module 5 / 1 exercise / 15 min",
+   "headline": "Saved workspaces",
+   "sub": "When did I have that chat about that important thing?",
+   "footer": "Module 5 / {{facts.name.saved_workspace}}",
+   "notes": "Talk track: ask the room who has lost a good chat in a long list. A project fixes that, and it stops you re-explaining the same context every week."
+  },
+  {
+   "layout": "content",
+   "eyebrow": "{{facts.name.saved_workspace}}",
+   "header": "What a project holds",
+   "cards": [
+    {
+     "title": "How to act",
+     "body": "Instructions: role, tone, constraints and output preferences, applied to every chat in it."
+    },
+    {
+     "title": "What to know",
+     "body": "Knowledge: specs, style guides, templates and reference data, as files."
+    },
+    {
+     "title": "What it keeps",
+     "body": "Its own chats, so workstreams don't bleed into each other."
+    }
+   ],
+   "takeaway": "A project is an onboarded colleague who has already read your standing documents.",
+   "footer": "Module 5 / {{facts.name.saved_workspace}}"
+  },
+  {
+   "layout": "content",
+   "eyebrow": "{{facts.name.saved_workspace}}",
+   "header": "The clean split",
+   "cards": [
+    {
+     "title": "Instructions are behaviour",
+     "body": "How it should act in every chat in this project."
+    },
+    {
+     "title": "Knowledge is information",
+     "body": "Background belongs in a file, not in the instructions."
+    },
+    {
+     "title": "An upload is a copy",
+     "body": "When the original changes, delete the copy and upload the new one."
+    }
+   ],
+   "takeaway": "Instructions say how to behave, files say what is true.",
+   "footer": "Module 5 / {{facts.name.saved_workspace}}",
+   "notes": "A chat started outside the project doesn't get its instructions. Project instructions override your global custom instructions (facts.md note on name.saved_workspace)."
+  },
+  {
+   "layout": "content",
+   "eyebrow": "{{facts.name.saved_workspace}}",
+   "header": "Projects at Arc",
+   "cards": [
+    {
+     "title": "Team",
+     "body": "Student Services enquiries: the policies and FAQs the team answers from."
+    },
+    {
+     "title": "Event",
+     "body": "Roundhouse Event Operations: run sheets, venue rules and supplier contacts."
+    },
+    {
+     "title": "Personal",
+     "body": "My development: goals, feedback and the courses you are working through."
+    }
+   ],
+   "takeaway": "Each one has instructions, existing material and its related chats.",
+   "footer": "Module 5 / {{facts.name.saved_workspace}}",
+   "notes": "Client example slot. The Arc deck gives the 3 types and the Roundhouse Event Operations worked example; the other names are an AIRE draft."
+  },
+  {
+   "layout": "table",
+   "eyebrow": "{{facts.name.saved_workspace}}",
+   "header": "3 levels of project",
+   "columns": [
+    "Level",
+    "Name",
+    "Fits when",
+    "At Arc"
+   ],
+   "widths": [
+    1,
+    1.6,
+    5.2,
+    3.4
+   ],
+   "rows": [
+    [
+     "1",
+     "Hub",
+     "3 or more chats on the same subject. No instructions, maybe one file",
+     "Policy Q&A"
+    ],
+    [
+     "2",
+     "Workspace",
+     "You keep re-explaining context, re-uploading files or correcting the same style",
+     "Roundhouse Event Operations"
+    ],
+    [
+     "3",
+     "System",
+     "The same sequence across the same apps every time",
+     "Weekly event operations report"
+    ]
+   ],
+   "footer": "Module 5 / {{facts.name.saved_workspace}}",
+   "notes": "Level 2 tells it what to know. Level 3 tells it what to do, in order. Talk track: most people should start at Level 1 or 2. Level 3 only works once you can write the steps down, which is where skills come in next."
+  },
+  {
+   "layout": "prompt",
+   "eyebrow": "{{facts.name.saved_workspace}} / Step 1",
+   "header": "Find the right project",
+   "label": "Prompt / project-find-3-levels",
+   "prompt": "I want to set up a saved workspace ({{facts.name.saved_workspace.one}} in {{facts.name.platform}}) for work I do regularly. A saved workspace is a dedicated space that keeps related chats, files and instructions together, so I don't have to re-explain context every time.\nThere are 3 levels of saved workspace:\n\n* Level 1, Hub: groups chats on one recurring topic. No instructions needed, maybe one reference file. Fits when I've had 3 or more chats on the same subject.\n\n[... The full prompt is in your workbook.]",
+   "takeaway": "It proposes one project per level and recommends where to start.",
+   "footer": "Module 5 / {{facts.name.saved_workspace}}",
+   "notes": "ChatGPT platform note: the Arc deck's 5-question prompts (project-ideas-5, project-build-5q) are replaced by the 3-level prompts.",
+   "full_prompt": "I want to set up a saved workspace ({{facts.name.saved_workspace.one}} in {{facts.name.platform}}) for work I do regularly. A saved workspace is a dedicated space that keeps related chats, files and instructions together, so I don't have to re-explain context every time.\nThere are 3 levels of saved workspace:\n\n* Level 1, Hub: groups chats on one recurring topic. No instructions needed, maybe one reference file. Fits when I've had 3 or more chats on the same subject.\n* Level 2, Workspace: instructions and files for one defined body of work, such as a recurring meeting, a client, a large project or a document I keep producing. Fits when I keep re-explaining context, re-uploading the same files or correcting the same style issues.\n* Level 3, System: instructions that run a set workflow, with a trigger, inputs, steps that pull from my connected apps, a fixed output and a quality check. Fits when I do the same sequence across the same apps every time.\nLevel 2 tells you what to know. Level 3 tells you what to do, in order.\n\nStep 1: Discover. Don't ask me anything yet.\nBuild a picture of my work from everything available to you: my recent chats, saved memory, custom instructions, preferences, existing saved workspaces and connected apps. Only name apps you can confirm are connected.\nThen tell me in 3 short lines: what I work on most, which apps I use, and which tasks repeat. Don't comment on what you can or can't access. Just work from what you have.\nIf you have nothing to work from at all, skip the summary and ask me: \"What are the 5 things you use AI for most often?\" Then wait.\nStep 2: Interview me. Ask up to 3 questions, one at a time, to fill the gaps in what you found. Don't suggest answers. Dig into my answers: what triggers the work, who it's for, which files or apps it involves, and what makes it tedious.\nStep 3: Propose. Give me one saved workspace idea at each level. For each, give a name, what it's for, and the evidence behind it (for example, \"you've had 4 chats about board reports\"). If I already have a saved workspace on that topic, propose upgrading it to the next level instead of creating a new one. If the evidence for a level is thin, say so rather than invent one. Then recommend the one I should build first and tell me why in one sentence.\nStep 4: Build. Once I agree, give me:\n\n* A name and one-line description\n* Instructions to paste into the saved workspace (Levels 2 and 3). For Level 3, list the steps in order, name the connected app used at each step, and set the output format.\n* A list of files to upload\n* Setup steps for the platform I'm using\n* The exact first message to send in the new saved workspace to test it\n\nRules:\n\n* Keep every message short and ask one question at a time.\n* Only plan for information I can upload or that you can reach through my connected apps.\n* Never quote or repeat personal or sensitive details from my past chats, including details about colleagues, clients or customers. Refer to topics, not content.\n* In Steps 3 and 4, always recommend an option rather than leave the choice to me."
+  },
+  {
+   "layout": "prompt",
+   "eyebrow": "{{facts.name.saved_workspace}} / Step 2",
+   "header": "Build it",
+   "label": "Prompt / project-build-3-levels",
+   "prompt": "Now help me build the saved workspace [X]. Match the depth to its level: keep a Level 1 build short, and give a Level 3 build in full. Give me the steps below in order.\n\n1. Create the saved workspace\nGive me click-by-click steps to create a saved workspace ({{facts.name.saved_workspace.one}} in {{facts.name.platform}}) on the platform I'm using. If you're not sure of a current menu label, tell me what to look for rather than guess.\n\n[... The full prompt is in your workbook.]",
+   "takeaway": "Run it in the same chat, straight after Step 1.",
+   "footer": "Module 5 / {{facts.name.saved_workspace}}",
+   "full_prompt": "Now help me build the saved workspace [X]. Match the depth to its level: keep a Level 1 build short, and give a Level 3 build in full. Give me the steps below in order.\n\n1. Create the saved workspace\nGive me click-by-click steps to create a saved workspace ({{facts.name.saved_workspace.one}} in {{facts.name.platform}}) on the platform I'm using. If you're not sure of a current menu label, tell me what to look for rather than guess.\n2. Name and description\nGive me a short, clear name and a one-line description of what it's for.\n3. Files to upload (Levels 2 and 3)\nList the specific documents I should add, with one line on why each one matters. If a document lives in an app you're already connected to, tell me whether to upload a copy or have you read it from the app, and recommend one. Keep it to the files that will change your answers. For Level 1, skip this step or suggest one reference file at most.\n4. Instructions (Levels 2 and 3)\nWrite the instructions ready to paste into the saved workspace.\n\n* Level 2: who I am in this work, the context you need, what good output looks like, and the style rules I keep correcting.\n* Level 3: everything in Level 2, plus the workflow: what triggers it, the inputs I'll give, the steps in order with the connected app used at each step, the output format, and a quality check to run before handing anything back.\nFor Level 1, say that no instructions are needed and why.\n\n5. Chats to bring in\nList the themes from my past chats that belong in this saved workspace, so I can move those chats in if my platform allows it. Then give me 3 starter chats to open inside it, each with its opening message.\n6. Test it\nGive me the exact first message to send in the new saved workspace, and 2 or 3 signs that the response shows it is working.\n\nRules:\n\n* Keep it short. Use plain language and no jargon.\n* Never include personal or sensitive details about colleagues, clients or customers in the name, files or instructions.\n* Only plan around files I can upload and apps you can confirm are connected.\n* Recommend one option wherever there's a choice."
+  },
+  {
+   "layout": "walkthrough",
+   "eyebrow": "{{facts.name.saved_workspace}} / Step 1 of 3",
+   "header": "Create your project",
+   "step": 1,
+   "instruction": "Select {{facts.path.new_project}}",
+   "screenshot": "chatgpt/saved-workspace/step-1",
+   "note": "Give it a name, an icon and a colour.",
+   "footer": "Module 5 / {{facts.name.saved_workspace}}"
+  },
+  {
+   "layout": "walkthrough",
+   "eyebrow": "{{facts.name.saved_workspace}} / Step 2 of 3",
+   "header": "Create your project",
+   "step": 2,
+   "instruction": "Move your set-up chat into the project",
+   "screenshot": "chatgpt/saved-workspace/step-2",
+   "note": "{{facts.path.move_to_project}}.",
+   "footer": "Module 5 / {{facts.name.saved_workspace}}",
+   "notes": "The moved chat inherits the project's instructions and files. Chats made with a GPT can't be moved."
+  },
+  {
+   "layout": "walkthrough",
+   "eyebrow": "{{facts.name.saved_workspace}} / Step 3 of 3",
+   "header": "Create your project",
+   "step": 3,
+   "instruction": "Paste the instructions: {{facts.path.project_instructions}}",
+   "screenshot": "chatgpt/saved-workspace/step-3",
+   "note": "Then upload 2 to 4 documents you really reference.",
+   "footer": "Module 5 / {{facts.name.saved_workspace}}"
+  },
+  {
+   "layout": "timer",
+   "eyebrow": "Activity / 15 min",
+   "header": "Stand up a project for a real workstream",
+   "time": "15:00",
+   "tasks": [
+    "Run Step 1 and Step 2, then create and name it",
+    "Move the chat in, paste the instructions, add 2 to 4 files",
+    "Pin it, then run the test prompt"
+   ],
+   "footer": "Module 5 / 15 min",
+   "notes": "Public and Internal data only. Done when a test prompt inside the new project gives an answer that uses its instructions and files. Talk track: build it on real work, not an example. If the test answer ignores your instructions, the instructions are too long or the chat was started outside the project."
+  },
+  {
+   "layout": "content",
+   "eyebrow": "{{facts.name.saved_workspace}}",
+   "header": "Write instructions that work",
+   "cards": [
+    {
+     "title": "One per workstream",
+     "body": "A project for each body of work, not one for everything."
+    },
+    {
+     "title": "Short beats exhaustive",
+     "body": "Behaviour only. Let the files carry the detail."
+    },
+    {
+     "title": "Iterate",
+     "body": "Add a line each time you correct the same thing."
+    },
+    {
+     "title": "Interview, don't dump",
+     "body": "Let it ask you questions, then write them."
+    }
+   ],
+   "takeaway": "Short, behavioural, gathered by interview.",
+   "footer": "Module 5 / {{facts.name.saved_workspace}}"
+  },
+  {
+   "layout": "content",
+   "eyebrow": "{{facts.name.saved_workspace}}",
+   "header": "Before you share a project",
+   "cards": [
+    {
+     "title": "Private until it works",
+     "body": "Test it yourself first, then share it as view-only."
+    },
+    {
+     "title": "Edit by name",
+     "body": "Give edit rights to 1 or 2 named people."
+    },
+    {
+     "title": "Owner and review date",
+     "body": "Put both in the project description."
+    },
+    {
+     "title": "Changes reach everyone",
+     "body": "New instructions or files change it for every user."
+    }
+   ],
+   "takeaway": "A shared project is a shared decision. Treat changes with care.",
+   "footer": "Module 5 / {{facts.name.saved_workspace}}"
+  },
+  {
+   "layout": "content",
+   "eyebrow": "{{facts.name.saved_workspace}}",
+   "header": "4 ways a good project goes bad",
+   "cards": [
+    {
+     "title": "Stale knowledge",
+     "body": "Prune the files on a schedule."
+    },
+    {
+     "title": "Conflicting instructions",
+     "body": "Few editors, and change control."
+    },
+    {
+     "title": "Sprawl",
+     "body": "Agree naming conventions."
+    },
+    {
+     "title": "Orphan ownership",
+     "body": "Name an owner of record."
+    }
+   ],
+   "takeaway": "Projects are decisions, not folders.",
+   "footer": "Module 5 / {{facts.name.saved_workspace}}"
+  },
+  {
+   "layout": "content",
+   "eyebrow": "Module 5 / Key learnings",
+   "header": "What you can do now",
+   "cards": [
+    {
+     "title": "A knowledge base",
+     "body": "Instructions and files give every chat the same context."
+    },
+    {
+     "title": "Let it write the instructions",
+     "body": "The 2 prompts find and build the right project."
+    },
+    {
+     "title": "Hub, Workspace, System",
+     "body": "Start with one project at the right level."
+    }
+   ],
+   "takeaway": "Next: teach {{facts.name.platform}} to do a task your way, every time.",
+   "footer": "Module 5 / {{facts.name.saved_workspace}}"
+  },
+  {
+   "layout": "section",
+   "label": "Module 6 / 3 exercises / 33 min",
+   "headline": "Reusable instructions and personal agents",
+   "sub": "A project is where you work. A skill is how it gets done.",
+   "footer": "Module 6 / {{facts.name.reusable_instructions}}"
+  },
+  {
+   "layout": "content",
+   "eyebrow": "{{facts.name.reusable_instructions}}",
+   "header": "What is a {{facts.name.platform}} skill?",
+   "cards": [
+    {
+     "title": "A recipe",
+     "body": "Saved instructions that teach {{facts.name.platform}} one task to your exact guidelines."
+    },
+    {
+     "title": "Loaded when needed",
+     "body": "It loads when the task calls for it, and gives the same result every time."
+    },
+    {
+     "title": "Yours to share",
+     "body": "Instructions in Markdown (SKILL.md), created by you, shareable with your team."
+    }
+   ],
+   "takeaway": "Think of it as a small agent you build for one job.",
+   "footer": "Module 6 / {{facts.name.reusable_instructions}}",
+   "notes": "Talk track: you explain the method once, and every time that job comes up it follows your method, not its own. Skills are on Plus, Pro, Business, Enterprise and Edu (to confirm); Enterprise and Edu admins control who can create and share them."
+  },
+  {
+   "layout": "content",
+   "eyebrow": "{{facts.name.reusable_instructions}}",
+   "header": "Input, process, output",
+   "cards": [
+    {
+     "title": "Input",
+     "body": "Your prompt and a data source."
+    },
+    {
+     "title": "Process",
+     "body": "The instructions it follows. A skill builds this part, so you don't repeat your prompts."
+    },
+    {
+     "title": "Output",
+     "body": "The structure you specify."
+    }
+   ],
+   "takeaway": "Live demo: a weekly event operations report skill, run on this week's events.",
+   "footer": "Module 6 / {{facts.name.reusable_instructions}}",
+   "notes": "Client example slot: the Arc deck's input, process, output example is a weekly event operations report. Run the trainer's skill live."
+  },
+  {
+   "layout": "content",
+   "eyebrow": "{{facts.name.reusable_instructions}}",
+   "header": "Pick by the bottleneck, not the feature",
+   "cards": [
+    {
+     "title": "Lost context",
+     "body": "A project: background knowledge and standing context."
+    },
+    {
+     "title": "Inconsistent method",
+     "body": "A skill: the method, loaded on demand."
+    },
+    {
+     "title": "No access to data",
+     "body": "{{facts.name.connected_apps}}: at Arc, Outlook, Calendar and Teams."
+    },
+    {
+     "title": "Many steps",
+     "body": "{{facts.name.hand_off}}: it does the job while you are busy."
+    }
+   ],
+   "takeaway": "Projects say what to know. Skills say how to do it.",
+   "footer": "Module 6 / {{facts.name.reusable_instructions}}",
+   "notes": "A place vs a process: a project is where you work, a skill is how it gets done, and {{facts.name.hand_off}} does the work while you are busy. Run a skill inside a project and it uses all that context. Talk track: same method, changing inputs: build a skill. Same reference material in every chat: build a project."
+  },
+  {
+   "layout": "steps",
+   "eyebrow": "{{facts.name.reusable_instructions}}",
+   "header": "How skills improve a meeting",
+   "steps": [
+    {
+     "title": "Research",
+     "body": "@event-research, @venue-check"
+    },
+    {
+     "title": "Plan",
+     "body": "@run-sheet, @prepare-agenda"
+    },
+    {
+     "title": "Discuss",
+     "body": "@discussion-points, @devils-advocate"
+    },
+    {
+     "title": "Follow up",
+     "body": "@meeting-summary, @email-follow-up"
+    }
+   ],
+   "takeaway": "Small skills, each doing one job, chained across the work.",
+   "footer": "Module 6 / {{facts.name.reusable_instructions}}",
+   "notes": "Client example slot, meeting chain (client.md, module-6): the O-Week planning meeting. Call a skill with @ and its name."
+  },
+  {
+   "layout": "content",
+   "eyebrow": "{{facts.name.reusable_instructions}}",
+   "header": "Before we make one, here's what works",
+   "cards": [
+    {
+     "title": "One job each",
+     "body": "Build one for a step you repeat, not your whole process."
+    },
+    {
+     "title": "Know the process first",
+     "body": "If you can't explain the task, the tool can't follow it."
+    },
+    {
+     "title": "Start simple",
+     "body": "Plain instructions in Markdown first. Add examples and files once it works."
+    }
+   ],
+   "takeaway": "Get it right in a chat, then save it.",
+   "footer": "Module 6 / {{facts.name.reusable_instructions}}"
+  },
+  {
+   "layout": "prompt",
+   "eyebrow": "{{facts.name.reusable_instructions}}",
+   "header": "Find your skill ideas",
+   "label": "Prompt / skill-ideas",
+   "prompt": "Based on what you genuinely know about me, my role, and the way I work, identify 10 reusable instruction sets ({{facts.name.reusable_instructions}} in {{facts.name.platform}}) that would be genuinely useful for me to build.\nUse any relevant context you already have access to, such as previous conversations, email, calendar, files, or connected tools, to identify recurring patterns in my work. Do not invent patterns from information you cannot access.\n\n[... The full prompt is in your workbook.]",
+   "takeaway": "It returns 10 ideas in a table, from simple to advanced, and the 3 or 4 to build first.",
+   "footer": "Module 6 / {{facts.name.reusable_instructions}}",
+   "full_prompt": "Based on what you genuinely know about me, my role, and the way I work, identify 10 reusable instruction sets ({{facts.name.reusable_instructions}} in {{facts.name.platform}}) that would be genuinely useful for me to build.\nUse any relevant context you already have access to, such as previous conversations, email, calendar, files, or connected tools, to identify recurring patterns in my work. Do not invent patterns from information you cannot access.\nA strong reusable instruction set should usually support a specific, repeatable workflow where I repeatedly:\n- Follow similar steps\n- Apply the same rules, judgement, methodology, or quality standards\n- Use similar inputs, templates, examples, or reference material\n- Produce the same type of output\n- Or would benefit from you performing the task more consistently\nOnly recommend something if a reusable instruction set would genuinely improve the workflow.\nDo not recommend tasks that would be better handled by:\n- My custom instructions\n- A saved workspace ({{facts.name.saved_workspace.one}} in {{facts.name.platform}})\n- A simple one-off or saved prompt\n- A basic connector action\n- A scheduled automation\n- Your normal capabilities without additional instructions\nPrefer focused instruction sets that solve one clearly defined workflow over broad assistants that try to do many unrelated things.\nCREATE A MIX OF COMPLEXITIES\nDo not give me only advanced or highly automated ideas.\nGenerate:\n- 4 Simple / straightforward ideas\n- 3 Medium-complexity ideas\n- 3 Advanced / complex ideas\nUse these definitions:\nSIMPLE / STRAIGHTFORWARD\nA focused workflow that can mostly be handled through clear instructions, rules, examples, checklists, or output templates. It should be relatively quick to create and easy to understand.\nMEDIUM\nA more structured workflow involving several steps, decision logic, multiple input types, reusable reference material, or use of one or more connected tools.\nADVANCED / COMPLEX\nA multi-step workflow that may coordinate multiple tools, connectors, files, data sources, conditional logic, or specialised reference material. It should only be suggested where the additional complexity creates meaningful value.\nFor each idea provide:\n- Name\n- Complexity: Simple, Medium, or Advanced\n- What it does, in one sentence\n- Typical trigger: when I would use it or when you should recognise it is relevant\n- What it standardises, such as process, methodology, reference knowledge, decision criteria, or output format\n- How often I would realistically use it\n- Why a reusable instruction set is better for this workflow than simply prompting you normally\nPresent the 10 ideas in a concise table, grouped by complexity.\nThen recommend the 3-4 strongest candidates to build first.\nPrioritise candidates based on:\n- Frequency of use\n- Clear repeatability\n- Meaningful time saving or quality improvement\n- Consistent inputs, process, or outputs\n- Clear fit for a reusable instruction set\n- Ease of implementation relative to the value created\nDo not automatically prioritise the most complex ideas. A simple one I would use several times a week should rank above an advanced one I might rarely use.\nAvoid generic ideas such as \"Research Assistant\", \"Writing Assistant\", \"Email Assistant\", or \"Productivity Assistant\" unless there is a clearly defined repeatable workflow behind them.\nThe goal is to identify instruction sets I would genuinely use repeatedly, including some quick wins I could build immediately.\nAt the end, ask me to choose one to build next."
+  },
+  {
+   "layout": "prompt",
+   "eyebrow": "{{facts.name.reusable_instructions}}",
+   "header": "If you get stuck",
+   "label": "Prompt / skill-finder",
+   "prompt": "Help me figure out a reusable instruction set ({{facts.name.reusable_instructions.one}} in {{facts.name.platform}}) I can build for myself. Ask me questions one at a time about my work, the tools and connectors I use, and where I lose time. Then suggest 3 ideas with a short reason for each.",
+   "takeaway": "Use this if none of the 10 ideas fits.",
+   "footer": "Module 6 / {{facts.name.reusable_instructions}}"
+  },
+  {
+   "layout": "content",
+   "eyebrow": "{{facts.name.reusable_instructions}}",
+   "header": "For Arc, this could look like",
+   "cards": [
+    {
+     "title": "/meeting-follow-up",
+     "body": "In: meeting notes and attendees. Out: actions with owners and dates, and a follow-up email draft. After every committee meeting."
+    },
+    {
+     "title": "/policy-brief",
+     "body": "In: a policy or procedure document. Out: a one-page brief with requirements, deadlines, risks and 3 actions. Every new policy."
+    }
+   ],
+   "takeaway": "Start with the step you repeat most often.",
+   "footer": "Module 6 / {{facts.name.reusable_instructions}}",
+   "notes": "Client example slot. Names from the Arc deck; inputs and outputs an AIRE draft. The Arc deck's app-connected idea: /arc-daily-brief from Calendar, Outlook and Teams."
+  },
+  {
+   "layout": "prompt",
+   "eyebrow": "{{facts.name.reusable_instructions}} / 10 min",
+   "header": "Let's build one together: email triage",
+   "label": "Prompt / skill-email-triage",
+   "prompt": "Help me build a reusable instruction set ({{facts.name.reusable_instructions.one}} in {{facts.name.platform}}) called email-triage. Read my email inbox and sort each one into Action today, Action this week, FYI or Delegate. For each action, give the project, what's needed, by when and who it's from. Draft a short reply in my tone for anything that needs one. Before you build it, ask me up to 4 questions, one at a time, about how I handle email now.",
+   "takeaway": "Needs Outlook connected. Save it, then test it on 5 recent emails.",
+   "footer": "Module 6 / 10 min",
+   "notes": "Client example slot for the categories: Arc keeps the defaults (Action today, Action this week, FYI, Delegate)."
+  },
+  {
+   "layout": "prompt",
+   "eyebrow": "{{facts.name.reusable_instructions}}",
+   "header": "Build your own",
+   "label": "Prompt / skill-build-own",
+   "prompt": "I want to build one reusable instruction set ({{facts.name.reusable_instructions.one}} in {{facts.name.platform}}) for something I do regularly.\nA reusable instruction set is a saved set of instructions that teaches you how to do one step of my work my way, so I can reuse it whenever that moment comes up, without explaining it again.\n\nStep 1: Interview me\nStep 2: Break it down\nStep 3: Build it\n\n[... The full prompt is in your workbook.]",
+   "takeaway": "Be honest if none of its options fit. Then ask it to build and save the skill.",
+   "footer": "Module 6 / {{facts.name.reusable_instructions}}",
+   "notes": "{{facts.name.platform}} writes it as a Markdown file (SKILL.md), a format most AI tools read easily. The Arc deck's version adds \"Don't include personal details about [students or staff]\" as a client line.",
+   "full_prompt": "I want to build one reusable instruction set ({{facts.name.reusable_instructions.one}} in {{facts.name.platform}}) for something I do regularly.\nA reusable instruction set is a saved set of instructions that teaches you how to do one step of my work my way, so I can reuse it whenever that moment comes up, without explaining it again.\n\nStep 1: Interview me\nUse what you know about me to ask sharper questions, but don't suggest answers or give me options. I want to think this through myself. Ask me up to 4 questions, one at a time, to uncover a task I repeat that follows the same steps each time. Dig into my answers rather than moving on: ask what triggers it, who it's for, and what makes it tedious. Then tell me in 2 sentences the process you heard, and check you've got it right.\n\nStep 2: Break it down\nLay out that process in 4 to 6 steps. Ask me no more than 2 questions to fill the gaps. Then recommend the one step that would save me the most time as a reusable instruction set, and tell me why in one sentence.\n\nStep 3: Build it\nWrite it: a name, when to use it, the steps, and the output format. Only plan for information I can paste in or that you can reach with my connected apps. Don't include personal details about clients or colleagues. Give it to me ready to save, and tell me exactly what to type in a new chat to test it.\n\nKeep every message short and ask one question at a time. In Steps 2 and 3, always recommend an option rather than leaving it to me."
+  },
+  {
+   "layout": "timer",
+   "eyebrow": "Activity / 15 min",
+   "header": "Build your first skill",
+   "time": "15:00",
+   "tasks": [
+    "Run skill-build-own, or skill-email-triage if Outlook is on",
+    "Answer the interview, then save the result",
+    "Find it in your skills list"
+   ],
+   "footer": "Module 6 / 15 min",
+   "notes": "Done when it is saved and appears at {{facts.path.skills}}."
+  },
+  {
+   "layout": "walkthrough",
+   "eyebrow": "{{facts.name.reusable_instructions}} / Step 1 of 2",
+   "header": "Where to find your skill",
+   "step": 1,
+   "instruction": "Open {{facts.path.skills}}",
+   "screenshot": "chatgpt/skills/step-2",
+   "note": "Your saved skills are listed here.",
+   "footer": "Module 6 / {{facts.name.reusable_instructions}}",
+   "notes": "Create from Skills, Create: with chat, with the editor, or upload a file. Talk track: if it does not show up, the description is usually the problem. The description tells the tool when to use it."
+  },
+  {
+   "layout": "walkthrough",
+   "eyebrow": "{{facts.name.reusable_instructions}} / Step 2 of 2",
+   "header": "Where to find your skill",
+   "step": 2,
+   "instruction": "Type @ and the skill name in a chat",
+   "screenshot": "chatgpt/skills/step-3",
+   "note": "It also runs on its own when the task matches.",
+   "footer": "Module 6 / {{facts.name.reusable_instructions}}",
+   "notes": "ChatGPT platform note: type @ and the skill name to call one."
+  },
+  {
+   "layout": "content",
+   "eyebrow": "{{facts.name.reusable_instructions}}",
+   "header": "Project or skill? 3 quick calls",
+   "cards": [
+    {
+     "title": "A one-page brief for each new policy",
+     "body": "A skill: same method, changing inputs."
+    },
+    {
+     "title": "Running Roundhouse event operations",
+     "body": "A project: the same reference material in every chat."
+    },
+    {
+     "title": "Checking event posts before they go out",
+     "body": "A skill: one check you run on many drafts."
+    }
+   ],
+   "takeaway": "Same method, changing inputs: a skill. Same material every time: a project.",
+   "footer": "Module 6 / {{facts.name.reusable_instructions}}",
+   "notes": "Client example slot: the 3 tasks in Arc's words (AIRE draft). Run it as a show of hands."
+  },
+  {
+   "layout": "timer",
+   "eyebrow": "Activity / 8 min",
+   "header": "Test it on 2 pieces of work",
+   "time": "08:00",
+   "tasks": [
+    "Open a new chat and give it real work, without naming it",
+    "Give it a second, different input and compare",
+    "Fix one thing in the instructions"
+   ],
+   "footer": "Module 6 / 8 min",
+   "notes": "Done when both inputs came back in the same shape and you didn't explain the task again. If it didn't pick it up, name it once (\"Use my [name] instructions on this\"), then rewrite the description. Arc test inputs: the fictional Roundhouse O-Week event review (known: the crowd limit and 2 planted gaps); a past public Arc policy with its published summary. To change it later: skill-update, \"Update the [name] instructions.\""
+  },
+  {
+   "layout": "content",
+   "eyebrow": "Personal agents",
+   "header": "What is an AI agent?",
+   "cards": [
+    {
+     "title": "Instructions",
+     "body": "Role, goal, tone, steps, output and boundaries."
+    },
+    {
+     "title": "Memory",
+     "body": "The chat, the instructions and the sources."
+    },
+    {
+     "title": "Brain",
+     "body": "The model."
+    },
+    {
+     "title": "Tools",
+     "body": "Web search, connected apps, image generation, code."
+    }
+   ],
+   "takeaway": "A skill is the instructions. {{facts.name.agent}} adds the tools and does the steps.",
+   "footer": "Module 6 / {{facts.name.reusable_instructions}}",
+   "notes": "Strengths: great at repetitive tasks, reviewing and synthesising organisational knowledge, available 24/7. Limits: struggles when data quality is poor, is limited by the access you give it, isn't completely autonomous. Talk track: an agent is not magic. It is your instructions plus access plus a trigger."
+  },
+  {
+   "layout": "content",
+   "eyebrow": "Personal agents",
+   "header": "{{facts.name.platform}} {{facts.name.hand_off}}",
+   "cards": [
+    {
+     "title": "Agentic",
+     "body": "It plans the steps and does them, in the cloud or on your computer."
+    },
+    {
+     "title": "It builds things",
+     "body": "Documents, spreadsheets, presentations, reports and interactive Sites."
+    },
+    {
+     "title": "Watch your usage",
+     "body": "It uses more of your usage, and it can do too much."
+    }
+   ],
+   "takeaway": "{{facts.path.work}}, then start with a low-stakes task.",
+   "footer": "Module 6 / {{facts.name.reusable_instructions}}",
+   "notes": "ChatGPT platform note: personal agents are taught as {{facts.name.hand_off}}, which replaced agent mode. Change what it builds by asking in plain English; {{facts.name.hand_off}} breaks longer jobs into steps and refines as you give feedback."
+  },
+  {
+   "layout": "walkthrough",
+   "eyebrow": "Personal agents",
+   "header": "Hand a job to {{facts.name.hand_off}}",
+   "step": 1,
+   "instruction": "{{facts.path.work}} and describe what done looks like",
+   "screenshot": "chatgpt/agents/step-1",
+   "note": "It asks a few questions, then shows its plan before it starts.",
+   "footer": "Module 6 / {{facts.name.reusable_instructions}}"
+  },
+  {
+   "layout": "content",
+   "eyebrow": "Personal agents",
+   "header": "Personal agent ideas for Arc",
+   "cards": [
+    {
+     "title": "Arc daily brief",
+     "body": "Calendar, Outlook and Teams, summarised before you start work."
+    },
+    {
+     "title": "Stallholder FAQ keeper",
+     "body": "Turns stallholder emails into an up-to-date FAQ."
+    },
+    {
+     "title": "Event comms builder",
+     "body": "One event briefing into a full comms set."
+    },
+    {
+     "title": "Budget vs actual pack",
+     "body": "Monthly finance exports into a budget vs actual pack."
+    }
+   ],
+   "takeaway": "Each one runs on Arc's own material, and drafts only.",
+   "footer": "Module 6 / {{facts.name.reusable_instructions}}",
+   "notes": "Client example slot: from the Arc deck's skills and Work tasks."
+  },
+  {
+   "layout": "prompt",
+   "eyebrow": "Personal agents",
+   "header": "Find your own",
+   "label": "Prompt / personal-agent-ideas",
+   "prompt": "Now that you know about me and my role, suggest 5 personal agent ideas. For each, explain the task it would help with and the knowledge it would need.",
+   "takeaway": "Run it in the chat where it already knows your role.",
+   "footer": "Module 6 / {{facts.name.reusable_instructions}}",
+   "notes": ""
+  },
+  {
+   "layout": "prompt",
+   "eyebrow": "Personal agents",
+   "header": "Build a dashboard with Work",
+   "label": "Prompt / work-dashboard",
+   "prompt": "Using the attached registration data, build me an interactive dashboard. Show repeat attendees, attendance by event type and month, and the 3 biggest engagement trends. Ask me 2-3 questions first, one at a time. Show me your plan before building.",
+   "takeaway": "Use an anonymised registration export: no student names or IDs.",
+   "footer": "Module 6 / {{facts.name.reusable_instructions}}",
+   "notes": "ChatGPT platform note: the Arc deck's Work dashboard prompt. Work builds it as a Site."
+  },
+  {
+   "layout": "content",
+   "eyebrow": "Personal agents",
+   "header": "Tasks you can hand off to {{facts.name.hand_off}}",
+   "cards": [
+    {
+     "title": "Finance",
+     "body": "A monthly budget vs actual pack. Show me your plan first."
+    },
+    {
+     "title": "Events",
+     "body": "A stallholder FAQ from emails. Show me your plan first."
+    },
+    {
+     "title": "Comms",
+     "body": "One event briefing into a full comms set. Show me your plan first."
+    }
+   ],
+   "takeaway": "Every task ends with a rule: invent nothing, and mark anything missing.",
+   "footer": "Module 6 / {{facts.name.reusable_instructions}}",
+   "notes": "Client example slot (Arc deck): 3 tasks by team, each ending \"Show me your plan first\" and with a rule against inventing."
+  },
+  {
+   "layout": "prompt",
+   "eyebrow": "Personal agents",
+   "header": "Build your daily brief",
+   "label": "Prompt / daily-brief-detailed",
+   "prompt": "Help me create a daily briefing prompt that I can schedule on a regular basis (daily) to keep me up to date with my emails, chat messages and calendar. Ask me 5 clarifying questions, one at a time, until you have the info you need.",
+   "takeaway": "The easiest first agent: your email, chat messages and calendar, ready when you start work.",
+   "footer": "Module 6 / 10 min"
+  },
+  {
+   "layout": "timer",
+   "eyebrow": "Activity / 10 min",
+   "header": "Build your daily brief",
+   "time": "10:00",
+   "tasks": [
+    "Run the prompt and answer the 5 questions",
+    "Plan the structure, the timing and what happens next",
+    "Run the brief once on your real inbox"
+   ],
+   "footer": "Module 6 / 10 min",
+   "notes": "Timing, for example weekdays at 7:30am. What happens next: draft replies only; nothing sent. Save it in {{facts.name.agent}} where your plan allows. Done when the brief has run once on your real inbox and you know when it will run next. Arc: the /arc-daily-brief idea from Calendar, Outlook and Teams. Talk track: keep the agent to drafting. Nothing gets sent, deleted or changed without you reading it first."
+  },
+  {
+   "layout": "content",
+   "eyebrow": "Module 6 / Key learnings",
+   "header": "What you can do now",
+   "cards": [
+    {
+     "title": "One job each",
+     "body": "Know the process first, then save it as a skill."
+    },
+    {
+     "title": "Find and use it",
+     "body": "{{facts.path.skills}}, or @ and its name."
+    },
+    {
+     "title": "Project or skill",
+     "body": "What to know, or how to do it."
+    },
+    {
+     "title": "Hand off to {{facts.name.hand_off}}",
+     "body": "Instructions plus tools plus a trigger. Start with your daily brief."
+    }
+   ],
+   "takeaway": "Building for teams, maintaining skills and custom agents come in the 201.",
+   "footer": "Module 6 / {{facts.name.reusable_instructions}}"
+  },
+  {
+   "layout": "section",
+   "label": "Wrap-up / 1 exercise / 5 min",
+   "headline": "Wrapping up",
+   "sub": "A long journey. Well done on finishing the first big part.",
+   "footer": "Wrapping up"
+  },
+  {
+   "layout": "table",
+   "eyebrow": "Wrapping up",
+   "header": "What you've learnt",
+   "columns": [
+    "",
+    "You can now"
+   ],
+   "widths": [
+    1,
+    10
+   ],
+   "rows": [
+    [
+     "1",
+     "Personalise your settings so {{facts.name.platform}} knows how to work with you: {{facts.path.custom_instructions}}"
+    ],
+    [
+     "2",
+     "Find each feature, and use it beside your apps. {{facts.connectors.visibility}}"
+    ],
+    [
+     "3",
+     "Create better prompts: RCRO first, then the line for your job"
+    ],
+    [
+     "4",
+     "Create a research report with {{facts.name.long_research}}, starting from the decision it supports"
+    ],
+    [
+     "5",
+     "Use {{facts.name.saved_workspace}} to organise your work, starting with one at the right level"
+    ],
+    [
+     "6",
+     "Build {{facts.name.reusable_instructions}} for work you repeat, one job each, and schedule your daily brief"
+    ]
+   ],
+   "footer": "Wrapping up",
+   "notes": "Talk track: ask each person to name the one thing they will try first this week. Saying it out loud is the first commitment."
+  },
+  {
+   "layout": "content",
+   "eyebrow": "Wrapping up",
+   "header": "What do I do next? Play in the sandbox",
+   "cards": [
+    {
+     "number": "Task 1",
+     "title": "RCRO",
+     "body": "Rewrite one real request with RCRO."
+    },
+    {
+     "number": "Task 2",
+     "title": "Restrict",
+     "body": "Run one Restrict check on a public document you know well."
+    },
+    {
+     "number": "Task 3",
+     "title": "Your project",
+     "body": "Move one chat into your project and start the next related chat there."
+    }
+   ],
+   "takeaway": "Low-stakes work first, so you can spot what it gets right.",
+   "footer": "Wrapping up",
+   "notes": "{{facts.name.hand_off}} users, a first solo task: point it at last month's event registration exports and ask for one attendance summary deck, then check every number (client example slot, AIRE draft from the Arc dashboard example)."
+  },
+  {
+   "layout": "handout",
+   "eyebrow": "Action plan",
+   "header": "Plan your first week",
+   "dek": "One specific habit, not \"use AI more\". Do it within a week.",
+   "format": "A4 action plan",
+   "fields": [
+    {
+     "label": "The task",
+     "body": "What it is and how often you do it."
+    },
+    {
+     "label": "The tool",
+     "body": "A chat, a project, a skill or {{facts.name.hand_off}}."
+    },
+    {
+     "label": "Your first prompt",
+     "body": "Or the name of what you saved."
+    },
+    {
+     "label": "When",
+     "body": "The day and time you'll do it."
+    },
+    {
+     "label": "The one check",
+     "body": "A number, a claim or a source you'll verify.",
+     "risk": true
+    },
+    {
+     "label": "What you need first",
+     "body": "Access, a file or a question for us."
+    }
+   ],
+   "footer": "Wrapping up / 5 min",
+   "notes": "Copy the plan into your notes or a calendar invite. Done when the plan has a day and a time."
+  },
+  {
+   "layout": "table",
+   "eyebrow": "Wrapping up",
+   "header": "4 weeks, one habit each",
+   "columns": [
+    "Week",
+    "Do this once"
+   ],
+   "widths": [
+    1,
+    10
+   ],
+   "rows": [
+    [
+     "1",
+     "Write one RCRO prompt a day for a real task, and critique the weakest one"
+    ],
+    [
+     "2",
+     "Run one research report on a question your team is asking, and check its sources"
+    ],
+    [
+     "3",
+     "Move one workstream into a project and run every related chat from there"
+    ],
+    [
+     "4",
+     "Build one simple skill for a task you repeat, and share it with a colleague"
+    ]
+   ],
+   "footer": "Wrapping up"
+  },
+  {
+   "layout": "table",
+   "eyebrow": "Wrapping up",
+   "header": "Your prompt library",
+   "columns": [
+    "Prompt",
+    "Use it to"
+   ],
+   "widths": [
+    3,
+    8
+   ],
+   "rows": [
+    [
+     "critique",
+     "Rate a prompt out of 10 with RCRO and rewrite it"
+    ],
+    [
+     "prompt-booster",
+     "Rewrite a basic prompt for a better outcome"
+    ],
+    [
+     "3 guardrails",
+     "Limit the sources, require evidence, flag gaps"
+    ],
+    [
+     "Go deeper",
+     "What am I missing? Is there a better way to approach this?"
+    ],
+    [
+     "research-ideas-decision",
+     "Find research ideas tied to a decision"
+    ],
+    [
+     "skill-build-own",
+     "Build a skill from an interview"
+    ]
+   ],
+   "footer": "Wrapping up",
+   "notes": "The longer interview prompts stay in their modules in the workbook."
+  },
+  {
+   "layout": "steps",
+   "eyebrow": "Wrapping up",
+   "header": "If you need us, we can speed up the next step",
+   "steps": [
+    {
+     "title": "Workshop 101, today",
+     "body": "Personalise, tour, prompting, research, projects, skills and Work."
+    },
+    {
+     "title": "Workshop 201",
+     "body": "Bespoke workflows, advanced Work, your business ecosystem, custom agents."
+    },
+    {
+     "title": "Your review",
+     "body": "If you learnt something, leave AIRE a review. The link is on the slide."
+    }
+   ],
+   "takeaway": "Thank you.",
+   "footer": "Wrapping up"
+  }
+ ]
+}

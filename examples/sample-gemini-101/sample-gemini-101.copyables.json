@@ -1,0 +1,156 @@
+[
+ {
+  "id": "custom-instructions",
+  "label": "The interview prompt",
+  "slide": 14,
+  "page": "",
+  "text": "Help me create my custom instructions for Gemini for work: a concise, durable, paste-ready set of account-wide instructions that help Gemini work effectively with me across normal chats and any tasks or tools I have enabled.\n\nInclude only information and preferences that stay useful across my work. No temporary project details, one-off workflows or specific client or colleague information.\n\nRULES\n- Ask a maximum of 10 questions in total, and fewer where possible.\n- Ask one question at a time. Each question covers one topic only.\n- Every question is multiple choice: 3-5 lettered options plus \"Other\". Allow multiple selections where it makes sense.\n- Adapt each question to my earlier answers. Never ask for something I have already confirmed.\n- Do not invent or assume details. If you are unsure, say so.\n- Do not ask about tools, connectors or agentic features unless I tell you I use them.\n\nSTEP 1: WHAT YOU KNOW ABOUT ME\nIf you have reliable knowledge of me from past conversations or memory, briefly summarise your understanding of my role, responsibilities, who I produce work for and my most frequent tasks. Then use up to 3 questions to confirm or correct it.\nIf you have no reliable knowledge of me, skip the summary and use up to 3 questions to establish those same 4 things.\n\nSTEP 2: FILL THE GAPS\nUse the remaining questions to cover, in this order of priority:\n1. My main goals when using Gemini, and the tasks I most want help with\n2. Detail level, tone, formatting and writing style\n3. Language, spelling variant (for example UK, US or Australian English), units and date format\n4. How I want Gemini to handle my ideas and decisions: challenge weak assumptions and suggest alternatives, or mainly do what I ask\n5. How proactive I want Gemini to be, including when to ask before acting\n6. My common audiences\n7. My accuracy and human-review requirements\n8. Anything I want Gemini to avoid\n9. Systems or sources of truth I rely on (only if I use connected tools)\n\nSTEP 3: WRITE MY INSTRUCTIONS\n# My role and context\n# Goals and priorities\n# How to work with me\n# Response and communication preferences\n# Tools and information sources\n# Accuracy and decision-making\n# Avoid\n\nOutput format:\n- Put the complete instructions in a single code block with no commentary inside it.\n- Keep them to 250-350 words, written as direct instructions to Gemini, not a summary of the interview.\n- Do not repeat a preference in more than one section.\n- Separate confirmed facts from assumptions.\n- Always include this rule: ask before consequential actions such as sending, publishing, deleting, purchasing or materially changing external information, unless I have explicitly authorised it.\n- Include the challenge-or-execute rule only as I answered in question 4.\n- Omit the \"Tools and information sources\" heading if I use no connected tools.\n\nSTEP 4: REVIEW\nAfter the code block, ask what I would change and make one revision pass."
+ },
+ {
+  "id": "accuracy-rules",
+  "label": "Add the accuracy rules (optional)",
+  "slide": 19,
+  "page": "",
+  "text": "When I give you documents or emails, use only that material unless I say otherwise. Tell me if you go beyond it.\nIf information is missing or unclear, write [NOT STATED] rather than guessing.\nWhen you summarise or extract from a source, say which email, file, page or clause each point came from.\nLabel anything that is your assumption, estimate or interpretation, so I can tell it apart from fact.\nNever invent names, dates, figures, fees, deadlines or attachments.\nIf an email chain has conflicting or updated instructions, use the latest one and flag the conflict.\nIf you're not confident in an answer, say so and tell me what I should check."
+ },
+ {
+  "id": "app-prompts",
+  "label": "Find your best prompts for each app",
+  "slide": 36,
+  "page": "",
+  "text": "Look across my recent chats and the apps you can reach to understand the work I actually do: the documents I write and re-write, the emails and threads I handle repeatedly, the meetings I prepare for and follow up on, the data I work with, and the decks I build.\nBased on that, and what you know about my role, responsibilities and goals, give me a summary of how I work in each app and 2 prompts each for the following: email, calendar, documents, slide decks and spreadsheets."
+ },
+ {
+  "id": "email-thread-reply",
+  "label": "Summarise a long email and draft a reply",
+  "slide": 37,
+  "page": "",
+  "text": "Summarise this thread in 5 bullet points: what the client is asking, any figures or dates, and what they need from us. Then draft a reply in my tone that answers each question. If I need to check something before replying, list it at the top. Don't send anything."
+ },
+ {
+  "id": "rcro-template",
+  "label": "The RCRO template",
+  "slide": 47,
+  "page": "",
+  "text": "Role: You are an expert ...\nContext: I am a ... This is my context ... I am trying to ...\nRequest: You need to ...\nOutput: Provide me a list, table, ranking, prioritised by ... (summary, bullet points etc.)"
+ },
+ {
+  "id": "rcro-client",
+  "label": "The same ask, 2 ways",
+  "slide": 48,
+  "page": "",
+  "text": "One-line ask:\nWrite an email reminding clients about BAS.\n\nRCRO:\nRole: You are a senior client manager at an Australian accounting practice.\nContext: We have 120 small business clients who lodge quarterly BAS. The October quarter is due on 28/11/2026, and many clients send their documents late.\nRequest: Write a reminder email that gets their documents to us this week.\nOutput: A subject line and an email under 150 words, in plain English, ending with a 3-item checklist."
+ },
+ {
+  "id": "critique",
+  "label": "Get it to critique your prompt",
+  "slide": 49,
+  "page": "",
+  "text": "Rate my prompt out of 10 using RCRO, then rewrite it."
+ },
+ {
+  "id": "prompt-feedback",
+  "label": "Get it to help you write the prompt",
+  "slide": 50,
+  "page": "",
+  "text": "Based on what you know about me, how could I have improved my original prompt to give me a better outcome?"
+ },
+ {
+  "id": "restrict-sample",
+  "label": "No task to hand? Try Restrict",
+  "slide": 53,
+  "page": "",
+  "text": "Using only this report, what is the fixed fee for the 2026 company tax return? If anything needed isn't in the report, write NOT STATED. Flag up to 3 gaps that would change the recommendation."
+ },
+ {
+  "id": "prompt-booster",
+  "label": "Use our prompt booster",
+  "slide": 60,
+  "page": "",
+  "text": "Based on what you know about me, can you rewrite my prompt to give me a better outcome?\n[INSERT PROMPT]"
+ },
+ {
+  "id": "research-ideas-decision",
+  "label": "Step 1: find an idea",
+  "slide": 68,
+  "page": "",
+  "text": "Based on what you know about me, suggest 5 deep research ideas that could inform a practical business decision. For each, explain the decision it would support."
+ },
+ {
+  "id": "research-prompt-build",
+  "label": "Step 2: build the prompt",
+  "slide": 69,
+  "page": "",
+  "text": "Help me write a deep research prompt for idea [X]. Focus on the decision, audience, stakeholder groups, sources, exclusions and final report structure."
+ },
+ {
+  "id": "executive-document",
+  "label": "Turn it into something you can share",
+  "slide": 74,
+  "page": "",
+  "text": "Can you turn these reports into a presentable, 10-page document for executives?"
+ },
+ {
+  "id": "project-find-3-levels",
+  "label": "Step 1: find the right notebook",
+  "slide": 83,
+  "page": "",
+  "text": "I want to set up a saved workspace (a notebook in Gemini) for work I do regularly. A saved workspace is a dedicated space that keeps related chats, files and instructions together, so I don't have to re-explain context every time.\nThere are 3 levels of saved workspace:\n\n* Level 1, Hub: groups chats on one recurring topic. No instructions needed, maybe one reference file. Fits when I've had 3 or more chats on the same subject.\n* Level 2, Workspace: instructions and files for one defined body of work, such as a recurring meeting, a client, a large project or a document I keep producing. Fits when I keep re-explaining context, re-uploading the same files or correcting the same style issues.\n* Level 3, System: instructions that run a set workflow, with a trigger, inputs, steps that pull from my connected apps, a fixed output and a quality check. Fits when I do the same sequence across the same apps every time.\nLevel 2 tells you what to know. Level 3 tells you what to do, in order.\n\nStep 1: Discover. Don't ask me anything yet.\nBuild a picture of my work from everything available to you: my recent chats, saved memory, custom instructions, preferences, existing saved workspaces and connected apps. Only name apps you can confirm are connected.\nThen tell me in 3 short lines: what I work on most, which apps I use, and which tasks repeat. Don't comment on what you can or can't access. Just work from what you have.\nIf you have nothing to work from at all, skip the summary and ask me: \"What are the 5 things you use AI for most often?\" Then wait.\nStep 2: Interview me. Ask up to 3 questions, one at a time, to fill the gaps in what you found. Don't suggest answers. Dig into my answers: what triggers the work, who it's for, which files or apps it involves, and what makes it tedious.\nStep 3: Propose. Give me one saved workspace idea at each level. For each, give a name, what it's for, and the evidence behind it (for example, \"you've had 4 chats about board reports\"). If I already have a saved workspace on that topic, propose upgrading it to the next level instead of creating a new one. If the evidence for a level is thin, say so rather than invent one. Then recommend the one I should build first and tell me why in one sentence.\nStep 4: Build. Once I agree, give me:\n\n* A name and one-line description\n* Instructions to paste into the saved workspace (Levels 2 and 3). For Level 3, list the steps in order, name the connected app used at each step, and set the output format.\n* A list of files to upload\n* Setup steps for the platform I'm using\n* The exact first message to send in the new saved workspace to test it\n\nRules:\n\n* Keep every message short and ask one question at a time.\n* Only plan for information I can upload or that you can reach through my connected apps.\n* Never quote or repeat personal or sensitive details from my past chats, including details about colleagues, clients or customers. Refer to topics, not content.\n* In Steps 3 and 4, always recommend an option rather than leave the choice to me."
+ },
+ {
+  "id": "project-build-3-levels",
+  "label": "Step 2: build it",
+  "slide": 84,
+  "page": "",
+  "text": "Now help me build the saved workspace [X]. Match the depth to its level: keep a Level 1 build short, and give a Level 3 build in full. Give me the steps below in order.\n\n1. Create the saved workspace\nGive me click-by-click steps to create a saved workspace (a notebook in Gemini) on the platform I'm using. If you're not sure of a current menu label, tell me what to look for rather than guess.\n2. Name and description\nGive me a short, clear name and a one-line description of what it's for.\n3. Files to upload (Levels 2 and 3)\nList the specific documents I should add, with one line on why each one matters. If a document lives in an app you're already connected to, tell me whether to upload a copy or have you read it from the app, and recommend one. Keep it to the files that will change your answers. For Level 1, skip this step or suggest one reference file at most.\n4. Instructions (Levels 2 and 3)\nWrite the instructions ready to paste into the saved workspace.\n\n* Level 2: who I am in this work, the context you need, what good output looks like, and the style rules I keep correcting.\n* Level 3: everything in Level 2, plus the workflow: what triggers it, the inputs I'll give, the steps in order with the connected app used at each step, the output format, and a quality check to run before handing anything back.\nFor Level 1, say that no instructions are needed and why.\n\n5. Chats to bring in\nList the themes from my past chats that belong in this saved workspace, so I can move those chats in if my platform allows it. Then give me 3 starter chats to open inside it, each with its opening message.\n6. Test it\nGive me the exact first message to send in the new saved workspace, and 2 or 3 signs that the response shows it is working.\n\nRules:\n\n* Keep it short. Use plain language and no jargon.\n* Never include personal or sensitive details about colleagues, clients or customers in the name, files or instructions.\n* Only plan around files I can upload and apps you can confirm are connected.\n* Recommend one option wherever there's a choice."
+ },
+ {
+  "id": "skill-ideas",
+  "label": "Find where one would help you most",
+  "slide": 101,
+  "page": "",
+  "text": "Based on what you genuinely know about me, my role, and the way I work, identify 10 reusable instruction sets (Skills in Gemini) that would be genuinely useful for me to build.\nUse any relevant context you already have access to, such as previous conversations, email, calendar, files, or connected tools, to identify recurring patterns in my work. Do not invent patterns from information you cannot access.\nA strong reusable instruction set should usually support a specific, repeatable workflow where I repeatedly:\n- Follow similar steps\n- Apply the same rules, judgement, methodology, or quality standards\n- Use similar inputs, templates, examples, or reference material\n- Produce the same type of output\n- Or would benefit from you performing the task more consistently\nOnly recommend something if a reusable instruction set would genuinely improve the workflow.\nDo not recommend tasks that would be better handled by:\n- My custom instructions\n- A saved workspace (a notebook in Gemini)\n- A simple one-off or saved prompt\n- A basic connector action\n- A scheduled automation\n- Your normal capabilities without additional instructions\nPrefer focused instruction sets that solve one clearly defined workflow over broad assistants that try to do many unrelated things.\nCREATE A MIX OF COMPLEXITIES\nDo not give me only advanced or highly automated ideas.\nGenerate:\n- 4 Simple / straightforward ideas\n- 3 Medium-complexity ideas\n- 3 Advanced / complex ideas\nUse these definitions:\nSIMPLE / STRAIGHTFORWARD\nA focused workflow that can mostly be handled through clear instructions, rules, examples, checklists, or output templates. It should be relatively quick to create and easy to understand.\nMEDIUM\nA more structured workflow involving several steps, decision logic, multiple input types, reusable reference material, or use of one or more connected tools.\nADVANCED / COMPLEX\nA multi-step workflow that may coordinate multiple tools, connectors, files, data sources, conditional logic, or specialised reference material. It should only be suggested where the additional complexity creates meaningful value.\nFor each idea provide:\n- Name\n- Complexity: Simple, Medium, or Advanced\n- What it does, in one sentence\n- Typical trigger: when I would use it or when you should recognise it is relevant\n- What it standardises, such as process, methodology, reference knowledge, decision criteria, or output format\n- How often I would realistically use it\n- Why a reusable instruction set is better for this workflow than simply prompting you normally\nPresent the 10 ideas in a concise table, grouped by complexity.\nThen recommend the 3-4 strongest candidates to build first.\nPrioritise candidates based on:\n- Frequency of use\n- Clear repeatability\n- Meaningful time saving or quality improvement\n- Consistent inputs, process, or outputs\n- Clear fit for a reusable instruction set\n- Ease of implementation relative to the value created\nDo not automatically prioritise the most complex ideas. A simple one I would use several times a week should rank above an advanced one I might rarely use.\nAvoid generic ideas such as \"Research Assistant\", \"Writing Assistant\", \"Email Assistant\", or \"Productivity Assistant\" unless there is a clearly defined repeatable workflow behind them.\nThe goal is to identify instruction sets I would genuinely use repeatedly, including some quick wins I could build immediately.\nAt the end, ask me to choose one to build next."
+ },
+ {
+  "id": "skill-finder",
+  "label": "If you get stuck",
+  "slide": 102,
+  "page": "",
+  "text": "Help me figure out a reusable instruction set (a skill in Gemini) I can build for myself. Ask me questions one at a time about my work, the tools and connectors I use, and where I lose time. Then suggest 3 ideas with a short reason for each."
+ },
+ {
+  "id": "skill-email-triage",
+  "label": "Let's build one together: email triage",
+  "slide": 104,
+  "page": "",
+  "text": "Help me build a reusable instruction set (a skill in Gemini) called email-triage. Read my email inbox and sort each one into Client deadline this week, ATO correspondence, Billing or FYI. For each action, give the project, what's needed, by when and who it's from. Draft a short reply in my tone for anything that needs one. Before you build it, ask me up to 4 questions, one at a time, about how I handle email now."
+ },
+ {
+  "id": "skill-build-own",
+  "label": "Build your own",
+  "slide": 105,
+  "page": "",
+  "text": "I want to build one reusable instruction set (a skill in Gemini) for something I do regularly.\nA reusable instruction set is a saved set of instructions that teaches you how to do one step of my work my way, so I can reuse it whenever that moment comes up, without explaining it again.\n\nStep 1: Interview me\nUse what you know about me to ask sharper questions, but don't suggest answers or give me options. I want to think this through myself. Ask me up to 4 questions, one at a time, to uncover a task I repeat that follows the same steps each time. Dig into my answers rather than moving on: ask what triggers it, who it's for, and what makes it tedious. Then tell me in 2 sentences the process you heard, and check you've got it right.\n\nStep 2: Break it down\nLay out that process in 4 to 6 steps. Ask me no more than 2 questions to fill the gaps. Then recommend the one step that would save me the most time as a reusable instruction set, and tell me why in one sentence.\n\nStep 3: Build it\nWrite it: a name, when to use it, the steps, and the output format. Only plan for information I can paste in or that you can reach with my connected apps. Don't include personal details about clients or colleagues. Give it to me ready to save, and tell me exactly what to type in a new chat to test it.\n\nKeep every message short and ask one question at a time. In Steps 2 and 3, always recommend an option rather than leaving it to me."
+ },
+ {
+  "id": "skill-update",
+  "label": "Update yours",
+  "slide": 112,
+  "page": "",
+  "text": "Update the [name] instructions. [Say what to change, for example: \"Put the verdict column first\" or \"Always end with the 3 questions I should ask next.\"]\nKeep everything else the same. Show me the new description and instructions, then package it again so I can save it."
+ },
+ {
+  "id": "personal-agent-ideas",
+  "label": "Find your own agent ideas",
+  "slide": 116,
+  "page": "",
+  "text": "Now that you know about me and my role, suggest 5 personal agent ideas. For each, explain the task it would help with and the knowledge it would need."
+ },
+ {
+  "id": "daily-brief-detailed",
+  "label": "Build your daily brief",
+  "slide": 117,
+  "page": "",
+  "text": "Help me create a daily briefing prompt that I can schedule on a regular basis (daily) to keep me up to date with my emails, chat messages and calendar. Ask me 5 clarifying questions, one at a time, until you have the info you need."
+ }
+]

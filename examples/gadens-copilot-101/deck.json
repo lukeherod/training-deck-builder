@@ -1,0 +1,2548 @@
+{
+ "source": "sources/_template/101.md (updated 19/11/2026) with sources/copilot/facts.md and examples/gadens-copilot-101/client.md. Copilot platform notes included. 2 sessions: Session 1 intro and Modules 1 to 3, Session 2 Modules 4 to 6 and wrap-up.",
+ "facts": "../../sources/copilot/facts.md",
+ "slides": [
+  {
+   "layout": "title",
+   "headline": "AI Upskilling for Gadens",
+   "sub": "{{facts.name.platform}} AI 101 Foundations",
+   "meta": "[Session date] / 2 sessions / [Trainer name], AI Trainer",
+   "notes": "Session 1: intro and template Modules 1 to 3 (v4 Modules 1 to 4; accuracy sits in Module 3, and the in-app work from v4 Module 6 sits in Module 2). Session 2: template Modules 4 and 6 (v4 Module 5) and wrap-up. Module 5, saved workspaces, is hidden: v4 does not teach it. The session date is not in the v4 deck; the trainer fills it. No approved Gadens logo supplied, so client_logo is empty."
+  },
+  {
+   "layout": "content",
+   "eyebrow": "Introduction",
+   "header": "A little bit about AIRE",
+   "cards": [
+    {
+     "title": "Our goal",
+     "body": "Teams 30 to 40% more productive within 30 days."
+    },
+    {
+     "title": "Your platform",
+     "body": "We train your team on your chosen platform. For Gadens, that is {{facts.name.platform}}."
+    },
+    {
+     "title": "Your trainer",
+     "body": "[Trainer name], AI Trainer."
+    }
+   ],
+   "takeaway": "Today is hands on: laptops open, workbook open.",
+   "footer": "Session 1 / Introduction"
+  },
+  {
+   "layout": "content",
+   "eyebrow": "Introduction",
+   "header": "More than the skills, we teach control",
+   "cards": [
+    {
+     "title": "Conductors",
+     "body": "We design the flow and decide what good looks like."
+    },
+    {
+     "title": "Teachers",
+     "body": "We give AI the context and examples it needs."
+    },
+    {
+     "title": "Validators",
+     "body": "We check every output before anyone relies on it."
+    }
+   ],
+   "takeaway": "AI isn't replacing humans. It's demanding better ones. We drive.",
+   "footer": "Session 1 / Introduction",
+   "notes": "Talk track: Today is about control, not tricks. You will leave able to set the tool up, steer it and check what it gives you."
+  },
+  {
+   "layout": "content",
+   "eyebrow": "Introduction",
+   "header": "How AI feels right now",
+   "cards": [
+    {
+     "title": "Excitement",
+     "body": "The opportunity is real, and everyone can see it."
+    },
+    {
+     "title": "Pressure",
+     "body": "From the board and the CEO, to show results now."
+    },
+    {
+     "title": "Anxiety",
+     "body": "The fear of falling behind."
+    }
+   ],
+   "takeaway": "Together they drive ready, fire, aim. Everyone feels behind, including the people ahead.",
+   "footer": "Session 1 / Introduction"
+  },
+  {
+   "layout": "stat",
+   "eyebrow": "Introduction",
+   "header": "What we're seeing in our sessions",
+   "stats": [
+    {
+     "figure": "30%",
+     "label": "Little to no use of AI tools"
+    },
+    {
+     "figure": "50%",
+     "label": "A personal account as a search engine",
+     "risk": true
+    },
+    {
+     "figure": "15%",
+     "label": "Paid account, agents and connectors"
+    },
+    {
+     "figure": "5%",
+     "label": "The tool inside a connected system"
+    }
+   ],
+   "takeaway": "If you feel behind, you are in the majority. Today moves you past the 50%.",
+   "source": "AIRE, observations across our client training sessions, 2026",
+   "footer": "Session 1 / Introduction",
+   "notes": "AI adoption is fragmented: enterprise software with a bolt-on model on one side, stand-alone AI platforms on the other. Copilot sits inside Microsoft 365, where Gadens already works."
+  },
+  {
+   "layout": "content",
+   "eyebrow": "Introduction",
+   "header": "Is {{facts.name.platform}} safe for our work?",
+   "cards": [
+    {
+     "title": "Inside the boundary",
+     "body": "{{facts.data.boundary}}"
+    },
+    {
+     "title": "It sees what you can see",
+     "body": "{{facts.connectors.visibility}} So it may surface old drafts or another client's work."
+    },
+    {
+     "title": "The real risk at Gadens",
+     "body": "Personal tools used for work. Keep work conversations, data and questions inside the work boundary."
+    }
+   ],
+   "takeaway": "Your Gadens work account is the safe one. Keep personal tools out of client work.",
+   "footer": "Session 1 / Introduction",
+   "notes": "Talk track: The business account is the safe one. The risk is the personal account on your phone, so keep work inside the work account. Client example slot (client.md, intro): Gadens v4 slides 4 to 6 and 24. Source: Gadens v4 deck, slides 4 to 6 and 24, read 19/11/2026."
+  },
+  {
+   "layout": "table",
+   "eyebrow": "Introduction",
+   "header": "What we'll cover",
+   "columns": [
+    "Session",
+    "Module",
+    "Topic",
+    "You leave able to"
+   ],
+   "widths": [
+    1.3,
+    1.3,
+    4,
+    5
+   ],
+   "rows": [
+    [
+     "1",
+     "1",
+     "Personalising {{facts.name.platform}}",
+     "Set Copilot up to work your way"
+    ],
+    [
+     "1",
+     "2",
+     "Platform tour",
+     "Find every control, and use Copilot inside your apps"
+    ],
+    [
+     "1",
+     "3",
+     "The art of prompting",
+     "Write prompts that land, and check the evidence"
+    ],
+    [
+     "2",
+     "4",
+     "Deep research",
+     "Run a cited {{facts.name.long_research}} report"
+    ],
+    [
+     "2",
+     "6",
+     "Agents, built-in and your own",
+     "Build an agent and schedule your daily brief"
+    ]
+   ],
+   "footer": "Session 1 / Introduction",
+   "notes": "Session 1: intro and template Modules 1 to 3 (v4 Modules 1 to 4; accuracy sits in Module 3, and the in-app work from v4 Module 6 sits in Module 2). Session 2: template Modules 4 and 6 (v4 Module 5) and wrap-up. Module 5, saved workspaces, is hidden: v4 does not teach it."
+  },
+  {
+   "layout": "content",
+   "eyebrow": "Introduction",
+   "header": "Before you start",
+   "cards": [
+    {
+     "title": "Work account",
+     "body": "Use your work {{facts.name.platform}} account, not a personal one."
+    },
+    {
+     "title": "Approved information only",
+     "body": "Follow the firm's confidentiality rules. Practise on a sanitised copy."
+    },
+    {
+     "title": "Check every output",
+     "body": "Copilot prepares, you decide."
+    },
+    {
+     "title": "Fill the brackets",
+     "body": "Replace anything in [square brackets] before you send a prompt."
+    }
+   ],
+   "takeaway": "Open a few Copilot tabs: separate tabs, separate tasks.",
+   "footer": "Session 1 / Introduction"
+  },
+  {
+   "layout": "content",
+   "eyebrow": "Introduction",
+   "header": "A reminder before we start",
+   "cards": [
+    {
+     "title": "Be open to challenges",
+     "body": "This is a new digital skill set."
+    },
+    {
+     "title": "Be patient",
+     "body": "We all learn at different paces."
+    },
+    {
+     "title": "Be ambitious",
+     "body": "Try it on real work, not just the examples."
+    }
+   ],
+   "takeaway": "Laptops open, workbook open. Every prompt is in it, ready to copy.",
+   "footer": "Session 1 / Introduction",
+   "notes": "Talk track: This is hands-on. Copy prompts from the workbook rather than typing them, and replace every square bracket before you press send."
+  },
+  {
+   "layout": "section",
+   "label": "Module 1 / 1 exercise / 10 min",
+   "headline": "Personalising {{facts.name.platform}}",
+   "sub": "Copilot works better when it knows who you are and how you work.",
+   "footer": "Session 1 / Module 1"
+  },
+  {
+   "layout": "content",
+   "eyebrow": "Personalising Copilot",
+   "header": "Context is the foundation for intelligence",
+   "cards": [
+    {
+     "number": "1",
+     "title": "Who am I as a user?",
+     "body": "Your preferences, goals, communication style and habits."
+    },
+    {
+     "number": "2",
+     "title": "What is my role?",
+     "body": "Your responsibilities, objectives, priorities and decision scope."
+    },
+    {
+     "number": "3",
+     "title": "What is the business?",
+     "body": "Your company, structure, processes, products and strategic goals."
+    },
+    {
+     "number": "4",
+     "title": "What is the industry?",
+     "body": "Your market, regulations, trends and industry language."
+    }
+   ],
+   "takeaway": "With all 4 set, every conversation starts with better context.",
+   "footer": "Session 1 / Module 1",
+   "notes": "Organisation-wide settings hold the context and standards that apply to everyone. Talk track: Most people give the tool none of these layers, then wonder why the answer is generic. Today we set the first 2 for you; the firm can set the rest once for everyone."
+  },
+  {
+   "layout": "content",
+   "eyebrow": "Personalising Copilot",
+   "header": "Context comes from 3 places",
+   "cards": [
+    {
+     "title": "Memory",
+     "body": "What it builds up over time."
+    },
+    {
+     "title": "Custom instructions",
+     "body": "What you tell it once."
+    },
+    {
+     "title": "Your prompt",
+     "body": "What you give it each time."
+    }
+   ],
+   "takeaway": "Most people only use the third. Set the first 2 and every prompt starts from a better place.",
+   "footer": "Session 1 / Module 1"
+  },
+  {
+   "layout": "steps",
+   "eyebrow": "Personalising Copilot",
+   "header": "Have Copilot interview you",
+   "steps": [
+    {
+     "title": "Run the interview",
+     "body": "Paste the prompt into a new chat. It asks up to 10 questions, one at a time."
+    },
+    {
+     "title": "Answer honestly",
+     "body": "Pick an option or write your own. Each question adapts to your last answer."
+    },
+    {
+     "title": "Review the draft",
+     "body": "It writes 250 to 350 words of instructions. Ask for one revision."
+    },
+    {
+     "title": "Paste and save",
+     "body": "Copy the code block into Custom instructions, then start a new chat."
+    }
+   ],
+   "takeaway": "Reflective modelling: ask the tool to ask you the questions.",
+   "footer": "Session 1 / Module 1 / 10 min"
+  },
+  {
+   "layout": "prompt",
+   "eyebrow": "Personalising Copilot",
+   "header": "The interview prompt",
+   "label": "Prompt / custom-instructions",
+   "prompt": "Help me create my custom instructions for {{facts.name.platform}} for work: a concise, durable, paste-ready set of account-wide instructions that help {{facts.name.platform}} work effectively with me across normal chats and any tasks or tools I have enabled.\n\nRULES\n- Ask a maximum of 10 questions in total, and fewer where possible.\n- Ask one question at a time. Each question covers one topic only.\n[... The full prompt is in your workbook.]",
+   "takeaway": "10 minutes. Answer quickly; you can edit the result afterwards.",
+   "footer": "Session 1 / Module 1 / 10 min",
+   "full_prompt": "Help me create my custom instructions for {{facts.name.platform}} for work: a concise, durable, paste-ready set of account-wide instructions that help {{facts.name.platform}} work effectively with me across normal chats and any tasks or tools I have enabled.\n\nInclude only information and preferences that stay useful across my work. No temporary project details, one-off workflows or specific client or colleague information.\n\nRULES\n- Ask a maximum of 10 questions in total, and fewer where possible.\n- Ask one question at a time. Each question covers one topic only.\n- Every question is multiple choice: 3-5 lettered options plus \"Other\". Allow multiple selections where it makes sense.\n- Adapt each question to my earlier answers. Never ask for something I have already confirmed.\n- Do not invent or assume details. If you are unsure, say so.\n- Do not ask about tools, connectors or agentic features unless I tell you I use them.\n\nSTEP 1: WHAT YOU KNOW ABOUT ME\nIf you have reliable knowledge of me from past conversations or memory, briefly summarise your understanding of my role, responsibilities, who I produce work for and my most frequent tasks. Then use up to 3 questions to confirm or correct it.\nIf you have no reliable knowledge of me, skip the summary and use up to 3 questions to establish those same 4 things.\n\nSTEP 2: FILL THE GAPS\nUse the remaining questions to cover, in this order of priority:\n1. My main goals when using {{facts.name.platform}}, and the tasks I most want help with\n2. Detail level, tone, formatting and writing style\n3. Language, spelling variant (for example UK, US or Australian English), units and date format\n4. How I want {{facts.name.platform}} to handle my ideas and decisions: challenge weak assumptions and suggest alternatives, or mainly do what I ask\n5. How proactive I want {{facts.name.platform}} to be, including when to ask before acting\n6. My common audiences\n7. My accuracy and human-review requirements\n8. Anything I want {{facts.name.platform}} to avoid\n9. Systems or sources of truth I rely on (only if I use connected tools)\n\nSTEP 3: WRITE MY INSTRUCTIONS\n# My role and context\n# Goals and priorities\n# How to work with me\n# Response and communication preferences\n# Tools and information sources\n# Accuracy and decision-making\n# Avoid\n\nOutput format:\n- Put the complete instructions in a single code block with no commentary inside it.\n- Keep them to 250-350 words, written as direct instructions to {{facts.name.platform}}, not a summary of the interview.\n- Do not repeat a preference in more than one section.\n- Separate confirmed facts from assumptions.\n- Always include this rule: ask before consequential actions such as sending, publishing, deleting, purchasing or materially changing external information, unless I have explicitly authorised it.\n- Include the challenge-or-execute rule only as I answered in question 4.\n- Omit the \"Tools and information sources\" heading if I use no connected tools.\n\nSTEP 4: REVIEW\nAfter the code block, ask what I would change and make one revision pass."
+  },
+  {
+   "layout": "walkthrough",
+   "eyebrow": "Custom instructions / Step 1 of 3",
+   "header": "Save your instructions",
+   "step": 1,
+   "instruction": "In Copilot Chat, select ... at the top right, then Settings",
+   "screenshot": "copilot/settings/step-1",
+   "note": "Settings opens with Personalization in the list.",
+   "notes": "Fact path.settings: {{facts.path.settings}}.",
+   "footer": "Session 1 / Module 1"
+  },
+  {
+   "layout": "walkthrough",
+   "eyebrow": "Custom instructions / Step 2 of 3",
+   "header": "Save your instructions",
+   "step": 2,
+   "instruction": "Select Personalization, then Custom instructions",
+   "screenshot": "copilot/custom-instructions/step-1",
+   "note": "If Personalization is missing or greyed out, your admin controls it.",
+   "footer": "Session 1 / Module 1",
+   "notes": "Full path: {{facts.path.custom_instructions}}."
+  },
+  {
+   "layout": "walkthrough",
+   "eyebrow": "Custom instructions / Step 3 of 3",
+   "header": "Save your instructions",
+   "step": 3,
+   "instruction": "Select Edit instructions, paste and save",
+   "screenshot": "copilot/custom-instructions/step-2",
+   "note": "Start a new chat so your instructions take effect.",
+   "footer": "Session 1 / Module 1"
+  },
+  {
+   "layout": "timer",
+   "eyebrow": "Activity / 10 min",
+   "header": "Have it interview you",
+   "time": "10:00",
+   "tasks": [
+    "Run the prompt in a new chat and answer each question",
+    "Read the instructions and fix anything wrong",
+    "Paste them into Custom instructions, save, start a new chat"
+   ],
+   "footer": "Session 1 / Module 1 / 10 min",
+   "notes": "Done when your instructions are saved and include the rule to ask before consequential actions."
+  },
+  {
+   "layout": "prompt",
+   "eyebrow": "Personalising Copilot",
+   "header": "Add the accuracy rules (optional)",
+   "label": "Prompt / accuracy-rules",
+   "prompt": "When I give you documents or emails, use only that material unless I say otherwise. Tell me if you go beyond it.\nIf information is missing or unclear, write [NOT STATED] rather than guessing.\nWhen you summarise or extract from a source, say which email, file, page or clause each point came from.\nLabel anything that is your assumption, estimate or interpretation, so I can tell it apart from fact.\nNever invent names, dates, figures, fees, deadlines or attachments.\nIf an email chain has conflicting or updated instructions, use the latest one and flag the conflict.\nIf you're not confident in an answer, say so and tell me what I should check.",
+   "takeaway": "Each line is its own rule. Add the ones you want to the end of your instructions.",
+   "footer": "Session 1 / Module 1"
+  },
+  {
+   "layout": "walkthrough",
+   "eyebrow": "Personalising Copilot",
+   "header": "Turn on saved memories",
+   "step": 1,
+   "instruction": "Open {{facts.path.memory}}",
+   "screenshot": "copilot/memory/step-1",
+   "note": "Turn saved memories on. Copilot remembers your past chats, likes and dislikes.",
+   "footer": "Session 1 / Module 1",
+   "notes": "Admins decide whether memory is available. Outlook has its own custom instructions ({{facts.path.outlook_custom_instructions}}); Gadens v4 does not teach them, so mention only if asked."
+  },
+  {
+   "layout": "content",
+   "eyebrow": "Personalising Copilot",
+   "header": "Memory and instructions do different jobs",
+   "cards": [
+    {
+     "title": "What memory is",
+     "body": "Details Copilot saves from your chats and uses in later ones."
+    },
+    {
+     "title": "Where to manage it",
+     "body": "Read, edit or delete it in Saved memories."
+    },
+    {
+     "title": "What goes where",
+     "body": "Anything that must apply every time belongs in your instructions, not memory."
+    }
+   ],
+   "takeaway": "Memory is what it picks up. Instructions are what you decide.",
+   "footer": "Session 1 / Module 1",
+   "notes": "Talk track: Check your memory once a month and delete anything out of date."
+  },
+  {
+   "layout": "content",
+   "eyebrow": "Module 1 / Key learnings",
+   "header": "What you can do now",
+   "cards": [
+    {
+     "title": "Reflective modelling",
+     "body": "Ask the tool to ask you questions before it writes."
+    },
+    {
+     "title": "Set your instructions once",
+     "body": "Add the accuracy rules so every chat starts right."
+    },
+    {
+     "title": "Turn on saved memories",
+     "body": "Copilot learns how you work over time."
+    }
+   ],
+   "takeaway": "You are here: module 1 of 6. Next, a tour of every control you need.",
+   "footer": "Session 1 / Module 1"
+  },
+  {
+   "layout": "section",
+   "label": "Module 2 / 3 exercises / 20 min",
+   "headline": "Platform tour",
+   "sub": "The interface changes often. The controls you need stay the same.",
+   "footer": "Session 1 / Module 2"
+  },
+  {
+   "layout": "content",
+   "eyebrow": "Platform tour",
+   "header": "Copilot and Harvey: which tool for which work",
+   "cards": [
+    {
+     "title": "Copilot: the generalist",
+     "body": "The everyday tool for your inbox, your documents, your meetings, your comms and your admin."
+    },
+    {
+     "title": "Harvey: the specialist",
+     "body": "The firm's legal AI: legal analysis, legal drafting, legal research. It has its own training, separate from this program."
+    }
+   ],
+   "takeaway": "Today is Copilot only. Legal research, authorities and citations go to Harvey and primary sources.",
+   "footer": "Session 1 / Module 2",
+   "notes": "Client example slot (client.md, module-2): Gadens v4 slides 21 and 50.",
+   "tone": "cream"
+  },
+  {
+   "layout": "content",
+   "eyebrow": "Platform tour",
+   "header": "What Copilot should never do",
+   "cards": [
+    {
+     "title": "Legal judgement",
+     "body": "Copilot can draft and summarise. Advice, risk calls and legal conclusions stay with you."
+    },
+    {
+     "title": "Legal research and citations",
+     "body": "Cases, legislation and citations come from your research tools or Harvey, never from Copilot."
+    },
+    {
+     "title": "Guarantee accuracy",
+     "body": "The first output is a starting point. Review everything."
+    }
+   ],
+   "takeaway": "Use it for first drafts, summaries, plain-English rewrites, finding and formatting.",
+   "footer": "Session 1 / Module 2",
+   "notes": "Recommended uses (v4 slide 22): first drafts of routine documents and emails; summarising long documents, threads and meetings; plain-English rewrites for non-lawyer readers; finding and synthesising across your inbox and files; formatting, restructuring, tone changes.",
+   "tone": "cream"
+  },
+  {
+   "layout": "walkthrough",
+   "eyebrow": "Platform tour",
+   "header": "The home screen",
+   "step": 1,
+   "instruction": "Find the chat box, the + menu and the left menu",
+   "screenshot": "copilot/home/step-1",
+   "note": "You may see the old layout or New Copilot. Look for the controls, not their position.",
+   "footer": "Session 1 / Module 2",
+   "notes": "{{facts.setting.new_copilot}}. Point out {{facts.name.saved_workspace}} and {{facts.name.things_it_makes}} ({{facts.path.library}}). Library: your Pages and images. Talk track: Whatever you see today will move within a month. Learn what each control is for, not where it sits.",
+   "tone": "cream"
+  },
+  {
+   "layout": "table",
+   "eyebrow": "Platform tour",
+   "header": "Modes and models: one selector",
+   "columns": [
+    "Choice",
+    "Use it when"
+   ],
+   "widths": [
+    3,
+    8
+   ],
+   "rows": [
+    [
+     "Auto",
+     "Not sure which to use, and everyday work. The default"
+    ],
+    [
+     "Quick Response",
+     "Quick, simple tasks"
+    ],
+    [
+     "Think Deeper",
+     "Complex problems that need deeper thinking"
+    ],
+    [
+     "Claude (Opus), OpenAI (GPT)",
+     "The answer isn't good enough, where the tenant allows these models"
+    ]
+   ],
+   "footer": "Session 1 / Module 2",
+   "notes": "The selector holds {{facts.name.models}}. Admins can switch Claude models off. Talk track: A bigger model is not always better: it is slower. Start with Auto and step up when the answer is not good enough.",
+   "tone": "cream"
+  },
+  {
+   "layout": "walkthrough",
+   "eyebrow": "Platform tour",
+   "header": "Pick the mode or model for the job",
+   "step": 1,
+   "instruction": "Open the selector at the top of the chat",
+   "screenshot": "copilot/model-picker/step-1",
+   "note": "Auto, Quick Response and Think Deeper, then other models.",
+   "footer": "Session 1 / Module 2",
+   "tone": "cream"
+  },
+  {
+   "layout": "walkthrough",
+   "eyebrow": "Platform tour",
+   "header": "A note on images",
+   "step": 1,
+   "instruction": "Select the 9 dots in the app bar, then Create",
+   "screenshot": "copilot/images/step-1",
+   "note": "Create opens. Images take time, so explore the editor while you wait.",
+   "footer": "Session 1 / Module 2",
+   "notes": "Path: {{facts.path.create.nav}}. Brand kits: {{facts.path.brand_kits}}. Load your brand once and Copilot applies it to every image. Name a brand owner before anyone loads a kit. Capture screenshots on an AIRE or Gadens kit only.",
+   "tone": "cream"
+  },
+  {
+   "layout": "timer",
+   "eyebrow": "Activity / 5 min",
+   "header": "Create an image",
+   "time": "05:00",
+   "tasks": [
+    "Open the 9 dots in the app bar, then Create",
+    "Create a custom image for Copilot training",
+    "Download it and share it with the training team"
+   ],
+   "footer": "Session 1 / Module 2 / 5 min",
+   "notes": "Gadens v4 slides 33 and 36. Brand kits: {{facts.path.brand_kits}}.",
+   "tone": "cream"
+  },
+  {
+   "layout": "table",
+   "eyebrow": "Platform tour",
+   "header": "Chat or {{facts.name.hand_off}}?",
+   "columns": [
+    "",
+    "Chat",
+    "{{facts.name.hand_off}}"
+   ],
+   "widths": [
+    2,
+    4,
+    5
+   ],
+   "rows": [
+    [
+     "How it works",
+     "You ask, it answers, you refine",
+     "You describe what done looks like, it plans and does the steps"
+    ],
+    [
+     "Best for",
+     "Drafting, analysis, research reports, quick questions",
+     "Jobs with several steps across files, connected apps or websites"
+    ],
+    [
+     "When it runs",
+     "While you are in the conversation",
+     "It keeps going while you do something else"
+    ]
+   ],
+   "footer": "Session 1 / Module 2",
+   "notes": "Preview; show only to the enabled group. Copilot Cowork is preview, billed on top of the licence, and Gadens v4 does not teach it. Rule of thumb: if you would hand it to a colleague with a folder and a deadline, use {{facts.name.hand_off}}. Still thinking it through? Stay in Chat. Cowork is preview, for people in the enabled group only, and asks before it sends, schedules or posts. Talk track: Hand-off can do too much. Start with low-stakes tasks and ask it to show you its plan first.",
+   "hidden": true,
+   "tone": "cream"
+  },
+  {
+   "layout": "walkthrough",
+   "eyebrow": "Platform tour",
+   "header": "Switch between Chat and Cowork",
+   "step": 1,
+   "instruction": "Use the Chat and Cowork switch, top of the left menu",
+   "screenshot": "copilot/hand-off/step-1",
+   "note": "No switch? Cowork is not on for your account yet.",
+   "footer": "Session 1 / Module 2",
+   "hidden": true,
+   "notes": "Preview; show only to the enabled group. Copilot Cowork is preview, billed on top of the licence, and Gadens v4 does not teach it. ",
+   "tone": "cream"
+  },
+  {
+   "layout": "content",
+   "eyebrow": "Platform tour",
+   "header": "Connect it to your tools",
+   "cards": [
+    {
+     "title": "What it sees",
+     "body": "{{facts.connectors.visibility}}"
+    },
+    {
+     "title": "On now at Gadens",
+     "body": "Work: your Microsoft 365 email, Teams chats, files and meetings."
+    },
+    {
+     "title": "Web is separate",
+     "body": "Web is the public web. Never paste client data to get a web answer."
+    }
+   ],
+   "takeaway": "A connector is not a back door. The permissions you have today still apply.",
+   "footer": "Session 1 / Module 2",
+   "notes": "Client example slot (client.md, module-2): no later connector named; Harvey is a separate tool, not a connector. Microsoft calls them {{facts.name.connected_apps}}. Type / in the chat box to bring an email, meeting or file into the prompt: {{facts.path.references}}.",
+   "tone": "cream"
+  },
+  {
+   "layout": "walkthrough",
+   "eyebrow": "Platform tour",
+   "header": "Ground it in your work",
+   "step": 1,
+   "instruction": "Select Work, not Web, for your Microsoft 365 data",
+   "screenshot": "copilot/connectors/step-1",
+   "note": "Your screen may show Work and Web tabs or a Work IQ button.",
+   "footer": "Session 1 / Module 2",
+   "notes": "Fact path.work_toggle: {{facts.path.work_toggle}}. Gadens v4 screenshots show the Work IQ button; confirm on the day.",
+   "tone": "cream"
+  },
+  {
+   "layout": "content",
+   "eyebrow": "Platform tour",
+   "header": "Known limitations",
+   "cards": [
+    {
+     "title": "It may surface old work",
+     "body": "Old drafts or outdated documents you can technically open."
+    },
+    {
+     "title": "It may surface another client",
+     "body": "It looks across all your documents, including old clients."
+    },
+    {
+     "title": "It sees what you can see",
+     "body": "Everything you can open in Microsoft 365 is in reach."
+    }
+   ],
+   "takeaway": "Always check what it grounded on: the right client, and the latest version.",
+   "footer": "Session 1 / Module 2",
+   "tone": "cream"
+  },
+  {
+   "layout": "content",
+   "eyebrow": "Platform tour",
+   "header": "Copilot inside your apps",
+   "cards": [
+    {
+     "title": "Where it works",
+     "body": "{{facts.name.in_apps}}."
+    },
+    {
+     "title": "Where to find it",
+     "body": "Bottom right, top right or in the sidebar of each app."
+    },
+    {
+     "title": "What it works on",
+     "body": "The document, inbox or deck open in front of you."
+    }
+   ],
+   "takeaway": "Use approved files only, or a sanitised copy. Features vary by licence and app version.",
+   "footer": "Session 1 / Module 2",
+   "tone": "cream"
+  },
+  {
+   "layout": "walkthrough",
+   "eyebrow": "Inside your apps / Step 1 of 3",
+   "header": "Copilot in Word",
+   "step": 1,
+   "instruction": "Open the document, then select Copilot",
+   "screenshot": "copilot/in-apps/step-1",
+   "note": "Select a passage for a focused rewrite.",
+   "footer": "Session 1 / Module 2",
+   "tone": "cream"
+  },
+  {
+   "layout": "table",
+   "eyebrow": "Inside your apps / Word",
+   "header": "Refine documents you already have open",
+   "columns": [
+    "Team",
+    "Example file",
+    "Prompt"
+   ],
+   "widths": [
+    2,
+    3,
+    8
+   ],
+   "rows": [
+    [
+     "Legal",
+     "Draft client update.docx",
+     "Polish this draft client update for clarity and tone. Keep the facts, dates and agreed next steps unchanged. Do not add legal advice."
+    ],
+    [
+     "Legal",
+     "Internal meeting notes.docx",
+     "Turn these matter-team notes into an action table with task, owner and due date. Use only the recorded details. Mark gaps as 'to confirm'."
+    ],
+    [
+     "Administration",
+     "Team meeting minutes.docx",
+     "Tidy these draft minutes. Separate decisions from actions and standardise the headings. Keep names and dates unchanged."
+    ],
+    [
+     "Administration",
+     "Onboarding procedure.docx",
+     "Turn the steps in this existing procedure into a checklist. Retain the stated approvals and responsible teams. Do not invent steps."
+    ]
+   ],
+   "footer": "Session 1 / Module 2",
+   "notes": "Client example slot (client.md, module-2, Gadens v4 slide 84). Filenames are illustrative: open your own approved file. Check facts, dates and meaning before sharing.",
+   "tone": "cream"
+  },
+  {
+   "layout": "walkthrough",
+   "eyebrow": "Inside your apps / Step 2 of 3",
+   "header": "Copilot in Excel",
+   "step": 2,
+   "instruction": "Open the workbook, then select Copilot",
+   "screenshot": "copilot/in-apps/step-2",
+   "note": "Name the table, columns or range to analyse.",
+   "footer": "Session 1 / Module 2",
+   "tone": "cream"
+  },
+  {
+   "layout": "table",
+   "eyebrow": "Inside your apps / Excel",
+   "header": "Analyse the budget, tracker or register",
+   "columns": [
+    "Team",
+    "Example file",
+    "Prompt"
+   ],
+   "widths": [
+    2,
+    3,
+    8
+   ],
+   "rows": [
+    [
+     "Legal",
+     "Matter budget.xlsx",
+     "In this workbook's Matters table, calculate Budget minus Actual fees. Flag overspends and chart budget versus actual. Explain the formula."
+    ],
+    [
+     "Legal",
+     "Matter task tracker.xlsx",
+     "In this tracker, highlight recorded Due dates in the next 14 days where Status is not Complete. Show Matter, Owner and Due date."
+    ],
+    [
+     "Administration",
+     "Invoice register.xlsx",
+     "In this register's Invoices table, filter unpaid invoices past their Due date. Summarise Amount by Supplier and flag missing invoice numbers."
+    ],
+    [
+     "Administration",
+     "Monthly expenses.xlsx",
+     "Using this expense log, create a PivotTable of Amount by Month and Expense category, then a chart. Flag blank categories."
+    ]
+   ],
+   "footer": "Session 1 / Module 2",
+   "notes": "Gadens v4 slide 85. Check formulas, totals and dates against the source. Do not treat generated dates as legal deadlines.",
+   "tone": "cream"
+  },
+  {
+   "layout": "walkthrough",
+   "eyebrow": "Inside your apps / Step 3 of 3",
+   "header": "Copilot in PowerPoint",
+   "step": 3,
+   "instruction": "Open the deck, then select Copilot",
+   "screenshot": "copilot/in-apps/step-3",
+   "note": "Name the slides you want to work on.",
+   "footer": "Session 1 / Module 2",
+   "tone": "cream"
+  },
+  {
+   "layout": "table",
+   "eyebrow": "Inside your apps / PowerPoint",
+   "header": "Improve or summarise a deck",
+   "columns": [
+    "Team",
+    "Example file",
+    "Prompt"
+   ],
+   "widths": [
+    2,
+    3,
+    8
+   ],
+   "rows": [
+    [
+     "Legal",
+     "Client update deck.pptx",
+     "Tighten the wording on slides 3 to 5 of this draft client update. Keep approved facts, dates and caveats. Move supporting detail into speaker notes."
+    ],
+    [
+     "Legal",
+     "Partner meeting deck.pptx",
+     "Summarise this existing deck for the partner meeting. Identify decisions requested, unresolved questions and supporting slide numbers."
+    ],
+    [
+     "Administration",
+     "Staff induction deck.pptx",
+     "Improve the flow of this induction deck. Group related topics and shorten dense text. Retain all required steps, contacts and policy details."
+    ],
+    [
+     "Administration",
+     "Operations update.pptx",
+     "Adapt this existing deck for a 5-minute staff update. Keep every date and owner. Move supporting detail into speaker notes."
+    ]
+   ],
+   "footer": "Session 1 / Module 2",
+   "notes": "Gadens v4 slide 86. Check every claim, number and caveat against the source before presenting.",
+   "tone": "cream"
+  },
+  {
+   "layout": "prompt",
+   "eyebrow": "Platform tour",
+   "header": "Find your best prompts for each app",
+   "label": "Prompt / app-prompts",
+   "prompt": "Look across my recent chats and the apps you can reach to understand the work I actually do: the documents I write and re-write, the emails and threads I handle repeatedly, the meetings I prepare for and follow up on, the data I work with, and the decks I build.\nBased on that, and what you know about my role, responsibilities and goals, give me a summary of how I work in each app and 2 prompts each for the following: email, calendar, documents, slide decks and spreadsheets.",
+   "takeaway": "Like a prompt? Hover over it and save it for next time.",
+   "footer": "Session 1 / Module 2",
+   "notes": "Saving: {{facts.path.saved_prompts}}.",
+   "tone": "cream"
+  },
+  {
+   "layout": "prompt",
+   "eyebrow": "Platform tour",
+   "header": "Summarise a long email and draft a reply",
+   "label": "Prompt / email-thread-reply",
+   "prompt": "Summarise this thread in 5 bullet points: what the client is asking, any figures or dates, and what they need from us. Then draft a reply in my tone that answers each question. If I need to check something before replying, list it at the top. Don't send anything.",
+   "takeaway": "Nothing is sent. Read the list at the top before you reply.",
+   "footer": "Session 1 / Module 2",
+   "tone": "cream"
+  },
+  {
+   "layout": "timer",
+   "eyebrow": "Activity / 10 min",
+   "header": "Use it inside an app",
+   "time": "10:00",
+   "tasks": [
+    "Open an approved file you are already working on",
+    "Open Copilot in that app and ask for one useful change",
+    "Check every figure, date and name, then save the prompt"
+   ],
+   "footer": "Session 1 / Module 2 / 10 min",
+   "notes": "Or run the email prompt on a long thread. Done when you have one real output from inside an app, checked, and the prompt saved for next time. Talk track: The fastest win is the tool inside the inbox and the document you already have open. Start with a file you know well.",
+   "tone": "cream"
+  },
+  {
+   "layout": "timer",
+   "eyebrow": "Activity / 5 min",
+   "header": "Find the controls",
+   "time": "05:00",
+   "tasks": [
+    "Find the mode selector and the Work and Web switch",
+    "Find Settings, Workspaces, Pages and the + in the chat box",
+    "Find Agents, then Researcher"
+   ],
+   "footer": "Session 1 / Module 2 / 5 min",
+   "notes": "Checklist: models ({{facts.name.models}}); the Work and Web switch ({{facts.path.work_toggle}}); settings ({{facts.path.settings}}); {{facts.name.saved_workspace}} and {{facts.name.things_it_makes}}; the + in the chat bar ({{facts.path.plus_menu}}); {{facts.name.long_research}} ({{facts.path.deep_research}}). Done when every box is ticked.",
+   "tone": "cream"
+  },
+  {
+   "layout": "content",
+   "eyebrow": "Module 2 / Key learnings",
+   "header": "What you can do now",
+   "cards": [
+    {
+     "title": "Copilot for everyday work",
+     "body": "Harvey for legal analysis, drafting and research."
+    },
+    {
+     "title": "Work, not Web",
+     "body": "Ground answers in your Microsoft 365 data. Never paste client data into Web."
+    },
+    {
+     "title": "It sees what you can see",
+     "body": "Check it's the right client and the latest version."
+    },
+    {
+     "title": "Inside your apps",
+     "body": "Word, Excel and PowerPoint, on the file already open."
+    }
+   ],
+   "takeaway": "Next: how to ask for what you actually want.",
+   "footer": "Session 1 / Module 2",
+   "notes": "A new chat for a new task and a short prompt make everything go further.",
+   "tone": "cream"
+  },
+  {
+   "layout": "section",
+   "label": "Module 3 / 2 exercises / 15 min",
+   "headline": "The art of prompting",
+   "sub": "Better prompts in 2 parts: a framework, then the line for the job.",
+   "footer": "Session 1 / Module 3"
+  },
+  {
+   "layout": "content",
+   "eyebrow": "The art of prompting",
+   "header": "Transactional vs conversational",
+   "cards": [
+    {
+     "title": "Transactional",
+     "body": "\"How can I be more productive with AI?\""
+    },
+    {
+     "title": "Conversational",
+     "body": "A role, the context, a clear request and the output you want."
+    }
+   ],
+   "takeaway": "Brief it like a new colleague: full context up front, fewer rounds to finish.",
+   "footer": "Session 1 / Module 3",
+   "notes": "This skill is called prompt engineering: the shift to a new dynamic. Talk track: We all learned to search with 3 keywords. This tool works better the way you would brief a new colleague.",
+   "tone": "cream"
+  },
+  {
+   "layout": "content",
+   "eyebrow": "The art of prompting",
+   "header": "Quality prompts give you quality outputs",
+   "cards": [
+    {
+     "title": "Frameworks",
+     "body": "RCRO builds out the information Copilot needs for a personalised result."
+    },
+    {
+     "title": "Get it to help you",
+     "body": "Ask it to rewrite or improve your prompt, or to ask you questions first."
+    },
+    {
+     "title": "Reference files",
+     "body": "Upload or link documents to ground outputs in your data."
+    },
+    {
+     "title": "Constraints",
+     "body": "What to use, what to avoid, how to respond. Require evidence and flag gaps."
+    }
+   ],
+   "takeaway": "Better prompts come in 2 parts: RCRO, then one line for the job.",
+   "footer": "Session 1 / Module 3",
+   "tone": "cream"
+  },
+  {
+   "layout": "content",
+   "eyebrow": "The art of prompting",
+   "header": "RCRO: the base for every prompt",
+   "cards": [
+    {
+     "number": "R",
+     "title": "Role",
+     "body": "Who do you want it to be?"
+    },
+    {
+     "number": "C",
+     "title": "Context",
+     "body": "Why are you asking?"
+    },
+    {
+     "number": "R",
+     "title": "Request",
+     "body": "What do you want?"
+    },
+    {
+     "number": "O",
+     "title": "Output",
+     "body": "What should it look like?"
+    }
+   ],
+   "takeaway": "Every prompt starts with RCRO, then adds one line for the job.",
+   "footer": "Session 1 / Module 3",
+   "tone": "cream"
+  },
+  {
+   "layout": "prompt",
+   "eyebrow": "The art of prompting",
+   "header": "The RCRO template",
+   "label": "Prompt / rcro-template",
+   "prompt": "Role: You are an expert ...\nContext: I am a ... This is my context ... I am trying to ...\nRequest: You need to ...\nOutput: Provide me a list, table, ranking, prioritised by ... (summary, bullet points etc.)",
+   "takeaway": "Fill each line in for your own work before you send it.",
+   "footer": "Session 1 / Module 3",
+   "tone": "cream"
+  },
+  {
+   "layout": "prompt",
+   "eyebrow": "The art of prompting",
+   "header": "RCRO at Gadens",
+   "label": "Prompt / rcro-client",
+   "prompt": "Role: You are an AI productivity coach for lawyers and professional services staff.\nContext: I work at Gadens, an Australian law firm. My week is client updates, matter notes, meetings and admin in Microsoft 365.\nRequest: Suggest 5 ways I could save time this week.\nOutput: A table with each way, a sample prompt and the time it saves.",
+   "takeaway": "Compare it with the one-line ask: \"How can I be more productive with AI?\"",
+   "footer": "Session 1 / Module 3",
+   "notes": "Client example slot (client.md, module-3). Talk track: Read the 2 versions side by side and ask the room which answer they would rather get. The extra 30 seconds of typing is where the quality comes from.",
+   "tone": "cream"
+  },
+  {
+   "layout": "prompt",
+   "eyebrow": "The art of prompting",
+   "header": "Get it to critique your prompt",
+   "label": "Prompt / critique",
+   "prompt": "Rate my prompt out of 10 using RCRO, then rewrite it.",
+   "takeaway": "Use this after any conversation that went badly too.",
+   "footer": "Session 1 / Module 3",
+   "tone": "cream"
+  },
+  {
+   "layout": "walkthrough",
+   "eyebrow": "The art of prompting",
+   "header": "Or let Prompt Coach do it",
+   "step": 1,
+   "instruction": "Open {{facts.path.agents}}, then {{facts.name.prompt_helper}}",
+   "screenshot": "copilot/prompt-coach/step-1",
+   "note": "Paste a rough prompt and ask it to improve it for your role.",
+   "footer": "Session 1 / Module 3",
+   "notes": "Copilot platform note: teach Prompt Coach at the critique slide. Admins control which agents appear.",
+   "tone": "cream"
+  },
+  {
+   "layout": "prompt",
+   "eyebrow": "The art of prompting",
+   "header": "Get it to help you write the prompt",
+   "label": "Prompt / prompt-feedback",
+   "prompt": "Based on what you know about me, how could I have improved my original prompt to give me a better outcome?",
+   "takeaway": "It uses your instructions and memory to sharpen the next prompt.",
+   "footer": "Session 1 / Module 3",
+   "tone": "cream"
+  },
+  {
+   "layout": "table",
+   "eyebrow": "Part 2",
+   "header": "Match the prompt to the job",
+   "columns": [
+    "Job",
+    "Line to add",
+    "Use it for at Gadens"
+   ],
+   "widths": [
+    1.4,
+    5.6,
+    4
+   ],
+   "rows": [
+    [
+     "Restrict",
+     "Only use this agreement. If it's missing, write NOT STATED.",
+     "Agreements, policies, matter notes"
+    ],
+    [
+     "Write",
+     "Here are 2 past client updates. Match their style.",
+     "Client updates, staff comms"
+    ],
+    [
+     "Check",
+     "Act as the supervising partner. Quote every line you'd question.",
+     "Client updates and partner packs before they go out"
+    ],
+    [
+     "Think",
+     "Ask me questions one at a time before you answer.",
+     "New processes, tricky matter intake"
+    ]
+   ],
+   "footer": "Session 1 / Module 3",
+   "notes": "Client example slot (client.md, module-3), written by AIRE for this example: Gadens v4 drops Part 2. Talk track: Restrict when the source is the truth, Write when the voice matters, Check before anything goes out, Think when you don't know the answer yet.",
+   "tone": "cream"
+  },
+  {
+   "layout": "timer",
+   "eyebrow": "Activity / 10 min",
+   "header": "Build your own RCRO prompt",
+   "time": "10:00",
+   "tasks": [
+    "Pick one task from your week",
+    "Name the job: Restrict, Write, Check or Think",
+    "Write it with RCRO, add the line, then run both versions"
+   ],
+   "footer": "Session 1 / Module 3 / 10 min",
+   "notes": "Done when you can say how the RCRO answer differs from the one-line version. No task to hand: try Restrict on the sample matter status report.",
+   "tone": "cream"
+  },
+  {
+   "layout": "prompt",
+   "eyebrow": "The art of prompting",
+   "header": "No task to hand? Try Restrict",
+   "label": "Prompt / restrict-sample",
+   "prompt": "Using only this report, what is the agreed date for the next client update? If anything needed isn't in the report, write NOT STATED. Flag up to 3 gaps that would change the recommendation.",
+   "takeaway": "Upload the sample matter status report to a new chat first.",
+   "footer": "Session 1 / Module 3",
+   "notes": "Client example slot: a fictional 2-page matter status report for a made-up commercial lease matter, no real client. Still to make (client.md, module-3).",
+   "tone": "cream"
+  },
+  {
+   "layout": "content",
+   "eyebrow": "The art of prompting",
+   "header": "Your first prompt is the starting point",
+   "cards": [
+    {
+     "title": "Shorter or simpler",
+     "body": "\"Make it shorter, keep only the key points.\" \"Write it for a non-technical audience.\""
+    },
+    {
+     "title": "Change the format",
+     "body": "\"Now put this into a table.\" \"Rewrite this as 3 bullet points for a slide.\""
+    },
+    {
+     "title": "Go deeper",
+     "body": "\"What are 3 risks with this approach?\" \"What am I missing about this situation?\""
+    }
+   ],
+   "takeaway": "One topic per chat. Keep reusable context in a saved workspace.",
+   "footer": "Session 1 / Module 3",
+   "tone": "cream"
+  },
+  {
+   "layout": "content",
+   "eyebrow": "The art of prompting",
+   "header": "Long conversations reduce model performance",
+   "cards": [
+    {
+     "title": "Short inputs",
+     "body": "In published long-context tests, every model scores close to perfect."
+    },
+    {
+     "title": "Longer inputs",
+     "body": "Scores drop as the input grows. None is immune."
+    },
+    {
+     "title": "AIRE's rule of thumb",
+     "body": "One topic per chat, 5 to 10 exchanges, then start fresh."
+    }
+   ],
+   "takeaway": "Start fresh when the task is done, the topic shifts or quality drifts.",
+   "footer": "Session 1 / Module 3",
+   "notes": "A content slide, not a chart: the template names no test yet, so the figures stay as AIRE guidance. Talk track: Long chats quietly make the model worse. The habit to take away: new topic, new chat.",
+   "tone": "cream"
+  },
+  {
+   "layout": "content",
+   "eyebrow": "The art of prompting",
+   "header": "Where did that answer come from?",
+   "cards": [
+    {
+     "title": "Training",
+     "body": "Rebuilt from memory, not looked up. Fails as out of date or made up. Fix: give it the source."
+    },
+    {
+     "title": "Your sources",
+     "body": "Files, pasted text, Work data, search. Fails as missing or misread. Fix: ask it to cite."
+    },
+    {
+     "title": "Inference",
+     "body": "The 2 combined; the joins are invisible. Fails as quiet gaps or leaps. Fix: ask what it inferred."
+    }
+   ],
+   "takeaway": "A plausible answer is not the same as a checked answer.",
+   "footer": "Session 1 / Module 3",
+   "tone": "cream"
+  },
+  {
+   "layout": "content",
+   "eyebrow": "Accuracy guardrails",
+   "header": "Add a strict instruction",
+   "cards": [
+    {
+     "title": "Limit the sources",
+     "body": "Only use information explicitly stated in the provided text. Do not infer, assume, or add context beyond what is written."
+    },
+    {
+     "title": "Require evidence",
+     "body": "For every claim you make, reference the exact phrase or section from the source material that supports it."
+    },
+    {
+     "title": "Flag gaps",
+     "body": "If information is missing or unclear, write [NOT STATED] rather than making an assumption."
+    }
+   ],
+   "takeaway": "Show an example of the output you want, then add the guardrail.",
+   "footer": "Session 1 / Module 3",
+   "notes": "Prompts guardrail-sources, guardrail-evidence, guardrail-gaps. Talk track: No tool is 100% accurate. You are the validator, and these 3 lines make the checking fast.",
+   "tone": "cream"
+  },
+  {
+   "layout": "content",
+   "eyebrow": "Accuracy guardrails",
+   "header": "One control sets behaviour, one checks evidence",
+   "cards": [
+    {
+     "title": "Custom instructions: behaviour",
+     "body": "The accuracy rules from Module 1 run on every answer, in every chat. Set once, always on."
+    },
+    {
+     "title": "Saved prompt: the evidence",
+     "body": "Source Check Mode reports the sources used and any it could not reach. Run it after the answer."
+    }
+   ],
+   "takeaway": "Set the behaviour once. Run the evidence check when the answer matters.",
+   "footer": "Session 1 / Module 3",
+   "notes": "In a chat: you write a prompt, Copilot answers, you run the check. The saved prompt is off by default. Talk track: Behaviour stays on in the background. Evidence reporting comes on only when you ask for it.",
+   "tone": "cream"
+  },
+  {
+   "layout": "prompt",
+   "eyebrow": "Accuracy guardrails",
+   "header": "Source Check Mode",
+   "label": "Prompt / source-check-mode",
+   "prompt": "Source Check Mode.\nBefore answering:\n1. State which of these you can access: work data, web, attachments, conversation memory.\n2. Identify any requested source you cannot access.\n3. Use only verified information from accessible sources relevant to the task.\n4. If information is missing or cannot be confirmed, write [NOT STATED] or \"I cannot confirm this.\"\n5. Clearly label assumptions and interpretations.\nAfter answering, provide:\nSOURCES USED\nWork data: [list source]  Web: [list source]  Attachments: [list source]  Memory: [list source]\nNOT ACCESSED: [requested sources that were unavailable]",
+   "footer": "Session 1 / Module 3",
+   "notes": "Copilot platform note, from sources/copilot/101.md. The 4 SOURCES USED lines are joined onto one line to fit the slide; the workbook keeps them on separate lines.",
+   "tone": "cream"
+  },
+  {
+   "layout": "table",
+   "eyebrow": "Accuracy guardrails",
+   "header": "Switch on Source Check Mode when accuracy matters",
+   "columns": [
+    "Use it for",
+    "Skip it for"
+   ],
+   "widths": [
+    6,
+    5
+   ],
+   "rows": [
+    [
+     "Contract reviews: summaries and drafts. Legal analysis goes to Harvey",
+     "Brainstorming"
+    ],
+    [
+     "Risk analysis",
+     "Workshop design"
+    ],
+    [
+     "Due diligence",
+     "Marketing ideas"
+    ],
+    [
+     "Board papers",
+     "Draft LinkedIn posts"
+    ],
+    [
+     "Policy reviews",
+     ""
+    ],
+    [
+     "Research reports",
+     "Low stakes, nothing to verify: your instructions cover these"
+    ]
+   ],
+   "footer": "Session 1 / Module 3",
+   "notes": "Client example slot (client.md, module-3, Gadens v4 slide 54).",
+   "tone": "cream"
+  },
+  {
+   "layout": "steps",
+   "eyebrow": "Accuracy guardrails",
+   "header": "Build Source Check Mode, then save it to reuse",
+   "steps": [
+    {
+     "title": "Build it",
+     "body": "Ask Prompt Coach to help you write it."
+    },
+    {
+     "title": "Run it",
+     "body": "Paste it into Copilot Chat and send it."
+    },
+    {
+     "title": "Save it",
+     "body": "Hover over your prompt, then Save prompt."
+    },
+    {
+     "title": "Name it",
+     "body": "Call it Source Check Mode."
+    },
+    {
+     "title": "Find it",
+     "body": "The ... in the prompt box, Prompt Gallery, Your prompts."
+    },
+    {
+     "title": "Reuse it",
+     "body": "Pick it, then add your task."
+    }
+   ],
+   "takeaway": "For example: \"Review this contract for termination clauses.\"",
+   "footer": "Session 1 / Module 3",
+   "notes": "Save: {{facts.path.saved_prompts}}. Reuse: {{facts.path.saved_prompts.reuse}}. Saved prompts are private to you.",
+   "tone": "cream"
+  },
+  {
+   "layout": "prompt",
+   "eyebrow": "The art of prompting",
+   "header": "Use our prompt booster",
+   "label": "Prompt / prompt-booster",
+   "prompt": "Based on what you know about me, can you rewrite my prompt to give me a better outcome?\n[INSERT PROMPT]",
+   "takeaway": "Try: \"I work at Gadens and spend hours on client updates, matter notes and admin. How can Copilot help me?\"",
+   "footer": "Session 1 / Module 3",
+   "notes": "Client example slot (client.md, module-3): the starting prompt goes in the takeaway; [INSERT PROMPT] stays as written.",
+   "tone": "cream"
+  },
+  {
+   "layout": "timer",
+   "eyebrow": "Activity / 5 min",
+   "header": "Boost, guard and refine",
+   "time": "05:00",
+   "tasks": [
+    "Run the booster on a prompt you wrote today",
+    "Add the 3 guardrails, or run Source Check Mode",
+    "Ask one refine question from the list"
+   ],
+   "footer": "Session 1 / Module 3 / 5 min",
+   "notes": "Done when you have one answer with every claim traced to a source or marked [NOT STATED].",
+   "tone": "cream"
+  },
+  {
+   "layout": "content",
+   "eyebrow": "Module 3 / Recap",
+   "header": "Prompting in a nutshell",
+   "cards": [
+    {
+     "number": "01",
+     "title": "Structure: RCRO",
+     "body": "Frame every ask, so the answer is personalised, not generic. \"Role, context, request, output format.\""
+    },
+    {
+     "number": "02",
+     "title": "Let it sharpen your prompt",
+     "body": "Ask it to question you first, or use Prompt Coach. \"Ask me any questions you need before you begin.\""
+    },
+    {
+     "number": "03",
+     "title": "Ground and constrain",
+     "body": "\"Only use the attached files. Cite each claim. Flag gaps.\""
+    },
+    {
+     "number": "04",
+     "title": "Keep chats contained",
+     "body": "One topic per chat, 5 to 10 exchanges. \"New topic? New chat.\""
+    }
+   ],
+   "footer": "Session 1 / Module 3",
+   "tone": "cream"
+  },
+  {
+   "layout": "content",
+   "eyebrow": "Module 3 / Key learnings",
+   "header": "What you can do now",
+   "cards": [
+    {
+     "title": "RCRO first",
+     "body": "Then the line for your job: Restrict, Write, Check or Think."
+    },
+    {
+     "title": "Ask for feedback",
+     "body": "Get Copilot or Prompt Coach to critique and rewrite your prompt."
+    },
+    {
+     "title": "Behaviour and evidence",
+     "body": "Accuracy rules always on. Source Check Mode when it matters."
+    }
+   ],
+   "takeaway": "That's Session 1. Next session: research, workspaces and agents.",
+   "footer": "Session 1 / Module 3",
+   "tone": "cream"
+  },
+  {
+   "layout": "section",
+   "label": "Session 2 / Modules 4 and 6",
+   "headline": "Welcome back",
+   "sub": "Session 1 set Copilot up and sharpened your prompts. Session 2 puts it to work.",
+   "footer": "Session 2",
+   "notes": "Quick check-in: who used their custom instructions or Source Check Mode since Session 1? Recap the road map: Modules 1 to 3 done; 4 and 6 today (Module 5 is hidden for Gadens)."
+  },
+  {
+   "layout": "section",
+   "label": "Module 4 / 1 exercise / 15 min",
+   "headline": "Deep research",
+   "sub": "One prompt, many sources, one report with every claim cited.",
+   "footer": "Session 2 / Module 4"
+  },
+  {
+   "layout": "content",
+   "eyebrow": "Deep research",
+   "header": "A turbo-charged research tool",
+   "cards": [
+    {
+     "title": "Speed",
+     "body": "Market scans and literature reviews in 5 to 15 minutes."
+    },
+    {
+     "title": "Breadth",
+     "body": "Hundreds of sources at once, plus your emails, meetings, files and chats."
+    },
+    {
+     "title": "Citations",
+     "body": "Every claim links to its source."
+    },
+    {
+     "title": "Always verify",
+     "body": "Reports can still be wrong, so spot-check the citations."
+    }
+   ],
+   "takeaway": "On screen it's {{facts.name.long_research}}. It shows its research plan first, and you can edit it.",
+   "footer": "Session 2 / Module 4",
+   "notes": "How we use it: competitor analysis, industry research, insights and statistics for workshops. Talk track: This is for going deep, not for quick facts."
+  },
+  {
+   "layout": "content",
+   "eyebrow": "Deep research",
+   "header": "Why research matters at Gadens",
+   "cards": [
+    {
+     "title": "Legal professionals",
+     "body": "Brief yourself on a client or industry before a pitch. Track regulatory and case law developments. Pull together what the firm knows."
+    },
+    {
+     "title": "Administration and operations",
+     "body": "Compare vendors, tools or venues, with sources. Benchmark policies and processes against peers. Build a project's background."
+    }
+   ],
+   "takeaway": "Case law found by research still goes to Harvey and primary sources to verify.",
+   "footer": "Session 2 / Module 4",
+   "notes": "Client example slot (client.md, module-4, Gadens v4 slide 69)."
+  },
+  {
+   "layout": "content",
+   "eyebrow": "Deep research",
+   "header": "We ran a research report on you",
+   "cards": [
+    {
+     "title": "The question",
+     "body": "[Client example: run a report on Gadens before the session, e.g. regulatory changes due in the next 12 months]"
+    },
+    {
+     "title": "The scale",
+     "body": "[Client example: sources read and minutes taken]"
+    },
+    {
+     "title": "What it found",
+     "body": "[Client example: 2 or 3 findings]"
+    }
+   ],
+   "takeaway": "Now you'll run one on your own work.",
+   "footer": "Session 2 / Module 4",
+   "notes": "Hidden until a Researcher report is run on Gadens (suggested topic: regulatory changes due in the next 12 months) and its topic, sources, minutes and findings are in client.md, module-4. Client example slot not filled: Gadens v4 shows an illustrative idea only. Talk track: Show the report, scroll the citations and open one live. The point is that every claim is traceable.",
+   "hidden": true
+  },
+  {
+   "layout": "steps",
+   "eyebrow": "Deep research",
+   "header": "How we'll run it",
+   "steps": [
+    {
+     "title": "Find an idea",
+     "body": "Ask Copilot for research ideas tied to a decision."
+    },
+    {
+     "title": "Build the prompt",
+     "body": "Have Copilot or Prompt Coach write a structured research prompt."
+    },
+    {
+     "title": "Run it",
+     "body": "New chat, open {{facts.name.long_research}}, choose the model, paste, start."
+    },
+    {
+     "title": "Check sources",
+     "body": "Open 3 citations and confirm they say what the report says."
+    },
+    {
+     "title": "Finish it",
+     "body": "Turn it into a Word summary, a deck or a workbook."
+    }
+   ],
+   "takeaway": "Start it before the break and it will be ready when you come back.",
+   "footer": "Session 2 / Module 4"
+  },
+  {
+   "layout": "prompt",
+   "eyebrow": "Deep research",
+   "header": "Step 1: find an idea",
+   "label": "Prompt / research-ideas-decision",
+   "prompt": "Based on what you know about me, suggest 5 deep research ideas that could inform a practical business decision. For each, explain the decision it would support.",
+   "takeaway": "Pick the idea tied to a decision you actually face.",
+   "footer": "Session 2 / Module 4"
+  },
+  {
+   "layout": "prompt",
+   "eyebrow": "Deep research",
+   "header": "Step 2: build the prompt",
+   "label": "Prompt / research-prompt-build",
+   "prompt": "Help me write a deep research prompt for idea [X]. Focus on the decision, audience, stakeholder groups, sources, exclusions and final report structure.",
+   "takeaway": "Or open {{facts.name.prompt_helper}} and ask it to write the research prompt for you.",
+   "footer": "Session 2 / Module 4",
+   "notes": "Gadens variant: \"Help me write a deep research prompt on the following idea: [your research idea]\" in Prompt Coach (research-prompt-coach)."
+  },
+  {
+   "layout": "walkthrough",
+   "eyebrow": "Deep research / Step 3 / 1 of 3",
+   "header": "Run it",
+   "step": 1,
+   "instruction": "In a new chat, open {{facts.path.deep_research}}",
+   "screenshot": "copilot/deep-research/step-1",
+   "note": "Or open it from the + in the chat box.",
+   "footer": "Session 2 / Module 4"
+  },
+  {
+   "layout": "walkthrough",
+   "eyebrow": "Deep research / Step 3 / 2 of 3",
+   "header": "Run it",
+   "step": 2,
+   "instruction": "Choose the model, then paste your prompt",
+   "screenshot": "copilot/deep-research/step-2",
+   "note": "{{facts.name.research_models}}. Auto is the default.",
+   "footer": "Session 2 / Module 4",
+   "notes": "Roles as Gadens v4 describes them: Auto, GPT drafts and Claude refines; GPT, fast multi-step reasoning; Claude, strong at synthesis and long reports; Model Council, models compare answers. These are the deck's words, not Microsoft's. Admins can switch Claude models off."
+  },
+  {
+   "layout": "walkthrough",
+   "eyebrow": "Deep research / Step 3 / 3 of 3",
+   "header": "Run it",
+   "step": 3,
+   "instruction": "Read the research plan, edit it, then start",
+   "screenshot": "copilot/deep-research/step-3",
+   "note": "It normally takes 5 to 10 minutes. Move on while it runs.",
+   "footer": "Session 2 / Module 4",
+   "notes": "Talk track: Changing the plan now is cheaper than rerunning the report."
+  },
+  {
+   "layout": "timer",
+   "eyebrow": "Activity / 15 min",
+   "header": "Run a research report on your work",
+   "time": "15:00",
+   "tasks": [
+    "Pick one idea tied to a real decision",
+    "Build the prompt, then run it in {{facts.name.long_research}}",
+    "When it lands, open 3 citations and check them"
+   ],
+   "footer": "Session 2 / Module 4 / 15 min",
+   "notes": "Done when you have one finished report and 3 citations checked against what the report says."
+  },
+  {
+   "layout": "table",
+   "eyebrow": "Deep research / Step 5 of 5",
+   "header": "Finish the research in Word, PowerPoint and Excel",
+   "columns": [
+    "App",
+    "Prompt"
+   ],
+   "widths": [
+    2,
+    9
+   ],
+   "rows": [
+    [
+     "Word",
+     "Create a 2-page executive summary of the research in Word."
+    ],
+    [
+     "PowerPoint",
+     "Present this research as a PowerPoint deck of [number] slides. [Any stated conclusions you are after]."
+    ],
+    [
+     "Excel",
+     "Put the research findings into an Excel workbook. [How you want the information segmented onto sheets and/or dashboards]."
+    ]
+   ],
+   "footer": "Session 2 / Module 4",
+   "notes": "Prompts research-to-word, research-to-powerpoint, research-to-excel (Copilot platform note). Then finish editing with Copilot in each app. Deck outline: executive summary; what is changing and when; impact on clients and the firm; recommended actions; sources and citations."
+  },
+  {
+   "layout": "content",
+   "eyebrow": "Module 4 / Key learnings",
+   "header": "What you can do now",
+   "cards": [
+    {
+     "title": "Start from the decision",
+     "body": "Research ideas tied to a decision you face."
+    },
+    {
+     "title": "Run a report",
+     "body": "{{facts.name.long_research}} reads your work data and the web, and cites each claim."
+    },
+    {
+     "title": "Make it useful",
+     "body": "Check 3 citations, then finish it in the apps."
+    }
+   ],
+   "takeaway": "Next: keep each workstream in one place.",
+   "footer": "Session 2 / Module 4"
+  },
+  {
+   "layout": "section",
+   "label": "Module 5 / 1 exercise / 15 min",
+   "headline": "Saved workspaces",
+   "sub": "When did I have that chat about that important thing?",
+   "footer": "Session 2 / Module 5",
+   "notes": "Module 5 is hidden for Gadens: v4 does not teach saved workspaces. Show it only if the client asks. In Copilot a saved workspace is {{facts.name.saved_workspace}}, renamed from Notebooks. Gadens v4 still says Notebook. Talk track: Ask the room who has lost a good chat in a long list.",
+   "hidden": true
+  },
+  {
+   "layout": "content",
+   "eyebrow": "Saved workspaces",
+   "header": "What a workspace holds",
+   "cards": [
+    {
+     "title": "How to act",
+     "body": "Instructions: role, tone, constraints and output preferences, applied to every chat."
+    },
+    {
+     "title": "What to know",
+     "body": "Knowledge: style guides, templates and reference documents, as files."
+    },
+    {
+     "title": "What it keeps",
+     "body": "Its own chats and pages, so workstreams don't bleed into each other."
+    }
+   ],
+   "takeaway": "A workspace is an onboarded colleague who has already read your standing documents.",
+   "footer": "Session 2 / Module 5",
+   "hidden": true
+  },
+  {
+   "layout": "content",
+   "eyebrow": "Saved workspaces",
+   "header": "The clean split",
+   "cards": [
+    {
+     "title": "Instructions are behaviour",
+     "body": "How Copilot should act in every chat in this workspace."
+    },
+    {
+     "title": "Knowledge is information",
+     "body": "Background belongs in a file, not in the instructions."
+    },
+    {
+     "title": "An uploaded file is a copy",
+     "body": "When the original changes, delete the copy and upload the new one."
+    }
+   ],
+   "takeaway": "The commonest mistake: pasting background into the instructions.",
+   "footer": "Session 2 / Module 5",
+   "notes": "A chat started outside the workspace doesn't get its instructions. Talk track: Instructions say how to behave, files say what is true.",
+   "hidden": true
+  },
+  {
+   "layout": "content",
+   "eyebrow": "Saved workspaces",
+   "header": "Workspaces at Gadens",
+   "cards": [
+    {
+     "title": "Client updates",
+     "body": "Past updates, the house style guide and the update template."
+    },
+    {
+     "title": "Monthly partner meeting",
+     "body": "The last 3 packs, the agenda template and the open decisions list."
+    },
+    {
+     "title": "Staff induction",
+     "body": "The onboarding procedure, the induction deck and the policy index."
+    }
+   ],
+   "takeaway": "Each with instructions, existing material and the related chats.",
+   "footer": "Session 2 / Module 5",
+   "notes": "Client example slot (client.md, module-5), written by AIRE for this example: Gadens v4 does not teach saved workspaces.",
+   "hidden": true
+  },
+  {
+   "layout": "table",
+   "eyebrow": "Saved workspaces",
+   "header": "3 levels of saved workspace",
+   "columns": [
+    "Level",
+    "Name",
+    "Fits when",
+    "Gadens example"
+   ],
+   "widths": [
+    1,
+    1.6,
+    5,
+    3.6
+   ],
+   "rows": [
+    [
+     "1",
+     "Hub",
+     "3 or more chats on the same subject. No instructions, maybe one file",
+     "Policy and procedure questions"
+    ],
+    [
+     "2",
+     "Workspace",
+     "You keep re-explaining context or correcting the same style",
+     "Client updates in the Gadens voice"
+    ],
+    [
+     "3",
+     "System",
+     "The same sequence across the same apps every time",
+     "Weekly matter task check"
+    ]
+   ],
+   "footer": "Session 2 / Module 5",
+   "notes": "Level 2 tells it what to know. Level 3 tells it what to do, in order. Weekly matter task check: the matter task tracker, then an email to each owner. Talk track: Most people should start at Level 1 or 2.",
+   "hidden": true
+  },
+  {
+   "layout": "prompt",
+   "eyebrow": "Saved workspaces",
+   "header": "Step 1: find the right workspace",
+   "label": "Prompt / project-find-3-levels",
+   "prompt": "I want to set up a saved workspace ({{facts.name.saved_workspace.one}} in {{facts.name.platform}}) for work I do regularly. A saved workspace is a dedicated space that keeps related chats, files and instructions together, so I don't have to re-explain context every time.\nThere are 3 levels of saved workspace:\n* Level 1, Hub ...\n* Level 2, Workspace ...\n* Level 3, System ...\nStep 1: Discover. Step 2: Interview me. Step 3: Propose. Step 4: Build.\n[... The full prompt is in your workbook.]",
+   "takeaway": "It proposes one per level and recommends where to start.",
+   "footer": "Session 2 / Module 5",
+   "full_prompt": "I want to set up a saved workspace ({{facts.name.saved_workspace.one}} in {{facts.name.platform}}) for work I do regularly. A saved workspace is a dedicated space that keeps related chats, files and instructions together, so I don't have to re-explain context every time.\nThere are 3 levels of saved workspace:\n\n* Level 1, Hub: groups chats on one recurring topic. No instructions needed, maybe one reference file. Fits when I've had 3 or more chats on the same subject.\n* Level 2, Workspace: instructions and files for one defined body of work, such as a recurring meeting, a client, a large project or a document I keep producing. Fits when I keep re-explaining context, re-uploading the same files or correcting the same style issues.\n* Level 3, System: instructions that run a set workflow, with a trigger, inputs, steps that pull from my connected apps, a fixed output and a quality check. Fits when I do the same sequence across the same apps every time.\nLevel 2 tells you what to know. Level 3 tells you what to do, in order.\n\nStep 1: Discover. Don't ask me anything yet.\nBuild a picture of my work from everything available to you: my recent chats, saved memory, custom instructions, preferences, existing saved workspaces and connected apps. Only name apps you can confirm are connected.\nThen tell me in 3 short lines: what I work on most, which apps I use, and which tasks repeat. Don't comment on what you can or can't access. Just work from what you have.\nIf you have nothing to work from at all, skip the summary and ask me: \"What are the 5 things you use AI for most often?\" Then wait.\nStep 2: Interview me. Ask up to 3 questions, one at a time, to fill the gaps in what you found. Don't suggest answers. Dig into my answers: what triggers the work, who it's for, which files or apps it involves, and what makes it tedious.\nStep 3: Propose. Give me one saved workspace idea at each level. For each, give a name, what it's for, and the evidence behind it (for example, \"you've had 4 chats about board reports\"). If I already have a saved workspace on that topic, propose upgrading it to the next level instead of creating a new one. If the evidence for a level is thin, say so rather than invent one. Then recommend the one I should build first and tell me why in one sentence.\nStep 4: Build. Once I agree, give me:\n\n* A name and one-line description\n* Instructions to paste into the saved workspace (Levels 2 and 3). For Level 3, list the steps in order, name the connected app used at each step, and set the output format.\n* A list of files to upload\n* Setup steps for the platform I'm using\n* The exact first message to send in the new saved workspace to test it\n\nRules:\n\n* Keep every message short and ask one question at a time.\n* Only plan for information I can upload or that you can reach through my connected apps.\n* Never quote or repeat personal or sensitive details from my past chats, including details about colleagues, clients or customers. Refer to topics, not content.\n* In Steps 3 and 4, always recommend an option rather than leave the choice to me.",
+   "hidden": true
+  },
+  {
+   "layout": "prompt",
+   "eyebrow": "Saved workspaces",
+   "header": "Step 2: build it",
+   "label": "Prompt / project-build-3-levels",
+   "prompt": "Now help me build the saved workspace [X]. Match the depth to its level: keep a Level 1 build short, and give a Level 3 build in full. Give me the steps below in order.\n\n1. Create the saved workspace  2. Name and description  3. Files to upload  4. Instructions  5. Chats to bring in  6. Test it\n[... The full prompt is in your workbook.]",
+   "takeaway": "Run it in the same chat, straight after Step 1.",
+   "footer": "Session 2 / Module 5",
+   "full_prompt": "Now help me build the saved workspace [X]. Match the depth to its level: keep a Level 1 build short, and give a Level 3 build in full. Give me the steps below in order.\n\n1. Create the saved workspace\nGive me click-by-click steps to create a saved workspace ({{facts.name.saved_workspace.one}} in {{facts.name.platform}}) on the platform I'm using. If you're not sure of a current menu label, tell me what to look for rather than guess.\n2. Name and description\nGive me a short, clear name and a one-line description of what it's for.\n3. Files to upload (Levels 2 and 3)\nList the specific documents I should add, with one line on why each one matters. If a document lives in an app you're already connected to, tell me whether to upload a copy or have you read it from the app, and recommend one. Keep it to the files that will change your answers. For Level 1, skip this step or suggest one reference file at most.\n4. Instructions (Levels 2 and 3)\nWrite the instructions ready to paste into the saved workspace.\n\n* Level 2: who I am in this work, the context you need, what good output looks like, and the style rules I keep correcting.\n* Level 3: everything in Level 2, plus the workflow: what triggers it, the inputs I'll give, the steps in order with the connected app used at each step, the output format, and a quality check to run before handing anything back.\nFor Level 1, say that no instructions are needed and why.\n\n5. Chats to bring in\nList the themes from my past chats that belong in this saved workspace, so I can move those chats in if my platform allows it. Then give me 3 starter chats to open inside it, each with its opening message.\n6. Test it\nGive me the exact first message to send in the new saved workspace, and 2 or 3 signs that the response shows it is working.\n\nRules:\n\n* Keep it short. Use plain language and no jargon.\n* Never include personal or sensitive details about colleagues, clients or customers in the name, files or instructions.\n* Only plan around files I can upload and apps you can confirm are connected.\n* Recommend one option wherever there's a choice.",
+   "hidden": true
+  },
+  {
+   "layout": "walkthrough",
+   "eyebrow": "Saved workspace / Step 1 of 3",
+   "header": "Create your workspace",
+   "step": 1,
+   "instruction": "Open {{facts.name.saved_workspace}} and create a new one",
+   "screenshot": "copilot/saved-workspace/step-1",
+   "note": "Older screens call it Notebooks.",
+   "footer": "Session 2 / Module 5",
+   "notes": "No path fact for Workspaces yet. Gadens v4 opens Notebooks from the 9 dots in the app bar. Confirm on screen.",
+   "hidden": true
+  },
+  {
+   "layout": "walkthrough",
+   "eyebrow": "Saved workspace / Step 2 of 3",
+   "header": "Create your workspace",
+   "step": 2,
+   "instruction": "Name it and paste the instructions",
+   "screenshot": "copilot/saved-workspace/step-2",
+   "note": "Put an owner and a review date in the description.",
+   "footer": "Session 2 / Module 5",
+   "hidden": true
+  },
+  {
+   "layout": "walkthrough",
+   "eyebrow": "Saved workspace / Step 3 of 3",
+   "header": "Create your workspace",
+   "step": 3,
+   "instruction": "Add 2 to 4 files you really reference",
+   "screenshot": "copilot/saved-workspace/step-3",
+   "note": "Then run the test prompt from Step 2.",
+   "footer": "Session 2 / Module 5",
+   "hidden": true
+  },
+  {
+   "layout": "timer",
+   "eyebrow": "Activity / 15 min",
+   "header": "Stand up a workspace for a real workstream",
+   "time": "15:00",
+   "tasks": [
+    "Run Step 1 and pick one workspace",
+    "Run Step 2, create it and paste the instructions",
+    "Upload 2 to 4 files and run the test prompt"
+   ],
+   "footer": "Session 2 / Module 5 / 15 min",
+   "notes": "Checklist: create and name it; move your set-up chat into it if Copilot allows; paste the instructions; upload 2 to 4 documents; pin it; run the test prompt. Approved information only. Done when a test prompt inside it gives an answer that uses its instructions and files. Talk track: If the test ignores your instructions, they are too long or the chat started outside the workspace.",
+   "hidden": true
+  },
+  {
+   "layout": "content",
+   "eyebrow": "Saved workspaces",
+   "header": "Before you share one",
+   "cards": [
+    {
+     "title": "Private until it works",
+     "body": "Test it yourself first."
+    },
+    {
+     "title": "View first, edit by name",
+     "body": "Share as view-only first. Give edit rights to 1 or 2 people by name. Put an owner and a review date in the description."
+    },
+    {
+     "title": "The right licence",
+     "body": "{{facts.licence.shared_workspace}}"
+    }
+   ],
+   "takeaway": "Changing a shared workspace changes it for everyone.",
+   "footer": "Session 2 / Module 5",
+   "hidden": true
+  },
+  {
+   "layout": "content",
+   "eyebrow": "Saved workspaces",
+   "header": "4 ways a good workspace goes bad",
+   "cards": [
+    {
+     "title": "Stale knowledge",
+     "body": "Prune the files on a schedule."
+    },
+    {
+     "title": "Conflicting instructions",
+     "body": "Few editors, and change control."
+    },
+    {
+     "title": "Sprawl",
+     "body": "Agree naming conventions."
+    },
+    {
+     "title": "Orphan ownership",
+     "body": "Name an owner of record."
+    }
+   ],
+   "takeaway": "Authoring: short, behavioural, by interview. Do not dump.",
+   "footer": "Session 2 / Module 5",
+   "hidden": true
+  },
+  {
+   "layout": "content",
+   "eyebrow": "Module 5 / Key learnings",
+   "header": "What you can do now",
+   "cards": [
+    {
+     "title": "A knowledge base",
+     "body": "Instructions and files give every chat the same context."
+    },
+    {
+     "title": "Let Copilot write it",
+     "body": "Use the tool to write the workspace's instructions."
+    },
+    {
+     "title": "Hub, Workspace, System",
+     "body": "Start with one at the right level."
+    }
+   ],
+   "takeaway": "Next: teach Copilot to do a task your way, every time.",
+   "footer": "Session 2 / Module 5",
+   "hidden": true
+  },
+  {
+   "layout": "section",
+   "label": "Module 6 / 3 exercises / 33 min",
+   "headline": "Agents, built-in and your own",
+   "sub": "Built-in agents first, then one you build for a job you repeat.",
+   "footer": "Session 2 / Module 6"
+  },
+  {
+   "layout": "content",
+   "eyebrow": "Agents",
+   "header": "What is an AI agent?",
+   "cards": [
+    {
+     "title": "Instructions",
+     "body": "Its role, goal, tone, steps, output format and boundaries."
+    },
+    {
+     "title": "Memory",
+     "body": "The chat, its instructions and sources."
+    },
+    {
+     "title": "Brain",
+     "body": "The model connected to the agent."
+    },
+    {
+     "title": "Tools",
+     "body": "Web search, Work data, image generation, code."
+    }
+   ],
+   "takeaway": "An agent is your instructions plus access plus a trigger.",
+   "footer": "Session 2 / Module 6",
+   "notes": "Talk track: An agent is not magic. It is only as good as the data and access you give it."
+  },
+  {
+   "layout": "walkthrough",
+   "eyebrow": "Agents",
+   "header": "Find your agents",
+   "step": 1,
+   "instruction": "Open {{facts.path.agents}}",
+   "screenshot": "copilot/agents/step-1",
+   "note": "Researcher, Analyst, Prompt Coach and Plan My Day are ready to use.",
+   "footer": "Session 2 / Module 6",
+   "notes": "More prebuilt agents: {{facts.name.agent_store}}. Admins control which agents appear."
+  },
+  {
+   "layout": "content",
+   "eyebrow": "Agents",
+   "header": "Start with the agents Copilot already has",
+   "cards": [
+    {
+     "title": "{{facts.name.long_research}}",
+     "body": "Multi-step research across your work data and the web."
+    },
+    {
+     "title": "{{facts.name.data_agent}}",
+     "body": "Works through data in files and spreadsheets."
+    },
+    {
+     "title": "{{facts.name.prompt_helper}}",
+     "body": "Helps you write and sharpen a prompt."
+    },
+    {
+     "title": "{{facts.name.day_planner}}",
+     "body": "Turns your calendar, email and tasks into a plan."
+    }
+   ],
+   "takeaway": "Ready to use today, no set-up. Then build your own.",
+   "footer": "Session 2 / Module 6"
+  },
+  {
+   "layout": "content",
+   "eyebrow": "Agents",
+   "header": "Custom built for Gadens",
+   "cards": [
+    {
+     "title": "Precedent Finder",
+     "body": "Finds the right template in the firm's precedent library."
+    },
+    {
+     "title": "Gadens Policy Guide",
+     "body": "Answers staff questions from Gadens policies and procedures."
+    },
+    {
+     "title": "Matter Intake Assistant",
+     "body": "Checks a new matter has what it needs to open."
+    },
+    {
+     "title": "Client Update Drafter",
+     "body": "Drafts client updates in the Gadens voice and format."
+    }
+   ],
+   "takeaway": "Grounded in the firm's own knowledge.",
+   "footer": "Session 2 / Module 6",
+   "notes": "Client example slot, 4 personal agent ideas (client.md, module-6, Gadens v4 slide 60). In and out, for 2 of them: Precedent Finder, in the matter type and what the document must do, out the right template from the precedent library with its link. Matter Intake Assistant, in the new matter form and engagement details, out what is missing before the matter can open."
+  },
+  {
+   "layout": "content",
+   "eyebrow": "Agents",
+   "header": "Let's see one in action: Client Update Drafter",
+   "cards": [
+    {
+     "title": "What it does",
+     "body": "Drafts client updates in the Gadens voice and format."
+    },
+    {
+     "title": "What it knows",
+     "body": "The firm's own knowledge: past updates and the house format."
+    },
+    {
+     "title": "Who checks",
+     "body": "It drafts. A lawyer checks facts, dates and advice before anything goes out."
+    }
+   ],
+   "takeaway": "Live demo on a sanitised draft.",
+   "footer": "Session 2 / Module 6",
+   "notes": "Client example slot, live demo (client.md, module-6, Gadens v4 slide 60). Confirm the agent is available in the training tenant before the session."
+  },
+  {
+   "layout": "steps",
+   "eyebrow": "Agents",
+   "header": "Build your daily brief with Plan My Day",
+   "steps": [
+    {
+     "title": "Prompt Coach",
+     "body": "Open it to prepare your daily brief prompt."
+    },
+    {
+     "title": "Build it",
+     "body": "Answer its 5 questions."
+    },
+    {
+     "title": "Plan My Day",
+     "body": "Open it and paste the finished prompt."
+    },
+    {
+     "title": "Run it",
+     "body": "Generate your daily brief."
+    },
+    {
+     "title": "Save it",
+     "body": "Hover over the prompt, then Save prompt."
+    },
+    {
+     "title": "Schedule it",
+     "body": "Pick a time, e.g. weekdays at 7:30am."
+    }
+   ],
+   "takeaway": "The easiest first agent: your email, chats and calendar, ready when you start work.",
+   "footer": "Session 2 / Module 6",
+   "notes": "Schedule: {{facts.path.scheduled_tasks}}. Find and edit it: {{facts.path.scheduled_tasks.manage}}. Gadens v4 still teaches the 3 dots at the top right of a new chat; confirm on screen."
+  },
+  {
+   "layout": "prompt",
+   "eyebrow": "Agents",
+   "header": "The prompt for Prompt Coach",
+   "label": "Prompt / daily-brief-coach",
+   "prompt": "Ask me 5 questions about my daily brief, then use my answers to build a prompt for the Plan My Day agent that I can run, save and schedule.",
+   "takeaway": "Plan the structure, the timing and what happens next: draft replies only.",
+   "footer": "Session 2 / Module 6",
+   "notes": "Longer version in the workbook: daily-brief-detailed. Talk track: Keep the agent to drafting. Nothing gets sent, deleted or changed without you reading it first."
+  },
+  {
+   "layout": "timer",
+   "eyebrow": "Activity / 10 min",
+   "header": "Build your daily brief",
+   "time": "10:00",
+   "tasks": [
+    "Run the prompt in Prompt Coach and answer 5 questions",
+    "Run the brief once in Plan My Day",
+    "Save it, then schedule it, e.g. weekdays at 7:30am"
+   ],
+   "footer": "Session 2 / Module 6 / 10 min",
+   "notes": "Done when the brief has run once on your real inbox and you know when it will run next. If Plan My Day isn't visible in the tenant, run the prompt in a normal chat."
+  },
+  {
+   "layout": "content",
+   "eyebrow": "Agents",
+   "header": "In Copilot, reusable instructions are agents",
+   "cards": [
+    {
+     "title": "A recipe",
+     "body": "Saved instructions that teach Copilot one task to your exact guidelines."
+    },
+    {
+     "title": "Built in {{facts.name.agent_builder}}",
+     "body": "Instructions, and sometimes knowledge files, saved together. Created by you, shared once approved."
+    },
+    {
+     "title": "Skills",
+     "body": "In Excel and PowerPoint now. Custom skills in agents are preview and need Frontier enrolment."
+    }
+   ],
+   "takeaway": "Explain the method once. Every time the job comes up, it follows your method.",
+   "footer": "Session 2 / Module 6",
+   "notes": "Copilot platform note: reusable instructions are agents, built in Agent Builder. Sharing usually needs admin approval. Talk track: Think of it as a small agent you build for one job."
+  },
+  {
+   "layout": "content",
+   "eyebrow": "Agents",
+   "header": "Input, process, output",
+   "cards": [
+    {
+     "title": "Input",
+     "body": "Your prompt and a data source."
+    },
+    {
+     "title": "Process",
+     "body": "The instructions Copilot follows. An agent holds this part, so you don't repeat your prompts."
+    },
+    {
+     "title": "Output",
+     "body": "The structure you specify."
+    }
+   ],
+   "takeaway": "Same method, changing inputs: build an agent.",
+   "footer": "Session 2 / Module 6"
+  },
+  {
+   "layout": "content",
+   "eyebrow": "Agents",
+   "header": "Pick by the bottleneck, not the feature",
+   "cards": [
+    {
+     "title": "Lost context",
+     "body": "A workspace: background knowledge and standing context."
+    },
+    {
+     "title": "Inconsistent method",
+     "body": "An agent: the method, every time."
+    },
+    {
+     "title": "No access to data",
+     "body": "A connector. At Gadens: Outlook, Teams, SharePoint, the precedent library and firm policies."
+    },
+    {
+     "title": "Many steps, done for you",
+     "body": "An agent on a schedule, such as Plan My Day."
+    }
+   ],
+   "takeaway": "Workspaces say what to know. Agents say how to do it.",
+   "footer": "Session 2 / Module 6",
+   "notes": "Client example slot, access layer (client.md, module-6). A place vs a process: a workspace is where you work, an agent is how it gets done."
+  },
+  {
+   "layout": "steps",
+   "eyebrow": "Agents",
+   "header": "How agents improve a partner meeting",
+   "steps": [
+    {
+     "title": "Research",
+     "body": "Researcher briefs you on the client or industry."
+    },
+    {
+     "title": "Plan",
+     "body": "Prompt Coach builds the agenda prompt."
+    },
+    {
+     "title": "Discuss",
+     "body": "Copilot in PowerPoint summarises the partner deck."
+    },
+    {
+     "title": "Follow up",
+     "body": "Copilot in Word turns the notes into an action table."
+    }
+   ],
+   "takeaway": "Small tools, each doing one job, chained across the work.",
+   "footer": "Session 2 / Module 6",
+   "notes": "Replaces the template's slash-command meeting example, which is Claude skill syntax: / in Copilot opens references."
+  },
+  {
+   "layout": "content",
+   "eyebrow": "Agents",
+   "header": "Before we make one, here's what works",
+   "cards": [
+    {
+     "title": "One job each",
+     "body": "Build one for a step you repeat, not your whole process."
+    },
+    {
+     "title": "Know the process first",
+     "body": "If you can't explain how you do the task, Copilot can't follow it."
+    },
+    {
+     "title": "Start simple",
+     "body": "Plain instructions first. Add knowledge files once the basics work."
+    }
+   ],
+   "takeaway": "Get it right in a chat, then save it as an agent.",
+   "footer": "Session 2 / Module 6"
+  },
+  {
+   "layout": "prompt",
+   "eyebrow": "Agents",
+   "header": "Find where one would help you most",
+   "label": "Prompt / skill-ideas",
+   "prompt": "Based on what you genuinely know about me, my role, and the way I work, identify 10 reusable instruction sets ({{facts.name.reusable_instructions}} in {{facts.name.platform}}) that would be genuinely useful for me to build.\nUse any relevant context you already have access to, such as previous conversations, email, calendar, files, or connected tools, to identify recurring patterns in my work. Do not invent patterns from information you cannot access.\n[... The full prompt is in your workbook.]",
+   "takeaway": "Stuck? Ask it to interview you instead (If you get stuck, in your workbook).",
+   "footer": "Session 2 / Module 6",
+   "full_prompt": "Based on what you genuinely know about me, my role, and the way I work, identify 10 reusable instruction sets ({{facts.name.reusable_instructions}} in {{facts.name.platform}}) that would be genuinely useful for me to build.\nUse any relevant context you already have access to, such as previous conversations, email, calendar, files, or connected tools, to identify recurring patterns in my work. Do not invent patterns from information you cannot access.\nA strong reusable instruction set should usually support a specific, repeatable workflow where I repeatedly:\n- Follow similar steps\n- Apply the same rules, judgement, methodology, or quality standards\n- Use similar inputs, templates, examples, or reference material\n- Produce the same type of output\n- Or would benefit from you performing the task more consistently\nOnly recommend something if a reusable instruction set would genuinely improve the workflow.\nDo not recommend tasks that would be better handled by:\n- My custom instructions\n- A saved workspace ({{facts.name.saved_workspace.one}} in {{facts.name.platform}})\n- A simple one-off or saved prompt\n- A basic connector action\n- A scheduled automation\n- Your normal capabilities without additional instructions\nPrefer focused instruction sets that solve one clearly defined workflow over broad assistants that try to do many unrelated things.\nCREATE A MIX OF COMPLEXITIES\nDo not give me only advanced or highly automated ideas.\nGenerate:\n- 4 Simple / straightforward ideas\n- 3 Medium-complexity ideas\n- 3 Advanced / complex ideas\nUse these definitions:\nSIMPLE / STRAIGHTFORWARD\nA focused workflow that can mostly be handled through clear instructions, rules, examples, checklists, or output templates. It should be relatively quick to create and easy to understand.\nMEDIUM\nA more structured workflow involving several steps, decision logic, multiple input types, reusable reference material, or use of one or more connected tools.\nADVANCED / COMPLEX\nA multi-step workflow that may coordinate multiple tools, connectors, files, data sources, conditional logic, or specialised reference material. It should only be suggested where the additional complexity creates meaningful value.\nFor each idea provide:\n- Name\n- Complexity: Simple, Medium, or Advanced\n- What it does, in one sentence\n- Typical trigger: when I would use it or when you should recognise it is relevant\n- What it standardises, such as process, methodology, reference knowledge, decision criteria, or output format\n- How often I would realistically use it\n- Why a reusable instruction set is better for this workflow than simply prompting you normally\nPresent the 10 ideas in a concise table, grouped by complexity.\nThen recommend the 3-4 strongest candidates to build first.\nPrioritise candidates based on:\n- Frequency of use\n- Clear repeatability\n- Meaningful time saving or quality improvement\n- Consistent inputs, process, or outputs\n- Clear fit for a reusable instruction set\n- Ease of implementation relative to the value created\nDo not automatically prioritise the most complex ideas. A simple one I would use several times a week should rank above an advanced one I might rarely use.\nAvoid generic ideas such as \"Research Assistant\", \"Writing Assistant\", \"Email Assistant\", or \"Productivity Assistant\" unless there is a clearly defined repeatable workflow behind them.\nThe goal is to identify instruction sets I would genuinely use repeatedly, including some quick wins I could build immediately.\nAt the end, ask me to choose one to build next."
+  },
+  {
+   "layout": "prompt",
+   "eyebrow": "Agents",
+   "header": "Let's build one together: email triage",
+   "label": "Prompt / skill-email-triage",
+   "prompt": "Help me build an agent called email-triage. Read my email inbox and sort each one into Action today, Action this week, FYI or Delegate. For each action, give the project, what's needed, by when and who it's from. Draft a short reply in my tone for anything that needs one. Before you build it, ask me up to 4 questions, one at a time, about how I handle email now.",
+   "takeaway": "Part of the 15-minute build. Answer its questions, save it, test it on 5 recent emails.",
+   "footer": "Session 2 / Module 6",
+   "notes": "Triage categories: the template default (client.md, module-6). Nothing is sent."
+  },
+  {
+   "layout": "prompt",
+   "eyebrow": "Agents",
+   "header": "Build your own agent",
+   "label": "Prompt / skill-build-own",
+   "prompt": "I want to build one reusable instruction set ({{facts.name.reusable_instructions.one}} in {{facts.name.platform}}) for something I do regularly.\nA reusable instruction set is a saved set of instructions that teaches you how to do one step of my work my way, so I can reuse it whenever that moment comes up, without explaining it again.\n\nStep 1: Interview me\nStep 2: Break it down\nStep 3: Build it\n[... The full prompt is in your workbook.]",
+   "takeaway": "Answer honestly, then create it in {{facts.name.agent_builder}}.",
+   "footer": "Session 2 / Module 6",
+   "full_prompt": "I want to build one reusable instruction set ({{facts.name.reusable_instructions.one}} in {{facts.name.platform}}) for something I do regularly.\nA reusable instruction set is a saved set of instructions that teaches you how to do one step of my work my way, so I can reuse it whenever that moment comes up, without explaining it again.\n\nStep 1: Interview me\nUse what you know about me to ask sharper questions, but don't suggest answers or give me options. I want to think this through myself. Ask me up to 4 questions, one at a time, to uncover a task I repeat that follows the same steps each time. Dig into my answers rather than moving on: ask what triggers it, who it's for, and what makes it tedious. Then tell me in 2 sentences the process you heard, and check you've got it right.\n\nStep 2: Break it down\nLay out that process in 4 to 6 steps. Ask me no more than 2 questions to fill the gaps. Then recommend the one step that would save me the most time as a reusable instruction set, and tell me why in one sentence.\n\nStep 3: Build it\nWrite it: a name, when to use it, the steps, and the output format. Only plan for information I can paste in or that you can reach with my connected apps. Don't include personal details about clients or colleagues. Give it to me ready to save, and tell me exactly what to type in a new chat to test it.\n\nKeep every message short and ask one question at a time. In Steps 2 and 3, always recommend an option rather than leaving it to me."
+  },
+  {
+   "layout": "walkthrough",
+   "eyebrow": "Build an agent / Step 1 of 3",
+   "header": "Create your agent",
+   "step": 1,
+   "instruction": "Open {{facts.path.skills}}",
+   "screenshot": "copilot/skills/step-1",
+   "note": "{{facts.name.agent_builder}} opens.",
+   "footer": "Session 2 / Module 6"
+  },
+  {
+   "layout": "walkthrough",
+   "eyebrow": "Build an agent / Step 2 of 3",
+   "header": "Create your agent",
+   "step": 2,
+   "instruction": "Build with Copilot: describe it and answer its questions",
+   "screenshot": "copilot/skills/step-2",
+   "note": "Review the drafted name, description and instructions, then test and create.",
+   "footer": "Session 2 / Module 6"
+  },
+  {
+   "layout": "walkthrough",
+   "eyebrow": "Build an agent / Step 3 of 3",
+   "header": "Create your agent",
+   "step": 3,
+   "instruction": "Or configure it: instructions, knowledge, starter prompts",
+   "screenshot": "copilot/skills/step-3",
+   "note": "Use approved sources only. Availability depends on licence and admin settings.",
+   "footer": "Session 2 / Module 6",
+   "notes": "Talk track: If it does not show up when you need it, the description is usually the problem. Say what it does and when."
+  },
+  {
+   "layout": "timer",
+   "eyebrow": "Activity / 15 min",
+   "header": "Build your first agent",
+   "time": "15:00",
+   "tasks": [
+    "Run Build your own agent, or Email triage",
+    "Answer the interview",
+    "Create the agent and find it under Agents"
+   ],
+   "footer": "Session 2 / Module 6 / 15 min",
+   "notes": "Done when it is created and appears in {{facts.path.agents}}."
+  },
+  {
+   "layout": "prompt",
+   "eyebrow": "Agents",
+   "header": "Already have a prompt you reuse? Turn it into one",
+   "label": "Prompt / skill-from-prompt",
+   "prompt": "Help me turn a prompt I reuse into a reusable instruction set ({{facts.name.reusable_instructions.one}} in {{facts.name.platform}}). Use any built-in tool for creating one if it's available to you.\nHere is my prompt:\n[paste your prompt here]\nInterview me first. Ask up to 4 questions, one at a time, multiple choice where you can, and wait for each answer. Don't ask for anything my prompt already tells you.\n[... The full prompt is in your workbook.]",
+   "takeaway": "Try it on the Source Check Mode prompt you saved in Session 1.",
+   "footer": "Session 2 / Module 6",
+   "notes": "The full prompt has a client review label line: for Gadens, \"AI generated. Not yet checked by a lawyer.\"",
+   "full_prompt": "Help me turn a prompt I reuse into a reusable instruction set ({{facts.name.reusable_instructions.one}} in {{facts.name.platform}}). Use any built-in tool for creating one if it's available to you.\nHere is my prompt:\n[paste your prompt here]\nInterview me first. Ask up to 4 questions, one at a time, multiple choice where you can, and wait for each answer. Don't ask for anything my prompt already tells you. Find out:\n- when I'd use this, and what I'd usually type to start it\n- what I'll give you each time\n- the exact shape of what you give back\n- anything you must never do\nThen build it:\n- a short name\n- a description under 200 characters that says what it does and when to use it\n- step-by-step instructions, with one short example of a good result\n- if it works from a source, this checking line word for word: \"Use only the material I give you. After each point, quote the exact phrase that supports it. Where the source is silent, write [NOT STATED]. Do not add figures, dates or names I have not supplied.\"\n- this line at the end of every result: \"[CLIENT REVIEW LABEL, e.g. AI generated. Not yet checked.]\"\nDon't put any client names, holdings, personal information or [CLIENT RESTRICTED MATERIAL] in it.\nPackage it as a file I can save."
+  },
+  {
+   "layout": "content",
+   "eyebrow": "Agents",
+   "header": "Workspace or agent? 3 quick calls",
+   "cards": [
+    {
+     "title": "Polishing every client update",
+     "body": "An agent: the same method on changing inputs."
+    },
+    {
+     "title": "The monthly partner meeting",
+     "body": "A workspace: one piece of work, the same reference material in every chat."
+    },
+    {
+     "title": "Checking drafts against the source",
+     "body": "An agent, or Source Check Mode: a check you run on many drafts."
+    }
+   ],
+   "footer": "Session 2 / Module 6",
+   "notes": "Poll: read each task, then reveal. Client example slot (client.md, module-6)."
+  },
+  {
+   "layout": "timer",
+   "eyebrow": "Activity / 8 min",
+   "header": "Test it on 2 different pieces of work",
+   "time": "08:00",
+   "tasks": [
+    "Give it real work in a new chat without naming it",
+    "Give a second, different input",
+    "Check the same structure comes back, then fix one thing"
+   ],
+   "footer": "Session 2 / Module 6 / 8 min",
+   "notes": "Test inputs with a known answer (client.md, module-6, still to make): the sample matter status report with 3 planted wrong dates; a fictional draft client update with one wrong date and one added line of legal advice. If it didn't pick it up, name it once, then rewrite the description."
+  },
+  {
+   "layout": "prompt",
+   "eyebrow": "Agents",
+   "header": "Update yours",
+   "label": "Prompt / skill-update",
+   "prompt": "Update the [name] instructions. [Say what to change, for example: \"Put the verdict column first\" or \"Always end with the 3 questions I should ask next.\"]\nKeep everything else the same. Show me the new description and instructions, then give me the full instructions to paste into Agent Builder.",
+   "takeaway": "In Agent Builder, paste the new instructions over the old.",
+   "footer": "Session 2 / Module 6",
+   "notes": "Copilot version of skill-update: Agent Builder takes pasted instructions, so the last line differs from the template."
+  },
+  {
+   "layout": "prompt",
+   "eyebrow": "Agents",
+   "header": "Find your own personal agent ideas",
+   "label": "Prompt / personal-agent-ideas",
+   "prompt": "Now that you know about me and my role, suggest 5 personal agent ideas. For each, explain the task it would help with and the knowledge it would need.",
+   "takeaway": "Choose one relevant to your role, then build it in {{facts.name.agent_builder}}.",
+   "footer": "Session 2 / Module 6"
+  },
+  {
+   "layout": "content",
+   "eyebrow": "Agents",
+   "header": "Strengths and limits",
+   "cards": [
+    {
+     "title": "Great at",
+     "body": "Automating repetitive tasks. Reviewing and synthesising organisational knowledge. Being available 24/7."
+    },
+    {
+     "title": "Struggles when",
+     "body": "Data quality is poor. It is limited by the access you give it. It isn't completely autonomous."
+    }
+   ],
+   "takeaway": "Keep your agents focused: one job each.",
+   "footer": "Session 2 / Module 6"
+  },
+  {
+   "layout": "content",
+   "eyebrow": "Module 6 / Key learnings",
+   "header": "What you can do now",
+   "cards": [
+    {
+     "title": "One job each",
+     "body": "Know the process first, then build the agent."
+    },
+    {
+     "title": "Where to find yours",
+     "body": "{{facts.path.agents}}."
+    },
+    {
+     "title": "Workspace or agent",
+     "body": "What to know, or how to do it."
+    },
+    {
+     "title": "Your daily brief",
+     "body": "Prompt Coach builds it, Plan My Day runs it, a schedule repeats it."
+    }
+   ],
+   "takeaway": "Trust by design, agent design and a build hackathon come in the 201.",
+   "footer": "Session 2 / Module 6"
+  },
+  {
+   "layout": "section",
+   "label": "Wrap-up / 1 exercise / 5 min",
+   "headline": "Wrapping up",
+   "sub": "We are all at the start of a long journey. Well done on finishing the first big part.",
+   "footer": "Session 2 / Wrap-up"
+  },
+  {
+   "layout": "table",
+   "eyebrow": "Wrapping up",
+   "header": "What you've learnt",
+   "columns": [
+    "",
+    "You can now"
+   ],
+   "widths": [
+    1,
+    10
+   ],
+   "rows": [
+    [
+     "1",
+     "Personalise your settings. Paste your instructions into Custom instructions"
+    ],
+    [
+     "2",
+     "Find each feature and use Copilot inside your apps. {{facts.connectors.visibility}}"
+    ],
+    [
+     "3",
+     "Write better prompts: RCRO first, then the line for your job. Run Source Check Mode when it matters"
+    ],
+    [
+     "4",
+     "Run a {{facts.name.long_research}} report, starting from the decision it supports"
+    ],
+    [
+     "6",
+     "Build agents for work you repeat, one job each, and let Plan My Day run your daily brief"
+    ]
+   ],
+   "footer": "Session 2 / Wrap-up",
+   "notes": "Talk track: Ask each person to name the one thing they will try first this week. Saying it out loud is the first commitment."
+  },
+  {
+   "layout": "content",
+   "eyebrow": "Wrapping up",
+   "header": "What do I do next? Play in the sandbox",
+   "cards": [
+    {
+     "number": "Task 1",
+     "title": "RCRO",
+     "body": "Rewrite one real request with RCRO."
+    },
+    {
+     "number": "Task 2",
+     "title": "Restrict",
+     "body": "Run one Restrict check on a document you know well."
+    },
+    {
+     "number": "Task 3",
+     "title": "Your daily brief",
+     "body": "Check it ran and fix one thing."
+    },
+    {
+     "number": "Task 4",
+     "title": "Source Check Mode",
+     "body": "Run it on one answer that matters, and save your best app prompts."
+    }
+   ],
+   "takeaway": "Low-stakes work first, so you can spot what Copilot gets right.",
+   "footer": "Session 2 / Wrap-up",
+   "notes": "Source Check Mode when accuracy matters, and save your best app prompts (Copilot platform note)."
+  },
+  {
+   "layout": "handout",
+   "eyebrow": "Action plan",
+   "header": "Plan your first week",
+   "dek": "One specific habit, not \"use AI more\". Do it within a week.",
+   "format": "A4 action plan",
+   "fields": [
+    {
+     "label": "The task",
+     "body": "What it is and how often you do it."
+    },
+    {
+     "label": "The tool",
+     "body": "A chat, a workspace, an agent or a saved prompt."
+    },
+    {
+     "label": "Your first prompt",
+     "body": "Or the name of what you saved."
+    },
+    {
+     "label": "When",
+     "body": "The day and time you'll do it."
+    },
+    {
+     "label": "The one check",
+     "body": "A number, a claim or a source you'll verify.",
+     "risk": true
+    },
+    {
+     "label": "What you need first",
+     "body": "Access, a file or a question for us."
+    }
+   ],
+   "footer": "Session 2 / Wrap-up / 5 min",
+   "notes": "Copy the plan into your notes or a calendar invite. Done when the plan has a day and a time."
+  },
+  {
+   "layout": "table",
+   "eyebrow": "Wrapping up",
+   "header": "4 weeks, one habit each",
+   "columns": [
+    "Week",
+    "Do this once"
+   ],
+   "widths": [
+    1,
+    10
+   ],
+   "rows": [
+    [
+     "1",
+     "Write one RCRO prompt a day for a real task, and critique the weakest one"
+    ],
+    [
+     "2",
+     "Run one research report on a question your team is asking, and check its sources"
+    ],
+    [
+     "3",
+     "Run your daily brief every day and refine its prompt once"
+    ],
+    [
+     "4",
+     "Build one simple agent for a task you repeat, and share it with a colleague"
+    ]
+   ],
+   "footer": "Session 2 / Wrap-up"
+  },
+  {
+   "layout": "table",
+   "eyebrow": "Wrapping up",
+   "header": "Your prompt library",
+   "columns": [
+    "Prompt",
+    "Use it to"
+   ],
+   "widths": [
+    3.5,
+    7.5
+   ],
+   "rows": [
+    [
+     "critique",
+     "Rate a prompt out of 10 using RCRO, then rewrite it"
+    ],
+    [
+     "prompt-booster",
+     "Rewrite a basic prompt for a better outcome"
+    ],
+    [
+     "guardrails-joined",
+     "Limit the sources, require evidence, flag gaps"
+    ],
+    [
+     "go deeper",
+     "What am I missing about this situation? Is there a better way I could approach this?"
+    ],
+    [
+     "source-check-mode",
+     "Report the sources used, and any it could not reach"
+    ],
+    [
+     "research-ideas-decision",
+     "Find research ideas tied to a decision"
+    ],
+    [
+     "Build your own (skill-build-own)",
+     "Build your own agent by interview"
+    ]
+   ],
+   "footer": "Session 2 / Wrap-up",
+   "notes": "Every prompt is in the workbook in full. The longer interview prompts stay in their modules."
+  },
+  {
+   "layout": "steps",
+   "eyebrow": "Wrapping up",
+   "header": "If you need us, we can speed up the next step",
+   "steps": [
+    {
+     "title": "Workshop 101, today",
+     "body": "Personalise, tour, prompting, research, workspaces and agents."
+    },
+    {
+     "title": "Workshop 201",
+     "body": "Prompting in your apps, trust by design, agents in Copilot and a build hackathon."
+    },
+    {
+     "title": "Your review",
+     "body": "If you learnt something, leave AIRE a review. The link is in your workbook."
+    }
+   ],
+   "takeaway": "Thank you. Questions: [Trainer email]",
+   "footer": "Session 2 / Wrap-up",
+   "notes": "Contact line from Gadens v4 slide 94. Add the review link when AIRE sets one (review_link in the template)."
+  }
+ ]
+}

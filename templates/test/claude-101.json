@@ -1,0 +1,1441 @@
+{
+ "source": "sources/claude/101.md (updated 15/11/2026). Newest version of each prompt (supersedes). Client examples left as [placeholders].",
+ "facts": "../../sources/claude/facts.md",
+ "slides": [
+  {
+   "layout": "title",
+   "headline": "AI Upskilling for [Client]",
+   "sub": "Claude AI 101 Foundations",
+   "meta": "[DD/MM/YYYY] / [Location] / [N] participants",
+   "notes": "4 hours, or 3 sessions. Client logo goes in client_logo."
+  },
+  {
+   "layout": "content",
+   "eyebrow": "Introduction",
+   "header": "A little bit about AIRE",
+   "cards": [
+    {
+     "title": "Our goal",
+     "body": "Teams 30 to 40% more productive within 30 days."
+    },
+    {
+     "title": "Your platform",
+     "body": "We train on the platform you chose: Claude, ChatGPT, Gemini or Copilot."
+    },
+    {
+     "title": "Your trainers",
+     "body": "[Trainer names, roles and photos]"
+    }
+   ],
+   "takeaway": "Today is hands on: laptops open, workbook open.",
+   "footer": "Introduction"
+  },
+  {
+   "layout": "content",
+   "eyebrow": "Introduction",
+   "header": "More than the skills, we teach control",
+   "cards": [
+    {
+     "title": "Conductors",
+     "body": "We direct the work and decide what good looks like."
+    },
+    {
+     "title": "Teachers",
+     "body": "We give AI the context and examples it needs."
+    },
+    {
+     "title": "Validators",
+     "body": "We check every output before anyone relies on it."
+    }
+   ],
+   "takeaway": "AI isn't replacing humans. It's demanding better ones.",
+   "footer": "Introduction",
+   "notes": "We drive. We are in control."
+  },
+  {
+   "layout": "content",
+   "eyebrow": "Introduction",
+   "header": "How AI feels right now",
+   "cards": [
+    {
+     "title": "Excitement",
+     "body": "The opportunity is real, and everyone can see it."
+    },
+    {
+     "title": "Pressure",
+     "body": "Boards and CEOs want results now."
+    },
+    {
+     "title": "Anxiety",
+     "body": "Everyone feels behind, including the people ahead."
+    }
+   ],
+   "takeaway": "That mix drives ready, fire, aim. Today we aim first.",
+   "footer": "Introduction",
+   "notes": "AI adoption is also fragmented: enterprise software with a bolt-on model on one side, stand-alone tools like Claude on the other. Today we go deep on one."
+  },
+  {
+   "layout": "content",
+   "eyebrow": "Introduction",
+   "header": "Is Claude safe for our work?",
+   "cards": [
+    {
+     "title": "Not used for training",
+     "body": "{{facts.data.training_use}}"
+    },
+    {
+     "title": "Where it's stored",
+     "body": "In {{facts.data.security.storage}}, certified to {{facts.data.security.certifications}}."
+    },
+    {
+     "title": "Deleted means deleted",
+     "body": "{{facts.data.security.deletion}}"
+    },
+    {
+     "title": "The real risks",
+     "body": "A personal account, or contracts that need data kept in Australia. [Client risks]"
+    }
+   ],
+   "takeaway": "Use your work account, and Public and Internal information only.",
+   "footer": "Introduction",
+   "notes": "Client example slot: name the client's own risks. Put the source and the date it was checked on the slide (facts.md: data.training_use checked 10/11/2026)."
+  },
+  {
+   "layout": "table",
+   "eyebrow": "Introduction",
+   "header": "What we'll cover",
+   "columns": [
+    "Module",
+    "Topic",
+    "You leave able to"
+   ],
+   "widths": [
+    1.2,
+    3.5,
+    6
+   ],
+   "rows": [
+    [
+     "1",
+     "Personalising Claude",
+     "Set Claude up to work your way"
+    ],
+    [
+     "2",
+     "Platform tour",
+     "Find every control you need"
+    ],
+    [
+     "3",
+     "The art of prompting",
+     "Write prompts that land first time"
+    ],
+    [
+     "4",
+     "Deep research",
+     "Run a cited research report on your work"
+    ],
+    [
+     "5",
+     "{{facts.name.saved_workspace}}",
+     "Keep each workstream in one place"
+    ],
+    [
+     "6",
+     "{{facts.name.reusable_instructions}}",
+     "Save a task so Claude does it your way every time"
+    ]
+   ],
+   "footer": "Introduction"
+  },
+  {
+   "layout": "content",
+   "eyebrow": "Introduction",
+   "header": "Before you start",
+   "cards": [
+    {
+     "title": "Work account",
+     "body": "Use your work Claude account, not a personal one."
+    },
+    {
+     "title": "Public and Internal only",
+     "body": "Nothing above Internal in chats, projects or memory. Incognito for anything sensitive."
+    },
+    {
+     "title": "Check every output",
+     "body": "Claude prepares, you decide."
+    },
+    {
+     "title": "Fill the brackets",
+     "body": "Replace anything in [square brackets] before you send a prompt."
+    }
+   ],
+   "takeaway": "Open a few Claude tabs: separate tabs, separate tasks.",
+   "footer": "Introduction"
+  },
+  {
+   "layout": "section",
+   "label": "Module 1 / 2 exercises / 15 min",
+   "headline": "Personalising Claude",
+   "sub": "Claude works better when it knows who you are and how you work.",
+   "footer": "Module 1 / Personalising Claude"
+  },
+  {
+   "layout": "steps",
+   "eyebrow": "Personalising Claude",
+   "header": "Have Claude interview you",
+   "steps": [
+    {
+     "title": "Run the interview",
+     "body": "Paste the prompt into a new chat. Claude asks up to 10 questions, one at a time."
+    },
+    {
+     "title": "Answer honestly",
+     "body": "Pick an option or write your own. Each question adapts to your last answer."
+    },
+    {
+     "title": "Review the draft",
+     "body": "Claude writes 250 to 350 words of instructions. Ask for one revision."
+    },
+    {
+     "title": "Paste and save",
+     "body": "Copy the code block into {{facts.path.custom_instructions}}."
+    }
+   ],
+   "takeaway": "Reflective modelling: ask the tool to ask you the questions.",
+   "footer": "Module 1 / 10 min"
+  },
+  {
+   "layout": "prompt",
+   "eyebrow": "Personalising Claude",
+   "header": "The interview prompt",
+   "label": "Prompt / custom-instructions",
+   "prompt": "Help me create my Custom Instructions for Claude for work: a concise, durable, paste-ready set of account-wide instructions that help Claude work effectively with me across normal chats and any tasks or tools I have enabled.\n\nRULES\n- Ask a maximum of 10 questions in total, and fewer where possible.\n- Ask one question at a time. Each question covers one topic only.\n- Every question is multiple choice: 3-5 lettered options plus \"Other\". Allow multiple selections where it makes sense.\n\n[Opening lines only. The full prompt is in your workbook.]",
+   "takeaway": "10 minutes. Answer one question at a time.",
+   "footer": "Module 1 / 10 min"
+  },
+  {
+   "layout": "walkthrough",
+   "eyebrow": "Custom instructions / Step 1 of 2",
+   "header": "Save your instructions",
+   "step": 1,
+   "instruction": "Open {{facts.path.settings}}",
+   "screenshot": "claude/settings/step-1",
+   "note": "Settings opens with your profile at the top.",
+   "footer": "Module 1 / Personalising Claude"
+  },
+  {
+   "layout": "walkthrough",
+   "eyebrow": "Custom instructions / Step 2 of 2",
+   "header": "Save your instructions",
+   "step": 2,
+   "instruction": "Paste into {{facts.path.custom_instructions}}",
+   "screenshot": "claude/custom-instructions/step-2",
+   "note": "Your instructions now apply to every new chat.",
+   "footer": "Module 1 / Personalising Claude"
+  },
+  {
+   "layout": "content",
+   "eyebrow": "Personalising Claude",
+   "header": "Memory: what Claude keeps between chats",
+   "cards": [
+    {
+     "title": "What it is",
+     "body": "Details Claude saves from your chats and uses in later ones. Each project keeps its own."
+    },
+    {
+     "title": "Where to manage it",
+     "body": "Read, edit or delete it at {{facts.path.memory}}."
+    },
+    {
+     "title": "What goes where",
+     "body": "Anything that must apply every time belongs in your instructions, not memory."
+    }
+   ],
+   "takeaway": "Instructions are the rules. Memory fills in the details.",
+   "footer": "Module 1 / Personalising Claude"
+  },
+  {
+   "layout": "walkthrough",
+   "eyebrow": "SharePoint into Claude / Step 1 of 4",
+   "header": "Add your SharePoint files to Claude",
+   "step": 1,
+   "instruction": "Turn on the connector: {{facts.path.m365_connector}}",
+   "screenshot": "claude/m365-connector/step-1",
+   "note": "Microsoft 365 shows as connected.",
+   "footer": "Module 1 / 5 min"
+  },
+  {
+   "layout": "walkthrough",
+   "eyebrow": "SharePoint into Claude / Step 2 of 4",
+   "header": "Add your SharePoint files to Claude",
+   "step": 2,
+   "instruction": "Log in to OneDrive",
+   "screenshot": "claude/sharepoint-shortcut/step-2",
+   "note": "Your OneDrive files, in the browser.",
+   "footer": "Module 1 / 5 min"
+  },
+  {
+   "layout": "walkthrough",
+   "eyebrow": "SharePoint into Claude / Step 3 of 4",
+   "header": "Add your SharePoint files to Claude",
+   "step": 3,
+   "instruction": "Select Add shortcut to My files on your SharePoint",
+   "screenshot": "claude/sharepoint-shortcut/step-3",
+   "note": "Or, in the SharePoint site's documents, select Add shortcut to OneDrive.",
+   "footer": "Module 1 / 5 min"
+  },
+  {
+   "layout": "walkthrough",
+   "eyebrow": "SharePoint into Claude / Step 4 of 4",
+   "header": "Add your SharePoint files to Claude",
+   "step": 4,
+   "instruction": "Open File Explorer and find the shortcut",
+   "screenshot": "claude/sharepoint-shortcut/step-4",
+   "note": "{{facts.name.hand_off}} desktop users can now connect this folder. Claude asks before it touches anything.",
+   "footer": "Module 1 / 5 min"
+  },
+  {
+   "layout": "content",
+   "eyebrow": "Module 1 / Key learnings",
+   "header": "What you can do now",
+   "cards": [
+    {
+     "title": "Reflective modelling",
+     "body": "Ask the tool to ask you questions before it writes."
+    },
+    {
+     "title": "Personalise your settings",
+     "body": "Instructions apply to every chat. Memory fills in the details."
+    },
+    {
+     "title": "Reach your files",
+     "body": "The Microsoft 365 connector brings SharePoint and OneDrive into Claude."
+    }
+   ],
+   "takeaway": "Next: a tour of every control you need.",
+   "footer": "Module 1 / Personalising Claude"
+  },
+  {
+   "layout": "section",
+   "label": "Module 2 / 1 exercise / 5 min",
+   "headline": "Platform tour",
+   "sub": "The interface changes often. The controls you need stay the same.",
+   "footer": "Module 2 / Platform tour"
+  },
+  {
+   "layout": "content",
+   "eyebrow": "Platform tour",
+   "header": "Models and effort",
+   "cards": [
+    {
+     "title": "The model",
+     "body": "Claude's fixed capabilities: {{facts.name.models}}. Change it for hard problems."
+    },
+    {
+     "title": "The effort",
+     "body": "How much work Claude will do: {{facts.name.effort_levels}}. Raise it for thoroughness."
+    },
+    {
+     "title": "Five minutes with an expert",
+     "body": "Opus at low effort."
+    },
+    {
+     "title": "An afternoon with a generalist",
+     "body": "Sonnet at high effort."
+    }
+   ],
+   "takeaway": "Fable at any effort is the specialist who spots what others miss.",
+   "footer": "Module 2 / Platform tour",
+   "tone": "cream"
+  },
+  {
+   "layout": "walkthrough",
+   "eyebrow": "Platform tour",
+   "header": "The home screen",
+   "step": 1,
+   "instruction": "Find the chat box, the sidebar and the model picker",
+   "screenshot": "claude/home",
+   "note": "The layout moves often. Look for the controls, not their position.",
+   "footer": "Module 2 / Platform tour",
+   "notes": "Also show image generation and image creation (screenshots).",
+   "tone": "cream"
+  },
+  {
+   "layout": "table",
+   "eyebrow": "Platform tour",
+   "header": "Chat or {{facts.name.hand_off}}: talk it through or hand it over",
+   "columns": [
+    "",
+    "Chat",
+    "{{facts.name.hand_off}}"
+   ],
+   "widths": [
+    2,
+    4,
+    5
+   ],
+   "rows": [
+    [
+     "How it works",
+     "You ask, Claude answers, you refine",
+     "You describe done, Claude plans and does the steps"
+    ],
+    [
+     "Best for",
+     "Drafting, analysis, research, quick questions",
+     "Jobs with several steps across files, connectors or websites"
+    ],
+    [
+     "What it can use",
+     "Word, Excel and PowerPoint files, connectors, skills",
+     "All of that, plus folders (desktop) and its own browser"
+    ],
+    [
+     "When it runs",
+     "While you are in the conversation",
+     "In the cloud. It keeps going after you close the laptop"
+    ]
+   ],
+   "footer": "Module 2 / Platform tour",
+   "notes": "Same Claude, same home screen: {{facts.path.cowork_toggle}}. Rule of thumb: if you'd hand it to a colleague with a folder and a deadline, use {{facts.name.hand_off}}.",
+   "tone": "cream"
+  },
+  {
+   "layout": "table",
+   "eyebrow": "Platform tour",
+   "header": "Desktop app or web",
+   "columns": [
+    "What you can do",
+    "Desktop app",
+    "claude.ai (web)"
+   ],
+   "widths": [
+    5,
+    2,
+    4
+   ],
+   "rows": [
+    [
+     "Start, steer, resume and review a task",
+     "Yes",
+     "Yes"
+    ],
+    [
+     "Connectors, skills, projects, scheduled tasks",
+     "Yes",
+     "Yes"
+    ],
+    [
+     "Read and write files in folders on your computer",
+     "Yes",
+     "Only while the desktop app is open"
+    ],
+    [
+     "Built-in browser for websites and portals",
+     "Yes",
+     "Drives the desktop browser if the app is open"
+    ],
+    [
+     "Pick up the same session on another device",
+     "Yes",
+     "Yes"
+    ]
+   ],
+   "footer": "Module 2 / Platform tour",
+   "tone": "cream"
+  },
+  {
+   "layout": "timer",
+   "eyebrow": "Activity / 5 min",
+   "header": "Find the controls",
+   "time": "05:00",
+   "tasks": [
+    "Find the model picker and where effort is set",
+    "Find the Chat and {{facts.name.hand_off}} toggle, then Settings",
+    "Find {{facts.name.saved_workspace}}, {{facts.name.things_it_makes}} and the + in the chat bar"
+   ],
+   "footer": "Module 2 / 5 min",
+   "notes": "Model picker: {{facts.path.model_picker}} Toggle: {{facts.path.cowork_toggle}}. Settings: {{facts.path.settings}}.",
+   "tone": "cream"
+  },
+  {
+   "layout": "content",
+   "eyebrow": "Platform tour",
+   "header": "Connect Claude to your tools",
+   "cards": [
+    {
+     "title": "What connectors see",
+     "body": "{{facts.connectors.visibility}}"
+    },
+    {
+     "title": "On now",
+     "body": "[Client example: the connectors switched on for this team]"
+    },
+    {
+     "title": "Later",
+     "body": "[Client example: tools with no connector yet, or a decision still to make]"
+    }
+   ],
+   "takeaway": "Check your usage at {{facts.path.usage}}. New task, new chat, Medium effort.",
+   "footer": "Module 2 / Platform tour",
+   "tone": "cream"
+  },
+  {
+   "layout": "content",
+   "eyebrow": "Module 2 / Key learnings",
+   "header": "What you can do now",
+   "cards": [
+    {
+     "title": "The chat box",
+     "body": "Models, effort, files, connectors and skills all start here."
+    },
+    {
+     "title": "Chat and {{facts.name.hand_off}}",
+     "body": "Chat for thinking. {{facts.name.hand_off}} for doing."
+    },
+    {
+     "title": "The sidebar",
+     "body": "{{facts.name.saved_workspace}} and {{facts.name.things_it_makes}} live here."
+    }
+   ],
+   "takeaway": "Next: how to ask for what you actually want.",
+   "footer": "Module 2 / Platform tour",
+   "tone": "cream"
+  },
+  {
+   "layout": "section",
+   "label": "Module 3 / 2 exercises / 15 min",
+   "headline": "The art of prompting",
+   "sub": "Better prompts in 2 parts: a framework, then the line for the job.",
+   "footer": "Module 3 / The art of prompting"
+  },
+  {
+   "layout": "content",
+   "eyebrow": "The art of prompting",
+   "header": "Quality prompts give you quality outputs",
+   "cards": [
+    {
+     "title": "Frameworks",
+     "body": "RCRO builds out the information Claude needs for a personalised result."
+    },
+    {
+     "title": "Get it to help you",
+     "body": "Ask Claude to rewrite or improve your prompt, or to ask you questions first."
+    },
+    {
+     "title": "Reference files",
+     "body": "Upload or link documents to ground outputs in your data."
+    },
+    {
+     "title": "Constraints",
+     "body": "What to use, what to avoid, how to respond. Require evidence and flag gaps."
+    }
+   ],
+   "takeaway": "Prompting is a conversation, not a transaction.",
+   "footer": "Module 3 / The art of prompting",
+   "tone": "cream"
+  },
+  {
+   "layout": "content",
+   "eyebrow": "The art of prompting",
+   "header": "RCRO: the base for every prompt",
+   "cards": [
+    {
+     "number": "R",
+     "title": "Role",
+     "body": "Who do you want the LLM to be?"
+    },
+    {
+     "number": "C",
+     "title": "Context",
+     "body": "Why are you asking?"
+    },
+    {
+     "number": "R",
+     "title": "Request",
+     "body": "What do you want?"
+    },
+    {
+     "number": "O",
+     "title": "Output",
+     "body": "What should it look like?"
+    }
+   ],
+   "takeaway": "Every prompt starts with RCRO, then adds one line for the job.",
+   "footer": "Module 3 / The art of prompting",
+   "notes": "Client example slot: a worked RCRO prompt in the client's world, shown as a one-line ask and as a full RCRO prompt.",
+   "tone": "cream"
+  },
+  {
+   "layout": "prompt",
+   "eyebrow": "The art of prompting",
+   "header": "The RCRO template",
+   "label": "Prompt / rcro-template",
+   "prompt": "Role: You are an expert ...\nContext: I am a ... This is my context ... I am trying to ...\nRequest: You need to ...\nOutput: Provide me a list, table, ranking, prioritised by ... (summary, bullet points etc.)",
+   "takeaway": "Fill each line in for your own work before you send it.",
+   "footer": "Module 3 / The art of prompting",
+   "tone": "cream"
+  },
+  {
+   "layout": "prompt",
+   "eyebrow": "The art of prompting",
+   "header": "Get it to help you write the prompt",
+   "label": "Prompt / prompt-feedback",
+   "prompt": "Based on what you know about me, how could I have improved my original prompt to give me a better outcome?",
+   "takeaway": "Use this after any conversation that went badly.",
+   "footer": "Module 3 / The art of prompting",
+   "tone": "cream"
+  },
+  {
+   "layout": "table",
+   "eyebrow": "Part 2",
+   "header": "Match the prompt to the job",
+   "columns": [
+    "Job",
+    "What it does",
+    "Line to add"
+   ],
+   "widths": [
+    1.2,
+    4,
+    5
+   ],
+   "rows": [
+    [
+     "Restrict",
+     "Keep Claude to your source and nothing else",
+     "Only use this report. If it's missing, write NOT STATED."
+    ],
+    [
+     "Write",
+     "Draft or rewrite in your house voice",
+     "Here are 2 paragraphs from past reports. Match their style."
+    ],
+    [
+     "Check",
+     "Stress-test a draft before it goes out",
+     "Act as a [reviewer]. Quote every line you'd question."
+    ],
+    [
+     "Think",
+     "Work through a problem that isn't clear yet",
+     "Ask me questions one at a time before you answer."
+    ]
+   ],
+   "footer": "Module 3 / The art of prompting",
+   "notes": "Client example slot for the wording and the 'use it for' examples.",
+   "tone": "cream"
+  },
+  {
+   "layout": "timer",
+   "eyebrow": "Activity / 10 min",
+   "header": "Prompt for your own job",
+   "time": "10:00",
+   "tasks": [
+    "Pick one task from your week",
+    "Name the job: Restrict, Write, Check or Think",
+    "Write it with RCRO and add the line"
+   ],
+   "footer": "Module 3 / 10 min",
+   "notes": "Look for: how is the answer different from your one-line version? No task to hand: try Restrict on the sample document (client example slot).",
+   "tone": "cream"
+  },
+  {
+   "layout": "content",
+   "eyebrow": "The art of prompting",
+   "header": "Where did that answer come from?",
+   "cards": [
+    {
+     "title": "Training",
+     "body": "Rebuilt from memory, not looked up. Fails as out of date or made up. Fix: give it the source."
+    },
+    {
+     "title": "Your sources",
+     "body": "Files, pasted text, connectors, search. Fails as missing or misread. Fix: ask it to cite."
+    },
+    {
+     "title": "Inference",
+     "body": "Claude joining the two. Fails as quiet gaps or leaps. Fix: ask what it inferred."
+    }
+   ],
+   "takeaway": "A plausible answer is not the same as a checked answer.",
+   "footer": "Module 3 / The art of prompting",
+   "tone": "cream"
+  },
+  {
+   "layout": "content",
+   "eyebrow": "Accuracy guardrails",
+   "header": "Add a strict instruction",
+   "cards": [
+    {
+     "title": "Limit the sources",
+     "body": "Only use information explicitly stated in the provided text. Do not infer, assume, or add context beyond what is written."
+    },
+    {
+     "title": "Require evidence",
+     "body": "For every claim you make, reference the exact phrase or section from the source material that supports it."
+    },
+    {
+     "title": "Flag gaps",
+     "body": "If information is missing or unclear, write [NOT STATED] rather than making an assumption."
+    }
+   ],
+   "takeaway": "Show an example of the output you want, then add the guardrail.",
+   "footer": "Module 3 / 5 min",
+   "tone": "cream"
+  },
+  {
+   "layout": "content",
+   "eyebrow": "The art of prompting",
+   "header": "Your first prompt is the starting point",
+   "cards": [
+    {
+     "title": "Shorter or simpler",
+     "body": "\"Make it shorter, keep only the key points.\""
+    },
+    {
+     "title": "Change the format",
+     "body": "\"Now put this into a table.\""
+    },
+    {
+     "title": "Go deeper",
+     "body": "\"What are 3 risks with this approach?\""
+    }
+   ],
+   "takeaway": "One topic per chat. Keep reusable context in {{facts.name.saved_workspace}}.",
+   "footer": "Module 3 / The art of prompting",
+   "tone": "cream"
+  },
+  {
+   "layout": "content",
+   "eyebrow": "Module 3 / Key learnings",
+   "header": "What you can do now",
+   "cards": [
+    {
+     "title": "RCRO",
+     "body": "Role, Context, Request, Output: the base for every prompt."
+    },
+    {
+     "title": "Ask for feedback",
+     "body": "Get Claude to critique and rewrite your prompt."
+    },
+    {
+     "title": "Guardrails",
+     "body": "Limit the sources, require evidence, flag gaps."
+    }
+   ],
+   "takeaway": "Next: one prompt, a hundred sources.",
+   "footer": "Module 3 / The art of prompting",
+   "tone": "cream"
+  },
+  {
+   "layout": "section",
+   "label": "Module 4 / 1 exercise / 15 min",
+   "headline": "Deep research",
+   "sub": "One prompt, many sources, one report with every claim cited.",
+   "footer": "Module 4 / Deep research"
+  },
+  {
+   "layout": "content",
+   "eyebrow": "Deep research",
+   "header": "A turbo-charged research tool",
+   "cards": [
+    {
+     "title": "Speed",
+     "body": "Market scans and literature reviews in 5 to 15 minutes."
+    },
+    {
+     "title": "Breadth",
+     "body": "Hundreds of sources at once."
+    },
+    {
+     "title": "Citations",
+     "body": "Every claim links to its source."
+    },
+    {
+     "title": "Always verify",
+     "body": "Reports can still be wrong, so spot-check the citations."
+    }
+   ],
+   "takeaway": "On screen it's called {{facts.name.long_research}}, and it needs web search on.",
+   "footer": "Module 4 / Deep research",
+   "notes": "How we use it: competitor analysis, industry research, insights and statistics for workshops."
+  },
+  {
+   "layout": "content",
+   "eyebrow": "Deep research",
+   "header": "We ran a research report on you",
+   "cards": [
+    {
+     "title": "The question",
+     "body": "[Client example: what we asked]"
+    },
+    {
+     "title": "The scale",
+     "body": "[Client example: sources read and minutes taken]"
+    },
+    {
+     "title": "What it found",
+     "body": "[Client example: 2 or 3 findings]"
+    }
+   ],
+   "takeaway": "Now you'll run one on your own work.",
+   "footer": "Module 4 / Deep research",
+   "notes": "Client example slot: the topic, source count and minutes of a report run on the client."
+  },
+  {
+   "layout": "steps",
+   "eyebrow": "Deep research",
+   "header": "How we'll run it",
+   "steps": [
+    {
+     "title": "Find an idea",
+     "body": "Ask Claude for research ideas tied to a decision."
+    },
+    {
+     "title": "Build the prompt",
+     "body": "Have Claude help you write a structured research prompt."
+    },
+    {
+     "title": "Run it",
+     "body": "New chat, select {{facts.path.deep_research}}, paste, answer its questions."
+    },
+    {
+     "title": "Check sources",
+     "body": "Open 3 citations and confirm they say what the report says."
+    },
+    {
+     "title": "Share it",
+     "body": "Turn it into a document or deck for your audience."
+    }
+   ],
+   "takeaway": "Start it before the break and it will be ready when you come back.",
+   "footer": "Module 4 / Deep research"
+  },
+  {
+   "layout": "prompt",
+   "eyebrow": "Deep research",
+   "header": "Step 1: find an idea",
+   "label": "Prompt / research-ideas-decision",
+   "prompt": "Based on what you know about me, suggest five Deep Research ideas that could inform a practical business decision. For each, explain the decision it would support.",
+   "takeaway": "Pick the idea tied to a decision you actually face.",
+   "footer": "Module 4 / Deep research"
+  },
+  {
+   "layout": "prompt",
+   "eyebrow": "Deep research",
+   "header": "Step 2: build the prompt",
+   "label": "Prompt / research-prompt-build",
+   "prompt": "Help me write a Deep Research prompt for idea [X]. Focus on the decision, audience, stakeholder groups, sources, exclusions and final report structure.",
+   "takeaway": "Then start a new chat, paste the prompt and select {{facts.name.long_research}}.",
+   "footer": "Module 4 / Deep research"
+  },
+  {
+   "layout": "walkthrough",
+   "eyebrow": "Deep research / Step 3",
+   "header": "Run it",
+   "step": 3,
+   "instruction": "In a new chat, select {{facts.path.deep_research}}",
+   "screenshot": "claude/research/step-1",
+   "note": "Claude may ask follow-up questions first. It normally takes 5 to 10 minutes.",
+   "footer": "Module 4 / Deep research",
+   "notes": "Reports are stored in {{facts.path.research_outputs}}."
+  },
+  {
+   "layout": "timer",
+   "eyebrow": "Activity / 15 min",
+   "header": "Run a research report on your work",
+   "time": "15:00",
+   "tasks": [
+    "Pick one idea tied to a real decision",
+    "Build the prompt, then run it in a new chat",
+    "Open 3 citations and check them"
+   ],
+   "footer": "Module 4 / 15 min"
+  },
+  {
+   "layout": "prompt",
+   "eyebrow": "Deep research",
+   "header": "Turn it into something you can share",
+   "label": "Prompt / executive-document",
+   "prompt": "Can you turn these reports into a presentable, 10-page document for executives?",
+   "takeaway": "Very token-heavy: use it sparingly.",
+   "footer": "Module 4 / Deep research",
+   "notes": "Or a 10-slide PowerPoint. {{facts.name.hand_off}} users: on desktop the file can be saved straight into a connected folder."
+  },
+  {
+   "layout": "content",
+   "eyebrow": "Module 4 / Key learnings",
+   "header": "What you can do now",
+   "cards": [
+    {
+     "title": "Build research prompts",
+     "body": "Start from the decision the research supports."
+    },
+    {
+     "title": "Run a report",
+     "body": "{{facts.name.long_research}} reads hundreds of sources and cites each claim."
+    },
+    {
+     "title": "Make it useful",
+     "body": "Check the sources, then turn the report into a document."
+    }
+   ],
+   "takeaway": "Next: keep each workstream in one place.",
+   "footer": "Module 4 / Deep research"
+  },
+  {
+   "layout": "section",
+   "label": "Module 5 / 1 exercise / 15 min",
+   "headline": "{{facts.name.saved_workspace}}",
+   "sub": "When did I have that chat about that important thing?",
+   "footer": "Module 5 / {{facts.name.saved_workspace}}"
+  },
+  {
+   "layout": "content",
+   "eyebrow": "{{facts.name.saved_workspace}}",
+   "header": "What a project holds",
+   "cards": [
+    {
+     "title": "How to act",
+     "body": "Instructions: role, tone, constraints and output preferences, applied to every chat."
+    },
+    {
+     "title": "What to know",
+     "body": "Knowledge: specs, style guides, templates and reference data, as files."
+    },
+    {
+     "title": "What it keeps",
+     "body": "Its own chats and memory, so workstreams don't bleed into each other."
+    }
+   ],
+   "takeaway": "A project is a colleague who has already read your standing documents.",
+   "footer": "Module 5 / {{facts.name.saved_workspace}}",
+   "notes": "Find them at {{facts.path.projects}}. Available on all paid plans."
+  },
+  {
+   "layout": "content",
+   "eyebrow": "{{facts.name.saved_workspace}}",
+   "header": "The clean split",
+   "cards": [
+    {
+     "title": "Instructions are behaviour",
+     "body": "How Claude should act in every chat in this project."
+    },
+    {
+     "title": "Knowledge is information",
+     "body": "Background belongs in a file, not in the instructions."
+    }
+   ],
+   "takeaway": "The commonest mistake: pasting background into the instructions.",
+   "footer": "Module 5 / {{facts.name.saved_workspace}}"
+  },
+  {
+   "layout": "table",
+   "eyebrow": "{{facts.name.saved_workspace}}",
+   "header": "3 levels of project",
+   "columns": [
+    "Level",
+    "Name",
+    "Fits when",
+    "Example"
+   ],
+   "widths": [
+    1,
+    1.6,
+    5.2,
+    3.4
+   ],
+   "rows": [
+    [
+     "1",
+     "Hub",
+     "3 or more chats on the same subject. No instructions, maybe one file",
+     "[Client example]"
+    ],
+    [
+     "2",
+     "Workspace",
+     "You keep re-explaining context or correcting the same style",
+     "[Client example]"
+    ],
+    [
+     "3",
+     "System",
+     "The same sequence across the same apps every time",
+     "[Client example]"
+    ]
+   ],
+   "footer": "Module 5 / {{facts.name.saved_workspace}}",
+   "notes": "Level 2 tells Claude what to know. Level 3 tells it what to do, in order. Generic default: Policy Q&A (Hub); Contract renewals (Workspace); Monday inbox triage (System)."
+  },
+  {
+   "layout": "content",
+   "eyebrow": "{{facts.name.saved_workspace}}",
+   "header": "Capacity: files and context",
+   "cards": [
+    {
+     "title": "Project files",
+     "body": "{{facts.limit.project_file_size}}."
+    },
+    {
+     "title": "In a chat",
+     "body": "{{facts.limit.files_per_chat}}."
+    },
+    {
+     "title": "Context",
+     "body": "{{facts.limit.context_window}}. Near the limit, Claude searches your files instead."
+    }
+   ],
+   "takeaway": "Name the document in your prompt, and name files by what they decide.",
+   "footer": "Module 5 / {{facts.name.saved_workspace}}"
+  },
+  {
+   "layout": "prompt",
+   "eyebrow": "{{facts.name.saved_workspace}}",
+   "header": "Step 1: find the right project",
+   "label": "Prompt / project-find-3-levels",
+   "prompt": "I want to set up a Project for work I do regularly. A Project is a dedicated space that keeps related chats, files and instructions together, so I don't have to re-explain context every time.\nThere are three levels of Project:\n* Level 1, Hub ...\n* Level 2, Workspace ...\n* Level 3, System ...\nStep 1: Discover. Step 2: Interview me. Step 3: Propose. Step 4: Build.\n[Shortened. The full prompt is in your workbook.]",
+   "takeaway": "Claude proposes one project per level and recommends where to start.",
+   "footer": "Module 5 / {{facts.name.saved_workspace}}"
+  },
+  {
+   "layout": "prompt",
+   "eyebrow": "{{facts.name.saved_workspace}}",
+   "header": "Step 2: build it",
+   "label": "Prompt / project-build-3-levels",
+   "prompt": "Now help me build the Project [X]. Match the depth to its level: keep a Level 1 build short, and give a Level 3 build in full. Give me the steps below in order.\n\n1. Create the Project  2. Name and description  3. Files to upload  4. Instructions  5. Chats to bring in  6. Test it\n\n[Step headings only. The full prompt is in your workbook.]",
+   "takeaway": "Run it in the same chat, straight after Step 1.",
+   "footer": "Module 5 / {{facts.name.saved_workspace}}"
+  },
+  {
+   "layout": "timer",
+   "eyebrow": "Activity / 15 min",
+   "header": "Stand up a project for a real workstream",
+   "time": "15:00",
+   "tasks": [
+    "Run Step 1 and pick one project",
+    "Run Step 2, create it, paste the instructions",
+    "Upload 2 to 4 files and run a test prompt"
+   ],
+   "footer": "Module 5 / 15 min",
+   "notes": "Checklist: create and name it; move the set-up chat into it; paste the instructions; star it; run a test prompt. Public and Internal data only."
+  },
+  {
+   "layout": "content",
+   "eyebrow": "{{facts.name.saved_workspace}}",
+   "header": "Before you share a project",
+   "cards": [
+    {
+     "title": "Private until it works",
+     "body": "Test it yourself first."
+    },
+    {
+     "title": "View first, edit by name",
+     "body": "Share as Can view. Give Can edit to 1 or 2 named people."
+    },
+    {
+     "title": "Owner and review date",
+     "body": "Put both in the project description."
+    },
+    {
+     "title": "Same method everywhere?",
+     "body": "Then it's a skill, not a project."
+    }
+   ],
+   "takeaway": "Changing a shared project changes it for everyone.",
+   "footer": "Module 5 / {{facts.name.saved_workspace}}",
+   "notes": "Team plan: {{facts.sharing.project_permissions.team}} Enterprise: {{facts.sharing.project_permissions.enterprise}} An uploaded file is a copy: when the original changes, replace it."
+  },
+  {
+   "layout": "content",
+   "eyebrow": "{{facts.name.saved_workspace}}",
+   "header": "Four ways a good project goes bad",
+   "cards": [
+    {
+     "title": "Stale knowledge",
+     "body": "Prune the files on a schedule."
+    },
+    {
+     "title": "Conflicting instructions",
+     "body": "Few editors, and change control."
+    },
+    {
+     "title": "Project sprawl",
+     "body": "Agree naming conventions."
+    },
+    {
+     "title": "Orphan ownership",
+     "body": "Name an owner of record."
+    }
+   ],
+   "takeaway": "Projects are decisions, not folders.",
+   "footer": "Module 5 / {{facts.name.saved_workspace}}"
+  },
+  {
+   "layout": "content",
+   "eyebrow": "Module 5 / Key learnings",
+   "header": "What you can do now",
+   "cards": [
+    {
+     "title": "A knowledge base",
+     "body": "Instructions and files give every chat the same context."
+    },
+    {
+     "title": "Let Claude write it",
+     "body": "Use the tool to write the project's instructions."
+    },
+    {
+     "title": "One project per workstream",
+     "body": "Start with one project at the right level."
+    }
+   ],
+   "takeaway": "Next: teach Claude to do a task your way, every time.",
+   "footer": "Module 5 / {{facts.name.saved_workspace}}"
+  },
+  {
+   "layout": "section",
+   "label": "Module 6 / 1 exercise / 15 min",
+   "headline": "{{facts.name.reusable_instructions}}",
+   "sub": "A project is where you work. A skill is how it gets done.",
+   "footer": "Module 6 / {{facts.name.reusable_instructions}}"
+  },
+  {
+   "layout": "content",
+   "eyebrow": "{{facts.name.reusable_instructions}}",
+   "header": "What is a Claude skill?",
+   "cards": [
+    {
+     "title": "A recipe",
+     "body": "Saved instructions that teach Claude one task to your exact guidelines."
+    },
+    {
+     "title": "Loaded when needed",
+     "body": "Claude loads it automatically, only when the task calls for it."
+    },
+    {
+     "title": "The same result",
+     "body": "Instructions, scripts and resources saved together, so the result is consistent."
+    }
+   ],
+   "takeaway": "Instructions in Markdown, created by you, shareable with your team.",
+   "footer": "Module 6 / {{facts.name.reusable_instructions}}"
+  },
+  {
+   "layout": "content",
+   "eyebrow": "{{facts.name.reusable_instructions}}",
+   "header": "Pick by the bottleneck, not the feature",
+   "cards": [
+    {
+     "title": "Lost context",
+     "body": "A project: background knowledge and standing context."
+    },
+    {
+     "title": "Inconsistent method",
+     "body": "A skill: the procedure, loaded on demand."
+    },
+    {
+     "title": "No access to data",
+     "body": "A connector: access to your data and systems."
+    },
+    {
+     "title": "Code and files",
+     "body": "Claude Code: work run on a filesystem."
+    }
+   ],
+   "takeaway": "Projects say what to know. Skills say how to do it.",
+   "footer": "Module 6 / {{facts.name.reusable_instructions}}",
+   "notes": "Run a skill inside a project and it uses all that context. {{facts.name.hand_off}} does the work while you're busy. Client example slot: the client's access layer. Then a live demo of one of your skills (client example slot)."
+  },
+  {
+   "layout": "content",
+   "eyebrow": "{{facts.name.reusable_instructions}}",
+   "header": "Before we make a skill, here's what works",
+   "cards": [
+    {
+     "title": "One skill, one job",
+     "body": "Build a skill for one step you repeat, not your whole process."
+    },
+    {
+     "title": "Know the process first",
+     "body": "If you can't explain the task, Claude can't follow it."
+    },
+    {
+     "title": "Start simple",
+     "body": "Plain instructions first. Add examples, files and scripts once it works."
+    }
+   ],
+   "takeaway": "Get it right in a chat, then save it as a skill.",
+   "footer": "Module 6 / {{facts.name.reusable_instructions}}",
+   "notes": "Sources: Anthropic, \"How to create custom skills\", Claude Help Centre (2026); Anthropic, \"The Complete Guide to Building Skills for Claude\" (2026)."
+  },
+  {
+   "layout": "prompt",
+   "eyebrow": "{{facts.name.reusable_instructions}}",
+   "header": "Let's build one together: email triage",
+   "label": "Prompt / skill-email-triage",
+   "prompt": "Help me build a skill called email-triage. Read my Outlook, sort each one into Action today, Action this week, FYI or Delegate. For each action, give the project, what's needed, by when and who it's from. Draft a short reply in my tone for anything that needs one. Before you build it, ask me up to 4 questions, one at a time, about how I handle email now.",
+   "takeaway": "Needs the Microsoft 365 connector. Test it on 5 recent emails.",
+   "footer": "Module 6 / 10 min",
+   "notes": "Client example slot for the categories."
+  },
+  {
+   "layout": "prompt",
+   "eyebrow": "{{facts.name.reusable_instructions}}",
+   "header": "Build your own skill",
+   "label": "Prompt / skill-build-own",
+   "prompt": "I want to build one Claude Skill for something I do regularly.\nA Skill is a saved set of instructions that teaches you how to do one step of my work my way, so I can reuse it whenever that moment comes up, without explaining it again.\n\nStep 1: Interview me\nStep 2: Break it down\nStep 3: Build it\n\n[Step headings only. The full prompt is in your workbook.]",
+   "takeaway": "Answer honestly, then ask Claude to build and save it.",
+   "footer": "Module 6 / {{facts.name.reusable_instructions}}"
+  },
+  {
+   "layout": "walkthrough",
+   "eyebrow": "{{facts.name.reusable_instructions}}",
+   "header": "Where to find your skill",
+   "step": 1,
+   "instruction": "Open {{facts.path.skills}}",
+   "screenshot": "claude/skills-list",
+   "note": "Or use the + in the chat bar, or type / in a chat.",
+   "footer": "Module 6 / {{facts.name.reusable_instructions}}",
+   "notes": "If skills don't appear, the admin setting {{facts.setting.code_execution}} is the first thing to check."
+  },
+  {
+   "layout": "steps",
+   "eyebrow": "{{facts.name.reusable_instructions}}",
+   "header": "How skills improve a meeting",
+   "steps": [
+    {
+     "title": "Research",
+     "body": "/competitor-research, /retailer-research, /trend-research"
+    },
+    {
+     "title": "Plan",
+     "body": "/pre-meeting-intel, /review-sell-through, /prepare-agenda"
+    },
+    {
+     "title": "Discuss",
+     "body": "/discussion-points, /devils-advocate, /objection-handling"
+    },
+    {
+     "title": "Follow up",
+     "body": "/meeting-summary, /email-follow-up"
+    }
+   ],
+   "takeaway": "Small skills, each doing one job, chained across the work.",
+   "footer": "Module 6 / {{facts.name.reusable_instructions}}"
+  },
+  {
+   "layout": "content",
+   "eyebrow": "{{facts.name.reusable_instructions}}",
+   "header": "For [Client], this could look like",
+   "cards": [
+    {
+     "title": "[Skill name 1]",
+     "body": "[Client example: inputs, output and the process it repeats]"
+    },
+    {
+     "title": "[Skill name 2]",
+     "body": "[Client example: inputs, output and the process it repeats]"
+    }
+   ],
+   "takeaway": "Start with the step you repeat most often.",
+   "footer": "Module 6 / {{facts.name.reusable_instructions}}",
+   "notes": "Client example slot: 2 reusable instruction ideas named for the client's own work."
+  },
+  {
+   "layout": "timer",
+   "eyebrow": "Activity / 15 min",
+   "header": "Build your first skill",
+   "time": "15:00",
+   "tasks": [
+    "Run the build prompt and answer its questions",
+    "Save the skill Claude writes",
+    "Test it on 2 different pieces of work"
+   ],
+   "footer": "Module 6 / 15 min",
+   "notes": "Done when both inputs came back in the same shape and you didn't explain the task again. If Claude didn't pick it up, name it once, then rewrite the description ({{facts.limit.skill_description}})."
+  },
+  {
+   "layout": "content",
+   "eyebrow": "Module 6 / Key learnings",
+   "header": "What you can do now",
+   "cards": [
+    {
+     "title": "Skills and connectors",
+     "body": "A skill is the method. A connector is the access."
+    },
+    {
+     "title": "Build your own",
+     "body": "Let Claude interview you, then save the skill it writes."
+    },
+    {
+     "title": "Find and use it",
+     "body": "{{facts.path.skills}}, the + in the chat bar, or /."
+    }
+   ],
+   "takeaway": "Team skills, maintenance and connected skills come in the 201.",
+   "footer": "Module 6 / {{facts.name.reusable_instructions}}"
+  },
+  {
+   "layout": "section",
+   "label": "Wrap-up / 5 min",
+   "headline": "Wrapping up",
+   "sub": "Well done. That's the first big part of the journey.",
+   "footer": "Wrapping up"
+  },
+  {
+   "layout": "table",
+   "eyebrow": "Wrapping up",
+   "header": "What you've learnt",
+   "columns": [
+    "",
+    "You can now"
+   ],
+   "widths": [
+    1,
+    10
+   ],
+   "rows": [
+    [
+     "1",
+     "Personalise your settings so Claude knows how to work with you"
+    ],
+    [
+     "2",
+     "Find each feature in Claude. {{facts.connectors.visibility}}"
+    ],
+    [
+     "3",
+     "Write better prompts: RCRO first, then the line for your job"
+    ],
+    [
+     "4",
+     "Run a {{facts.name.long_research}} report, starting from the decision it supports"
+    ],
+    [
+     "5",
+     "Organise your work in {{facts.name.saved_workspace}}, one project at the right level"
+    ],
+    [
+     "6",
+     "Build {{facts.name.reusable_instructions}} for work you repeat: one skill, one job"
+    ]
+   ],
+   "footer": "Wrapping up"
+  },
+  {
+   "layout": "content",
+   "eyebrow": "Wrapping up",
+   "header": "Your first week: play in the sandbox",
+   "cards": [
+    {
+     "number": "Task 1",
+     "title": "RCRO",
+     "body": "Rewrite one real request with RCRO."
+    },
+    {
+     "number": "Task 2",
+     "title": "Restrict",
+     "body": "Run one Restrict check on a public document you know well."
+    },
+    {
+     "number": "Task 3",
+     "title": "Your project",
+     "body": "Move one chat into your project and start the next one there."
+    }
+   ],
+   "takeaway": "Low-stakes work first, so you can spot what Claude gets right.",
+   "footer": "Wrapping up",
+   "notes": "{{facts.name.hand_off}} users, a first solo task: point it at a folder of last month's exports and ask for one summary deck, then check every number (client example slot)."
+  },
+  {
+   "layout": "handout",
+   "eyebrow": "Action plan",
+   "header": "Your action plan",
+   "dek": "One specific habit, not \"use AI more\". Do it within a week.",
+   "format": "A4 action plan",
+   "fields": [
+    {
+     "label": "The task",
+     "body": "What it is and how often you do it."
+    },
+    {
+     "label": "The tool",
+     "body": "Claude, a project or a skill."
+    },
+    {
+     "label": "Your first prompt",
+     "body": "Or the name of your saved skill."
+    },
+    {
+     "label": "When",
+     "body": "The day and time you'll do it."
+    },
+    {
+     "label": "The one check",
+     "body": "A number, a claim or a source you'll verify.",
+     "risk": true
+    },
+    {
+     "label": "What you need first",
+     "body": "Access, a file or a question for us."
+    }
+   ],
+   "footer": "Wrapping up / 5 min"
+  },
+  {
+   "layout": "table",
+   "eyebrow": "Wrapping up",
+   "header": "Four weeks, one habit each",
+   "columns": [
+    "Week",
+    "Do this once"
+   ],
+   "widths": [
+    1,
+    10
+   ],
+   "rows": [
+    [
+     "1",
+     "Write one RCRO prompt a day for a real task, and critique the weakest one"
+    ],
+    [
+     "2",
+     "Run one research report on a question your team is asking, and check its sources"
+    ],
+    [
+     "3",
+     "Move one workstream into a project and run every related chat from there"
+    ],
+    [
+     "4",
+     "Build one simple skill for a task you repeat, and share it with a colleague"
+    ]
+   ],
+   "footer": "Wrapping up"
+  },
+  {
+   "layout": "steps",
+   "eyebrow": "Wrapping up",
+   "header": "If you need us, we can speed up the next step",
+   "steps": [
+    {
+     "title": "Workshop 101, today",
+     "body": "Personalise, platform tour, research, projects, skills and connectors."
+    },
+    {
+     "title": "Workshop 201",
+     "body": "Bespoke workflows, a personal AI ecosystem, advanced skills and automation."
+    },
+    {
+     "title": "Your review",
+     "body": "If you learnt something, a Google review helps us reach more teams."
+    }
+   ],
+   "takeaway": "Thank you.",
+   "footer": "Wrapping up"
+  }
+ ]
+}

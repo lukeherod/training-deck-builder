@@ -1,0 +1,40 @@
+# Screenshots
+
+How screenshots are named, captured and kept current.
+
+## Slides point to an id, never to a file
+
+A walkthrough slide asks for a screenshot id such as `claude/skills/step-2`. The builder finds the current capture for that id. A recapture is a data change, not a content change: add the new capture and every deck that uses the id updates on its next build.
+
+Each screenshot is tied to the platform fact it proves. When the weekly check (`update-check.md`) flags a fact as possibly stale, its screenshot is flagged too, and the new capture and the new fact value are approved together.
+
+## Naming
+
+| Thing | Pattern | Example |
+|---|---|---|
+| Screenshot id | `<platform>/<feature>`, lowercase kebab-case, no dates or versions | `claude/skills-list`, `copilot/word-draft-pane` |
+| Walkthrough step | `<platform>/<feature>/step-<n>`, one per click | `claude/skills-upload/step-3` |
+| Plan variant (only when the screen really differs) | `<platform>/<feature>@<plan>` | `chatgpt/connectors@enterprise` |
+| Capture file | `<id>/<capture date>.png` | `claude/skills-list/2026-11-12.png` |
+
+- **Use the same feature name across platforms** where the concept matches (`claude/projects`, `chatgpt/projects`), so a shared slide can ask for `<platform>/projects`.
+- **Capture dates in file names use yyyy-mm-dd** so files sort in date order. Dates shown to people stay dd/mm/yyyy.
+- **Old captures are kept, not overwritten**, so a delivered deck can be rebuilt as it was.
+
+## Where they live
+
+The library lives in the AIRE Drive under the naming rule above. For a build, copy the captures needed into `templates/screenshots/`, or point the spec's `screenshots` field at a folder. The builder uses `screenshots/<id>.png` or the newest file in `screenshots/<id>/`. A missing id is listed at build and the slide shows a labelled empty frame.
+
+## Capture standard
+
+1. **AIRE accounts or neutral sample data only.** Never capture real client names, emails or file names. Blur anything that slips through.
+2. **Fixed conditions:** browser window 1440 x 900 at 2x, light theme, English interface, no personal avatar.
+3. **One action per capture**, matching the walkthrough layout. Two clicks means two step ids.
+4. **Crop to the panel that matters**, with the click target in the middle third. Full screen only for the platform tour's home screen.
+5. **A second person checks** each capture against the fact's value before it is used.
+
+The orange callout around the click target is drawn by the design system's walkthrough style, not baked into the image, so a brand change needs no recaptures.
+
+## Stale captures
+
+A capture whose fact is flagged by the weekly check is stale. The deck still builds, with a warning listing every stale id for the trainer.
