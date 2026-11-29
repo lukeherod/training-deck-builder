@@ -9,8 +9,10 @@ Runs on a trainer's computer, in Chrome with a profile kept only for capture (~/
 once per platform with an AIRE training account. GitHub cannot run it: the platforms need a real sign-in.
 
 For each id it opens the platform and plays the id's recipe from screenshots.yaml. With no recipe, or when
-the screen has changed and the recipe fails, it shows the slide's instruction, you click to that screen in
-the window and press Enter: the clicks are saved as the recipe, so the next run is automatic.
+the screen has changed and the recipe fails, a bar at the top of the window shows the slide's instruction:
+click to that screen and press F9 to capture (F8 skips). The clicks are saved as the recipe, so the next
+run is automatic. Everything happens in the browser window, so Claude can start it from a skill (in the
+background) and nothing waits on a terminal. Close the window to stop.
 Saves <library>/<id>/<yyyy-mm-dd>.png at 1440 x 900, 2x, light theme. Old captures are kept.
 A second person checks each new capture before it is used (docs/screenshots.md).
 Needs: pip install playwright pyyaml python-pptx (it uses the installed Chrome, no browser download)."""
@@ -28,8 +30,12 @@ STALE_DAYS = 90
 # Records each click as a description Playwright can find again: aria-label, else role and name, else text.
 # Kept in sessionStorage so it survives a page change on the same site.
 RECORD_JS = """
+document.addEventListener('keydown', e => {
+  if (e.key === 'F9' || e.key === 'F8') { e.preventDefault(); sessionStorage.setItem('aireCmd', e.key === 'F9' ? 'capture' : 'skip'); }
+}, true);
 document.addEventListener('click', e => {
-  const el = e.target.closest('button,a,[role],input,textarea,select,summary,[aria-label]') || e.target;
+  if (e.target.closest('#aire-bar')) return;
+  const el =e.target.closest('button,a,[role],input,textarea,select,summary,[aria-label]') || e.target;
   const label = (el.getAttribute('aria-label') || '').trim();
   const role = el.getAttribute('role') || ({BUTTON: 'button', A: 'link', SUMMARY: 'button'})[el.tagName] || '';
   const text = (el.innerText || el.value || '').trim().split('\\n')[0].slice(0, 80);
@@ -82,6 +88,34 @@ def step_key(shot):  # gemini/skills/step-2 sorts after step-1 and before step-1
     return (m[1], int(m[2])) if m else (shot, 0)
 
 
+BAR_JS = """t => {
+  let b = document.getElementById('aire-bar');
+  if (!t) { if (b) b.remove(); return null; }
+  if (!b) { b = document.createElement('div'); b.id = 'aire-bar'; document.documentElement.appendChild(b); }
+  b.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:2147483647;padding:10px 16px;background:#332A7E;color:#fff;font:14px/1.4 Arial,sans-serif;pointer-events:none;white-space:pre-line';
+  b.textContent = t;
+  const c = sessionStorage.getItem('aireCmd'); sessionStorage.removeItem('aireCmd'); return c;
+}"""
+
+
+def wait_for_key(ctx, text, poll=0.4):
+    """Show the instruction bar on the active tab until the trainer presses F9 (capture) or F8 (skip).
+    Returns (command, page); command None when the window is closed."""
+    while True:
+        pages = [p for p in ctx.pages if not p.is_closed()]
+        if not pages: return None, None
+        page = pages[-1]
+        try:
+            cmd = page.evaluate(BAR_JS, text)
+            if cmd:
+                page.evaluate(BAR_JS, "")  # never in the capture
+                return cmd, page
+            page.wait_for_timeout(int(poll * 1000))
+        except Exception:  # the page is changing; try again
+            try: page.wait_for_timeout(int(poll * 1000))
+            except Exception: pass
+
+
 def recorded(page):
     try:
         steps = page.evaluate("JSON.parse(sessionStorage.getItem('aireClicks') || '[]')")
@@ -126,13 +160,14 @@ def run(todo, info, library, auto, today):
         ctx.add_init_script(RECORD_JS)
         page = ctx.pages[0] if ctx.pages else ctx.new_page()
         current, last = None, None
-        for shot in todo:
+        for n, shot in enumerate(todo, 1):
             platform = info[shot]["platform"]
             if platform != current:
                 current = platform
                 page.goto(starts.get(platform, {}).get("start", "about:blank"), wait_until="domcontentloaded")
                 if not auto:
-                    input(f"\n{platform}: sign in to the AIRE training account in the window if it asks, then press Enter ")
+                    cmd, page = wait_for_key(ctx, f"{platform.capitalize()}: sign in to the AIRE training account if asked, then press F9 to start. Close this window to stop.")
+                    if not cmd: break
             follows = last and step_key(last)[0] == step_key(shot)[0] and step_key(shot)[1] == step_key(last)[1] + 1
             recipe = recipes.get(shot)
             try:
@@ -144,17 +179,19 @@ def run(todo, info, library, auto, today):
                 start_url = page.url if follows else starts.get(platform, {}).get("start", page.url)
                 if not follows: page.goto(start_url, wait_until="domcontentloaded")
                 recorded(page)
-                print(f"\n{shot}" + (f" (recipe failed: {str(e).splitlines()[0][:80]})" if recipe else ""))
-                print(f"  Do: {info[shot]['instruction']}" + (f"\n  You should see: {info[shot]['note']}" if info[shot]["note"] else ""))
-                a = input("  Click to that screen in the window, then Enter to capture (s skip, q quit): ").strip().lower()
-                if a == "q": break
-                if a == "s": skipped.append(f"{shot}: skipped"); last = None; continue
+                failed = f" (the saved clicks no longer work)" if recipe else ""
+                cmd, page = wait_for_key(ctx, f"{n} of {len(todo)}: {shot}{failed}\nDo: {info[shot]['instruction']}"
+                                         + (f"   You should see: {info[shot]['note']}" if info[shot]["note"] else "")
+                                         + "\nClick to that screen, then press F9 to capture.   F8 skips.")
+                if not cmd: break
+                if cmd == "skip": skipped.append(f"{shot}: skipped"); last = None; continue
                 recipes[shot] = {"url": start_url, "steps": recorded(page)}
                 RECIPES.write_text(yaml.safe_dump(book, sort_keys=False, allow_unicode=True), encoding="utf-8")
             done.append(capture(page, library, shot, today))
-            print(f"  saved {done[-1].relative_to(library)}")
+            print(f"saved {done[-1].relative_to(library)}", flush=True)
             last = shot
-        ctx.close()
+        try: ctx.close()
+        except Exception: pass
     print(f"\n{len(done)} captured, {len(skipped)} not captured.")
     for s in skipped: print(f"  not captured: {s}")
     if done: print("A second person checks each new capture against its slide before the next build (docs/screenshots.md).")

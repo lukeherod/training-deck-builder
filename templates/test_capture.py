@@ -25,6 +25,13 @@ with sync_playwright() as pw:
     page.reload(); assert not page.is_visible("h1")
     c.replay(page, {"url": html.as_uri(), "steps": steps, "wait": 0.2})   # next run: no one at the keyboard
     assert page.is_visible("h1")
+    page.evaluate(c.BAR_JS, "Do: open Saved info")               # guided: the bar shows, F9 captures
+    assert page.is_visible("#aire-bar")
+    page.keyboard.press("F9")
+    cmd, page = c.wait_for_key(ctx, "Do: open Saved info")
+    assert cmd == "capture" and not page.query_selector("#aire-bar"), cmd
+    page.keyboard.press("F8")
+    assert c.wait_for_key(ctx, "next")[0] == "skip"
     out = c.capture(page, tmp / "lib", "test/saved-info/step-1", date(2026, 11, 29))
     assert Image.open(out).size == (2880, 1800), Image.open(out).size
     try:
