@@ -1,0 +1,187 @@
+"""Capture the screenshot library in a signed-in browser.
+
+    python templates/capture_screenshots.py --list         # every id the decks use: have, missing or stale
+    python templates/capture_screenshots.py                # capture the missing and stale ids
+    python templates/capture_screenshots.py --auto         # replay saved recipes only, no questions (scheduled runs)
+    options: --platform gemini   --id gemini/settings/step-1   --all (recapture everything)   --library DIR
+
+Runs on a trainer's computer, in Chrome with a profile kept only for capture (~/.aire-capture), signed in
+once per platform with an AIRE training account. GitHub cannot run it: the platforms need a real sign-in.
+
+For each id it opens the platform and plays the id's recipe from screenshots.yaml. With no recipe, or when
+the screen has changed and the recipe fails, it shows the slide's instruction, you click to that screen in
+the window and press Enter: the clicks are saved as the recipe, so the next run is automatic.
+Saves <library>/<id>/<yyyy-mm-dd>.png at 1440 x 900, 2x, light theme. Old captures are kept.
+A second person checks each new capture before it is used (docs/screenshots.md).
+Needs: pip install playwright pyyaml python-pptx (it uses the installed Chrome, no browser download)."""
+import json, re, subprocess, sys
+from datetime import date, datetime, timedelta
+from pathlib import Path
+import yaml
+
+HERE = Path(__file__).parent
+ROOT = HERE.parent
+RECIPES = HERE / "screenshots.yaml"
+PROFILE = Path.home() / ".aire-capture"
+STALE_DAYS = 90
+
+# Records each click as a description Playwright can find again: aria-label, else role and name, else text.
+# Kept in sessionStorage so it survives a page change on the same site.
+RECORD_JS = """
+document.addEventListener('click', e => {
+  const el = e.target.closest('button,a,[role],input,textarea,select,summary,[aria-label]') || e.target;
+  const label = (el.getAttribute('aria-label') || '').trim();
+  const role = el.getAttribute('role') || ({BUTTON: 'button', A: 'link', SUMMARY: 'button'})[el.tagName] || '';
+  const text = (el.innerText || el.value || '').trim().split('\\n')[0].slice(0, 80);
+  const step = label ? {label} : role && text ? {role, name: text} : text ? {text} : null;
+  if (!step) return;
+  const all = JSON.parse(sessionStorage.getItem('aireClicks') || '[]');
+  all.push(step);
+  sessionStorage.setItem('aireClicks', JSON.stringify(all));
+}, true);
+"""
+
+
+def ids_in_decks():
+    """{id: {"instruction", "platform", "decks", "facts"}} from every deck.json in the repository."""
+    sys.path.insert(0, str(HERE))
+    import build_deck
+    out = {}
+    try: decks = subprocess.run(["git", "ls-files", "*deck.json"], cwd=ROOT, capture_output=True, text=True).stdout.split()
+    except OSError: decks = []
+    for d in decks or [str(p.relative_to(ROOT)) for p in ROOT.glob("examples/*/deck.json")]:
+        p = ROOT / d
+        raw = json.loads(p.read_text(encoding="utf-8"))
+        spec = json.loads(json.dumps(raw))
+        build_deck.resolve(spec, p.parent)
+        facts = yaml.safe_load((p.parent / raw["facts"]).read_text(encoding="utf-8").split("---")[1])["facts"] if raw.get("facts") else {}
+        for r, s in zip(raw["slides"], spec["slides"]):
+            if not s.get("screenshot"): continue
+            e = out.setdefault(s["screenshot"], {"instruction": s.get("instruction", ""), "note": s.get("note", ""),
+                                                 "platform": s["screenshot"].split("/")[0], "decks": [], "facts": {}})
+            e["decks"].append(p.parent.name)
+            for ref in re.findall(r"\{\{facts\.([^}]+)\}\}", json.dumps(r)):
+                parts = ref.split(".")
+                key = next((".".join(parts[:i]) for i in range(len(parts), 0, -1) if ".".join(parts[:i]) in facts), None)
+                if key: e["facts"][key] = facts[key].get("checked")
+    return out
+
+
+def status(shot, info, library, today):
+    """have, missing, or stale (older than STALE_DAYS, or older than a fact on its slide was last confirmed)."""
+    files = sorted((library / shot).glob("*.png")) if (library / shot).is_dir() else []
+    if not files: return "missing", None
+    taken = datetime.strptime(files[-1].stem, "%Y-%m-%d").date()
+    confirmed = [datetime.strptime(str(c), "%d/%m/%Y").date() for c in info["facts"].values() if c]
+    if (today - taken).days > STALE_DAYS or any(c > taken for c in confirmed): return "stale", taken
+    return "have", taken
+
+
+def step_key(shot):  # gemini/skills/step-2 sorts after step-1 and before step-10
+    m = re.match(r"(.*)/step-(\d+)$", shot)
+    return (m[1], int(m[2])) if m else (shot, 0)
+
+
+def recorded(page):
+    try:
+        steps = page.evaluate("JSON.parse(sessionStorage.getItem('aireClicks') || '[]')")
+        page.evaluate("sessionStorage.removeItem('aireClicks')")
+        return steps
+    except Exception:
+        return []
+
+
+def replay(page, recipe, navigate=True):
+    """Play a recipe; raises when a step cannot be found (the screen has changed)."""
+    if navigate and recipe.get("url"):
+        page.goto(recipe["url"], wait_until="domcontentloaded")
+    for step in recipe.get("steps", []):
+        if "label" in step: loc = page.get_by_label(step["label"], exact=True)
+        elif "role" in step: loc = page.get_by_role(step["role"], name=step["name"], exact=True)
+        elif "text" in step: loc = page.get_by_text(step["text"], exact=True)
+        elif "press" in step: page.keyboard.press(step["press"]); continue
+        else: raise ValueError(f"unknown step {step}")
+        loc.first.click(timeout=10_000)
+        page.wait_for_timeout(600)
+    page.wait_for_timeout(int(recipe.get("wait", 1.5) * 1000))  # let animations settle
+
+
+def capture(page, library, shot, today):
+    out = library / shot / f"{today:%Y-%m-%d}.png"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    page.screenshot(path=str(out))  # ponytail: whole window; add a crop selector to the recipe if a panel is needed
+    return out
+
+
+def run(todo, info, library, auto, today):
+    from playwright.sync_api import sync_playwright
+    book = yaml.safe_load(RECIPES.read_text(encoding="utf-8")) or {}
+    starts, recipes = book.get("platforms", {}), book.setdefault("shots", {}) or {}
+    book["shots"] = recipes
+    done, skipped = [], []
+    with sync_playwright() as pw:
+        ctx = pw.chromium.launch_persistent_context(
+            str(PROFILE), channel="chrome", headless=False, viewport={"width": 1440, "height": 900},
+            device_scale_factor=2, color_scheme="light", locale="en-AU")
+        ctx.add_init_script(RECORD_JS)
+        page = ctx.pages[0] if ctx.pages else ctx.new_page()
+        current, last = None, None
+        for shot in todo:
+            platform = info[shot]["platform"]
+            if platform != current:
+                current = platform
+                page.goto(starts.get(platform, {}).get("start", "about:blank"), wait_until="domcontentloaded")
+                if not auto:
+                    input(f"\n{platform}: sign in to the AIRE training account in the window if it asks, then press Enter ")
+            follows = last and step_key(last)[0] == step_key(shot)[0] and step_key(shot)[1] == step_key(last)[1] + 1
+            recipe = recipes.get(shot)
+            try:
+                if not recipe: raise LookupError("no recipe yet")
+                replay(page, recipe, navigate=not follows)
+            except Exception as e:
+                if auto:
+                    skipped.append(f"{shot}: {e}".splitlines()[0]); last = None; continue
+                start_url = page.url if follows else starts.get(platform, {}).get("start", page.url)
+                if not follows: page.goto(start_url, wait_until="domcontentloaded")
+                recorded(page)
+                print(f"\n{shot}" + (f" (recipe failed: {str(e).splitlines()[0][:80]})" if recipe else ""))
+                print(f"  Do: {info[shot]['instruction']}" + (f"\n  You should see: {info[shot]['note']}" if info[shot]["note"] else ""))
+                a = input("  Click to that screen in the window, then Enter to capture (s skip, q quit): ").strip().lower()
+                if a == "q": break
+                if a == "s": skipped.append(f"{shot}: skipped"); last = None; continue
+                recipes[shot] = {"url": start_url, "steps": recorded(page)}
+                RECIPES.write_text(yaml.safe_dump(book, sort_keys=False, allow_unicode=True), encoding="utf-8")
+            done.append(capture(page, library, shot, today))
+            print(f"  saved {done[-1].relative_to(library)}")
+            last = shot
+        ctx.close()
+    print(f"\n{len(done)} captured, {len(skipped)} not captured.")
+    for s in skipped: print(f"  not captured: {s}")
+    if done: print("A second person checks each new capture against its slide before the next build (docs/screenshots.md).")
+    return done, skipped
+
+
+def main(argv):
+    def opt(name, default=None):
+        return argv[argv.index(name) + 1] if name in argv else default
+    library = Path(opt("--library", HERE / "screenshots"))
+    today = date.today()
+    info = ids_in_decks()
+    rows = {s: status(s, i, library, today) for s, i in info.items()}
+    pick = [s for s in sorted(info, key=step_key)
+            if (not opt("--platform") or info[s]["platform"] == opt("--platform"))
+            and (not opt("--id") or s == opt("--id"))
+            and ("--all" in argv or opt("--id") or rows[s][0] != "have")]
+    if "--list" in argv:
+        for s in sorted(info, key=step_key):
+            st, taken = rows[s]
+            print(f"{st:8} {s:45} {taken or '':10} {', '.join(sorted(set(info[s]['decks'])))}")
+        counts = {k: sum(1 for v in rows.values() if v[0] == k) for k in ("have", "missing", "stale")}
+        print(f"\n{len(info)} ids: {counts['have']} have, {counts['missing']} missing, {counts['stale']} stale")
+        return
+    if not pick: return print("Nothing to capture.")
+    run(pick, info, library, "--auto" in argv, today)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

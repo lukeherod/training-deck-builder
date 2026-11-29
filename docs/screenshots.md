@@ -25,6 +25,18 @@ Each screenshot is tied to the platform fact it proves. When the weekly check (`
 
 The library lives in the AIRE Drive under the naming rule above. For a build, copy the captures needed into `templates/screenshots/`, or point the spec's `screenshots` field at a folder. The builder uses `screenshots/<id>.png` or the newest file in `screenshots/<id>/`. A missing id is listed at build and the slide shows a labelled empty frame.
 
+## Capturing
+
+`templates/capture_screenshots.py` captures the library. It runs on a trainer's computer, not on GitHub: the platforms need a real sign-in, and it never handles a password.
+
+1. **See what is needed.** `python templates/capture_screenshots.py --list` lists every id the decks use as have, missing or stale. A capture is stale when it is over 90 days old, or when a fact on its slide was confirmed after it was taken.
+2. **First capture of an id.** Run `python templates/capture_screenshots.py --library <Drive library folder>`. It opens Chrome in a profile kept only for capture. Sign in once per platform with the AIRE training account. For each id it shows the slide's instruction; click to that screen in the window and press Enter. Your clicks are saved to `templates/screenshots.yaml` as the id's recipe.
+3. **Every capture after that is automatic.** The script replays each recipe and saves the new capture. `--auto` replays recipes only and asks nothing, so it can run on a schedule (for example weekly, in Windows Task Scheduler) on the capture computer.
+4. **A changed screen heals itself.** When a recipe fails because a label or menu changed, `--auto` lists the id; the next interactive run asks you to click through again and saves the new recipe.
+5. **Commit the recipes.** `screenshots.yaml` is shared, so every trainer's capture computer replays the same clicks.
+
+Captures are whole-window, 1440 x 900 at 2x, light theme. Check each one against the standard below before the next build.
+
 ## Capture standard
 
 1. **AIRE accounts or neutral sample data only.** Never capture real client names, emails or file names. Blur anything that slips through.

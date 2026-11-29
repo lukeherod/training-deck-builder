@@ -19,6 +19,9 @@ The middle step is the future `/training-deck-builder` skill's job: Claude reads
 | `test/claude-101-module-3.json` | Test spec: Claude 101 Module 3, 10 slides. |
 | `embed_fonts.ps1` | Re-saves built decks from PowerPoint with their fonts embedded: `powershell -ExecutionPolicy Bypass -File embed_fonts.ps1 deck.pptx`. Run it after every build; a rebuild writes the deck without them.. It registers the fonts in `fonts/` first and warns if a deck ends up with none embedded: copied fonts are invisible to PowerPoint until registered, and it then embeds nothing without saying so. |
 | `test_build.py` | Self-check: the spec checks catch bad input, and both specs build. |
+| `capture_screenshots.py` | Captures the screenshot library in a signed-in Chrome on a trainer's computer: records a trainer's clicks the first time, then replays them with no one at the keyboard (`--auto`). See `../docs/screenshots.md`. |
+| `screenshots.yaml` | The capture recipes: where each platform starts and the clicks that reach each screenshot. Written by `capture_screenshots.py`, shared through the repository. |
+| `test_capture.py` | Self-check for the capture script: records, replays and captures on a local page (needs Chrome and `pip install playwright`). |
 | `assets/` | Primary logo (white and dark), dome and corner orbs: the design system's own files, unchanged. |
 | `fonts/` | Alfabet Black, Bold, Regular and Light (the default look), and every face the classic look uses: Space Mono Regular and Bold, Instrument Serif (from the design system), Montserrat Regular (downloaded 18/11/2026 from the official repository, github.com/JulietaUla/Montserrat, SIL Open Font License in `Montserrat-OFL.txt`). Arial ships with Windows and macOS. |
 

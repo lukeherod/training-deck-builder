@@ -44,7 +44,7 @@ The look blends the 2 newest delivered decks: dark slides, Alfabet, orange label
 ## Open items
 
 - **Facts to confirm on screen:** 9 Claude, 6 ChatGPT, 28 Copilot, 6 Gemini. The builder lists every unchecked fact a deck uses.
-- **Screenshots:** none captured yet. Walkthrough slides show a labelled empty frame (18 to 23 per deck) until the library exists (`docs/screenshots.md`).
+- **Screenshots:** none captured yet. Walkthrough slides show a labelled empty frame (18 to 23 per deck) until the library exists. `templates/capture_screenshots.py` captures it on a signed-in trainer computer: guided the first time, automatic after that (`docs/screenshots.md`).
 - **The skill:** `/training-deck-builder` is not built. Writing the slide spec from the Markdown is a manual step per deck until it is.
 - **Weekly update check:** the workflow is ready; it starts once the repository is on GitHub. ChatGPT is still read by hand (`docs/update-check.md`).
 - **201 sections marked "(written from outline)"** in `sources/_template/201.md` are new text and need a trainer's read before first delivery.

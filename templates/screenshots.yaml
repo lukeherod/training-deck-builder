@@ -1,0 +1,13 @@
+# Screenshot recipes for capture_screenshots.py.
+# platforms: where each platform's captures start.
+# shots: one recipe per screenshot id: the page it starts on and the clicks that reach the screen.
+#   capture_screenshots.py writes these as a trainer clicks through each screen the first time;
+#   later runs replay them with no one at the keyboard. Edit by hand when a label changes.
+#   A step is one of: {label: aria-label}, {role: button, name: text}, {text: visible text}, {press: Escape}.
+#   wait: seconds to let the screen settle before the capture (default 1.5).
+platforms:
+  claude: {start: "https://claude.ai/new"}
+  chatgpt: {start: "https://chatgpt.com/"}
+  copilot: {start: "https://m365.cloud.microsoft/chat"}
+  gemini: {start: "https://gemini.google.com/app"}
+shots: {}
