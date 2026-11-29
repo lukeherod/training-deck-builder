@@ -22,14 +22,14 @@ Use it when the person has Claude in Chrome and at least one platform login. Wit
 
 1. **List what is needed.** From the repository root:
    ```
-   python templates/capture_screenshots.py --list --json --library <library>
+   python templates/capture_screenshots.py --list --json
    ```
-   Use the library folder the person's builds read (ask once if it is not obvious; the default is `templates/screenshots`). Take the ids with `status` "missing" or "stale", or the ids or platform the person named. Show the count per platform and which platforms they are signed in to before starting.
+   The library is `templates/screenshots/` in this repository, which every build reads. Take the ids with `status` "missing" or "stale", or the ids or platform the person named. Show the count per platform and which platforms they are signed in to before starting.
 2. **Load Claude in Chrome** in one ToolSearch call (`tabs_context_mcp`, `tabs_create_mcp`, `navigate`, `computer`, `find`, `read_page`, `resize_window`, `tabs_close_mcp`). Open a new tab and set the window to 1440 x 900 with `resize_window`, so screenshots match the capture standard.
 3. **Work platform by platform, ids in order.** Steps of one feature (`.../step-1`, `step-2`) follow on from each other: do them in order without reloading. For each id:
    1. For a `step-1`, open the id's `start` page.
    2. Follow `instruction`, using `find` or `read_page` to locate each control before clicking.
    3. Check the screen against `should_see`.
    4. Take the screenshot with `computer` action `screenshot`, `save_to_disk: true` and no `scale` (a scaled screenshot is saved scaled). The result names the saved image as its image source path. Look at it and check it against the rules above.
-   5. File it: `python templates/capture_screenshots.py --add <id> <saved image path> --library <library>`.
-4. **Finish.** Close the tabs you opened. Report what was filed, what was skipped and why, and any screen that no longer matches its slide. Remind the person that a second person checks new screenshots before the next build (`docs/screenshots.md`).
+   5. File it: `python templates/capture_screenshots.py --add <id> <saved image path>`.
+4. **Finish.** Close the tabs you opened. Report what was filed, what was skipped and why, and any screen that no longer matches its slide. Commit the new files in `templates/screenshots/` and push, so every trainer's copy gets them. Remind the person that a second person checks new screenshots before the next build (`docs/screenshots.md`).

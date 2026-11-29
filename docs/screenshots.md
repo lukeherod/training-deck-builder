@@ -23,14 +23,14 @@ Each screenshot is tied to the platform fact it proves. When the weekly check (`
 
 ## Where they live
 
-The library lives in the AIRE Drive under the naming rule above. For a build, copy the captures needed into `templates/screenshots/`, or point the spec's `screenshots` field at a folder. The builder uses `screenshots/<id>.png` or the newest file in `screenshots/<id>/`. A missing id is listed at build and the slide shows a labelled empty frame.
+The library lives in the repository, in `templates/screenshots/`, under the naming rule above. The build, `capture_screenshots.py` and the `deck-screenshots` skill use it by default, and a new capture is committed like any other change. To use another folder, point the spec's `screenshots` field at a folder. The builder uses `screenshots/<id>.png` or the newest file in `screenshots/<id>/`. A missing id is listed at build and the slide shows a labelled empty frame.
 
 ## Capturing
 
 `templates/capture_screenshots.py` captures the library. It runs on a trainer's computer, not on GitHub: the platforms need a real sign-in, and it never handles a password.
 
 1. **See what is needed.** `python templates/capture_screenshots.py --list` lists every id the decks use as have, missing or stale. A capture is stale when it is over 90 days old, or when a fact on its slide was confirmed after it was taken.
-2. **First capture of an id.** Run `python templates/capture_screenshots.py --library <Drive library folder>`. It opens Chrome in a profile kept only for capture. Sign in once per platform with the AIRE training account. For each id a bar at the top of the window shows the slide's instruction; click to that screen and press F9 to capture (F8 skips, closing the window stops). Your clicks are saved to `templates/screenshots.yaml` as the id's recipe. Nothing waits on a terminal, so a skill can start the run in the background.
+2. **First capture of an id.** Run `python templates/capture_screenshots.py`. It opens Chrome in a profile kept only for capture. Sign in once per platform with the AIRE training account. For each id a bar at the top of the window shows the slide's instruction; click to that screen and press F9 to capture (F8 skips, closing the window stops). Your clicks are saved to `templates/screenshots.yaml` as the id's recipe. Nothing waits on a terminal, so a skill can start the run in the background.
 3. **Every capture after that is automatic.** The script replays each recipe and saves the new capture. `--auto` replays recipes only and asks nothing, so it can run on a schedule (for example weekly, in Windows Task Scheduler) on the capture computer.
 4. **A changed screen heals itself.** When a recipe fails because a label or menu changed, `--auto` lists the id; the next interactive run asks you to click through again and saves the new recipe.
 5. **Commit the recipes.** `screenshots.yaml` is shared, so every trainer's capture computer replays the same clicks.

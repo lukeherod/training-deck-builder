@@ -32,7 +32,7 @@ The service catalogue in the proposal-generator skill is not changed by this dec
 | Question | Decision |
 |---|---|
 | Full-screen or cropped captures? | Cropped panels. Full screen only for the platform tour's home screen. |
-| Where the image library lives | AIRE Drive, under the naming rule. Not Git. |
+| Where the image library lives | In the repository, `templates/screenshots/`, under the naming rule (changed 29/11/2026). The build, the capture script and the `deck-screenshots` skill all use it by default, so every trainer's copy has the screenshots. A full set is about 25 MB, small enough for Git. |
 | yyyy-mm-dd in capture file names | Yes. Files sort by date; dates shown to people stay dd/mm/yyyy. |
 | Stale screenshot: block the build or warn? | Warn. The deck still builds and the warning lists every stale id for the trainer. |
 | Missing screenshot | The builder looks for `templates/screenshots/<id>.png` or the newest file in `templates/screenshots/<id>/` (or the spec's `screenshots` folder), prints every missing id at build, and leaves a labelled empty frame. |
@@ -49,3 +49,4 @@ The service catalogue in the proposal-generator skill is not changed by this dec
 | Weekly update check | A GitHub Actions workflow runs every Monday, flags release-note entries that name a fact, and opens a pull request. ChatGPT is read in a browser. A person confirms each change on screen and edits the facts in that pull request; the training lead merges. |
 | Every build checks the deck | Each build, and every push in the Checks workflow, lists the facts the deck uses that changed in release notes, were never confirmed, or are over 90 days old. It warns; it never blocks. |
 | Who captures screenshots | Never the deck build. `capture_screenshots.py` on a capture computer (record once, replay weekly), or the `deck-screenshots` skill with Claude in Chrome for anyone without one. Both file into the same library by id. |
+| One skill or several | One `/training-deck-builder` skill with 4 commands: build (the default), `screenshots`, `updates` and `workbook` (29/11/2026). Only `screenshots` and `updates` use Claude in Chrome, so anyone can build without it. The workbook-generator stays its own organisation skill and is called, not changed. |

@@ -9,5 +9,4 @@ archive/
 # Packs and caches
 *.zip
 __pycache__/
-templates/screenshots/
 Training Deck Builder Time Tracking.xlsx
