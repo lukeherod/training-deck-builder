@@ -213,7 +213,7 @@ facts:
     source: Microsoft (Agents built by Microsoft)
     checked: 12/11/2026
     used_in: [101.module-3, 101.module-6]
-    note: New agent (or Create agent) opens Agent Builder. Prompt Coach and Plan My Day are in the agents list.
+    note: New agent (or Create agent) opens Agent Builder. Prompt Coach and Plan My Day are in the agents list. On screen 29/11/2026 (AIRE tenant, copilot.cloud.microsoft), the Agents flyout lists Frontline Agent (Preview), Writing Coach, Researcher and Workforce Insights, then New agent and More agents & plugins; Prompt Coach is pinned in the sidebar; Analyst and Plan My Day were not in the flyout. The slide's list of 4 needs a look at More agents & plugins before the next delivery.
 
   path.create:
     value: Create

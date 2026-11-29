@@ -1,7 +1,7 @@
 ---
 platform: gemini
 name: Gemini (Google Workspace)
-updated: 19/11/2026
+updated: 29/11/2026
 
 # Every fact the Gemini 101 and 201 rely on that Google can change.
 # value       what the course says
@@ -50,7 +50,7 @@ facts:
     source: Workspace Updates (23/10/2026, Gemini Notebook as a Connected App)
     checked: 16/11/2026
     used_in: [101.all, 201.all]
-    note: Notebooks hold sources and notes on one topic, and Gemini answers from them. In a Gemini chat, type @Gemini Notebook to create a notebook, add sources, save notes or ask questions. Admins control it with the "Gemini" and "Gemini Notebook" access settings. Whether Gemini Notebook is NotebookLM renamed is to confirm (an older deck taught "Introduction to NotebookLM").
+    note: Notebooks hold sources and notes on one topic, and Gemini answers from them. In a Gemini chat, type @Gemini Notebook to create a notebook, add sources, save notes or ask questions. Admins control it with the "Gemini" and "Gemini Notebook" access settings. On screen 29/11/2026, AIRE's Google Workspace account (Work, Pro), typing @ in a chat lists Gemini Notebook under Connectors, and Notebooks sits in the left menu with New notebook. Whether Gemini Notebook is NotebookLM renamed is to confirm (an older deck taught "Introduction to NotebookLM").
 
   path.customise:
     value: Left menu, Customise
@@ -69,7 +69,7 @@ facts:
     source: https://support.google.com/gemini/answer/16598625
     checked: null
     used_in: [101.all, 201.all]
-    note: Google's pages use 2 labels; "Personal Intelligence" is the newer one and only shows when Gemini's language is English. Confirm on screen. Some pages say instructions need a Google AI plan; confirm for Workspace accounts.
+    note: Google's pages use 2 labels; "Personal Intelligence" is the newer one and only shows when Gemini's language is English. Confirm on screen. Some pages say instructions need a Google AI plan; confirm for Workspace accounts. On screen 29/11/2026, AIRE's Google Workspace account (Work, Pro), not in the Settings menu or Customise, so likely off or admin-controlled for Workspace. Check the client's account before teaching it.
 
   path.memory:
     value: [Settings and help, Saved info]
@@ -78,7 +78,7 @@ facts:
     source: https://support.google.com/gemini/answer/15637730
     checked: null
     used_in: [101.all, 201.all]
-    note: You can also ask Gemini to remember something during a chat. Memory of past chats needs Keep activity on, and is not available on work or school accounts or in the EEA, Switzerland or the UK (per Google's page). For Workspace clients, teach instructions and saved info, not past-chat memory.
+    note: You can also ask Gemini to remember something during a chat. Memory of past chats needs Keep activity on, and is not available on work or school accounts or in the EEA, Switzerland or the UK (per Google's page). For Workspace clients, teach instructions and saved info, not past-chat memory. On screen 29/11/2026, AIRE's Google Workspace account (Work, Pro), Saved info is not in the Settings menu and /saved-info redirects home. Check the client's account before teaching it.
 
   name.long_research:
     value: Deep Research
@@ -90,14 +90,14 @@ facts:
     note: Gemini drafts a research plan; Edit plan before you start. Sources can include Gmail and Drive as well as Google Search (on by default; deselect it to limit the research). Past reports are under Recent only if Keep activity is on. 18 and over. Also in Workspace apps (Docs Editors Help, "Use Deep Research in Gemini in Workspace apps").
 
   path.deep_research:
-    value: [Tools, Deep Research]
-    alt: [Add files, Deep Research]
+    value: ["+", More tools, Deep Research]
+    alt: [Tools, Deep Research]
     applies_to: [all]
-    seen_in: help-pages
+    seen_in: product
     source: https://support.google.com/gemini/answer/15719111
-    checked: 16/11/2026
+    checked: 29/11/2026
     used_in: [101.all, 201.all]
-    note: Google's desktop and mobile pages use different labels for the button in the text box. Confirm on screen.
+    note: Google's desktop and mobile pages use different labels for the button in the text box. On screen 29/11/2026, AIRE's Google Workspace account (Work, Pro), + in the text box, More tools, Deep Research; then Sources (Search on by default, Gmail, Drive, Chat) and Files.
 
   name.canvas:
     value: Canvas
@@ -118,13 +118,13 @@ facts:
     note: Generate, preview and edit files in the chat, then open them in Docs, Sheets or Slides, or download as PPTX or PDF. PDF editing works on web and mobile; other formats on the web only. No admin control.
 
   name.models:
-    value: [Gemini 4 Argon, Gemini 3.6 Flash]
+    value: [Gemini 4 Hydrogen, Gemini 4 Neon, Gemini 4 Carbon]
     applies_to: [all]
-    seen_in: release-notes
-    source: https://gemini.google/release-notes/ (13/10 and 21/07/2026)
-    checked: 16/11/2026
+    seen_in: product
+    source: https://gemini.google.com (model drop-down)
+    checked: 29/11/2026
     used_in: [101.all, 201.all]
-    note: Argon is the frontier model for complex tasks (Google AI Pro and Ultra). 3.6 Flash is for everyday tasks, available to everyone. Chosen from the model drop-down. Workspace availability is to confirm.
+    note: Argon is the frontier model for complex tasks (Google AI Pro and Ultra). 3.6 Flash is for everyday tasks, available to everyone. Chosen from the model drop-down. On screen 29/11/2026, AIRE's Google Workspace account (Work, Pro), the drop-down shows Auto, Everyday help (4 Hydrogen), Deeper analysis (4 Neon, marked New), Code and complex work (4 Carbon) and Thinking level. Argon and 3.6 Flash, from the release notes, no longer show. Plans may differ.
 
   name.connected_apps:
     value: Connected Apps
@@ -201,22 +201,22 @@ facts:
     note: "No hand-off mode for business accounts (no Cowork or Work equivalent): every (if hand-off) unit in the template is dropped. Gemini Spark (name.agent) is consumer beta only."
 
   path.settings:
-    value: ["Settings and help"]
+    value: ["Settings"]
     applies_to: [all]
-    seen_in: shared-template
-    source: null
-    checked: null
+    seen_in: product
+    source: https://gemini.google.com
+    checked: 29/11/2026
     used_in: [101.all, 201.all]
-    note: "Bottom of the left menu. Confirm on screen."
+    note: "The gear at the bottom of the left menu, beside your name. On screen 29/11/2026, AIRE's Google Workspace account (Work, Pro), it lists Gems, Theme, Media watermark, Location and Activity."
 
   path.skills:
     value: ["Customise", "Skills"]
     applies_to: [all]
-    seen_in: shared-template
-    source: null
-    checked: null
+    seen_in: product
+    source: https://gemini.google.com/customize/skills
+    checked: 29/11/2026
     used_in: [101.all, 201.all]
-    note: "From path.customise, which holds apps and skills."
+    note: "From path.customise, which holds apps and skills. On screen 29/11/2026, AIRE's Google Workspace account (Work, Pro), Customise has 3 tabs, Discover, Connectors and Skills; Skills has Create and 5 Google skills to add."
 
 ---
 
@@ -244,3 +244,4 @@ Everything in the Gemini 101 and 201 that changes when Google ships an update li
 | 18/11/2026 | name.platform, path.custom_instructions, path.memory, name.in_apps | Added name.platform. Renamed path.instructions, path.saved_info and name.workspace_apps to the shared template keys | Shared 101 and 201 templates |
 | 18/11/2026 | name.hand_off, path.settings, path.skills | Added for the shared 101 and 201 templates, derived from facts already here; not yet checked | This file |
 | 19/11/2026 | name.reusable_instructions, name.saved_workspace, name.agent, name.hand_off, name.scheduled_run, path.custom_instructions, path.memory, used_in on the 18 template keys | Template fixes: singular forms (`one`); name.hand_off value null and `available: false`; name.agent `available: false` for Workspace; added name.scheduled_run; custom instructions and memory paths start "Settings and help", as path.settings does, so checked reset to null until seen on screen; used_in set to the whole course | Shared template review |
+| 29/11/2026 | path.settings, path.skills, path.deep_research, name.models, path.custom_instructions, path.memory, name.saved_workspace | Checked on screen with AIRE's Workspace account while capturing screenshots. Settings is now "Settings"; Deep Research is under + > More tools; the models are 4 Hydrogen, 4 Neon and 4 Carbon; instructions and saved info were not found | gemini.google.com |
