@@ -3,6 +3,8 @@
     python templates/capture_screenshots.py --list         # every id the decks use: have, missing or stale
     python templates/capture_screenshots.py                # capture the missing and stale ids
     python templates/capture_screenshots.py --auto         # replay saved recipes only, no questions (scheduled runs)
+    python templates/capture_screenshots.py --list --json  # the same list with instructions and start pages, for a skill
+    python templates/capture_screenshots.py --add gemini/settings/step-1 shot.png   # file a screenshot taken any other way
     options: --platform gemini   --id gemini/settings/step-1   --all (recapture everything)   --library DIR
 
 Runs on a trainer's computer, in Chrome with a profile kept only for capture (~/.aire-capture), signed in
@@ -204,6 +206,23 @@ def main(argv):
     library = Path(opt("--library", HERE / "screenshots"))
     today = date.today()
     info = ids_in_decks()
+    if "--add" in argv:  # a screenshot taken another way (Claude in Chrome, by hand), filed under its id and date
+        shot, src = argv[argv.index("--add") + 1], Path(argv[argv.index("--add") + 2])
+        if shot not in info: sys.exit(f"{shot} is not used by any deck; check the id with --list")
+        from PIL import Image
+        if sys.platform == "win32" and not str(src).startswith("\\\\?\\"):  # Claude's saved images can pass Windows' 260-character limit
+            src = Path("\\\\?\\" + str(src.resolve()))
+        out = library / shot / f"{today:%Y-%m-%d}.png"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        Image.open(src).convert("RGB").save(out)
+        return print(f"saved {out}")
+    if "--json" in argv:
+        starts = (yaml.safe_load(RECIPES.read_text(encoding="utf-8")) or {}).get("platforms", {})
+        return print(json.dumps([{"id": s, "status": rows_s[0], "taken": f"{rows_s[1]:%d/%m/%Y}" if rows_s[1] else None,
+                                  "platform": info[s]["platform"], "start": starts.get(info[s]["platform"], {}).get("start"),
+                                  "instruction": info[s]["instruction"], "should_see": info[s]["note"],
+                                  "decks": sorted(set(info[s]["decks"]))}
+                                 for s in sorted(info, key=step_key) for rows_s in [status(s, info[s], library, today)]], indent=1))
     rows = {s: status(s, i, library, today) for s, i in info.items()}
     pick = [s for s in sorted(info, key=step_key)
             if (not opt("--platform") or info[s]["platform"] == opt("--platform"))
@@ -212,7 +231,7 @@ def main(argv):
     if "--list" in argv:
         for s in sorted(info, key=step_key):
             st, taken = rows[s]
-            print(f"{st:8} {s:45} {taken or '':10} {', '.join(sorted(set(info[s]['decks'])))}")
+            print(f"{st:8} {s:45} {f'{taken:%d/%m/%Y}' if taken else '':10} {', '.join(sorted(set(info[s]['decks'])))}")
         counts = {k: sum(1 for v in rows.values() if v[0] == k) for k in ("have", "missing", "stale")}
         print(f"\n{len(info)} ids: {counts['have']} have, {counts['missing']} missing, {counts['stale']} stale")
         return

@@ -35,6 +35,8 @@ The library lives in the AIRE Drive under the naming rule above. For a build, co
 4. **A changed screen heals itself.** When a recipe fails because a label or menu changed, `--auto` lists the id; the next interactive run asks you to click through again and saves the new recipe.
 5. **Commit the recipes.** `screenshots.yaml` is shared, so every trainer's capture computer replays the same clicks.
 
+**Without the capture computer.** Anyone with Claude in Chrome and a platform login can fill gaps from their own Chrome: the `deck-screenshots` skill (`.claude/skills/deck-screenshots/`) lists what is missing or stale, clicks to each screen, takes the screenshot and files it with `capture_screenshots.py --add <id> <image>`. The same command files a screenshot taken any other way. The main deck build never opens a browser; it reads whatever the library holds.
+
 Captures are whole-window, 1440 x 900 at 2x, light theme. Check each one against the standard below before the next build.
 
 ## Capture standard
