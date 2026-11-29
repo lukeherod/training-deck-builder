@@ -47,4 +47,4 @@ Later layers fill in earlier ones; they never rewrite them.
 
 ## Today
 
-Steps 1 to 6 are done by hand per deck: the examples in `examples/` show the result. The `/training-deck-builder` skill will automate them. Steps 7 and 8 are automated.
+Steps 1 to 6 are done by hand per deck: the examples in `examples/` show the result. The `/training-deck-builder` skill will automate them; its design, inputs and acceptance tests are in `skill-brief.md`. Steps 7 and 8 are automated.
