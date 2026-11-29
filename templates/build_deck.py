@@ -645,3 +645,6 @@ if __name__ == "__main__":
     spec_path, out = sys.argv[1], sys.argv[2]
     n = build(json.loads(Path(spec_path).read_text(encoding="utf-8")), out, Path(spec_path).parent)
     print(f"{out}: {n} slides")
+    sys.path.insert(0, str(HERE.parent / "sources"))  # every build checks its facts against the latest release notes
+    import update_check
+    update_check.deck_main([spec_path])

@@ -12,6 +12,14 @@ Runs every Monday at 09:00 Sydney time, as the **Weekly update check** workflow 
 4. **Confirm on screen.** For each flagged fact, a trainer opens the real app, confirms the new name or path, and recaptures that fact's screenshot (see `screenshots.md`).
 5. **Approve.** In the same pull request, update `facts.md`, including `checked` and `source`, and add a change-log line. The Checks workflow confirms every layer still resolves. The training lead merges. The builder lists every slide that uses the changed fact, so trainers know what moved.
 
+## Every deck, every build
+
+Each deck is also checked on its own, so nothing goes out of date between Mondays.
+
+- **When it is built.** `build_deck.py` ends by checking the facts that deck uses: release notes since each fact was last confirmed (up to 90 days back), facts never confirmed, and facts not confirmed for 90 days. It prints a "check before delivery" list. Run it by hand with `python sources/update_check.py --deck path/to/deck.json`.
+- **When it is committed.** The Checks workflow runs the same check on every `deck.json` in the repository, on every push and pull request, and shows each item as a warning.
+- Warnings never stop a build. A trainer confirms each one on screen, then updates the fact (and its `checked` date) in a pull request, which clears it for every deck.
+
 ## What to expect
 
 A trial run over 4 weeks (15/10/2026 to 15/11/2026) found about 60 release items across the 4 platforms. 5 touched something a current deck teaches:

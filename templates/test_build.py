@@ -38,6 +38,10 @@ assert "Whole text" in Presentation(out).slides[0].notes_slide.notes_text_frame.
 # the workbook-generator gets the whole prompt from the copyables file, not the notes
 cps = json.loads(out.with_suffix(".copyables.json").read_text(encoding="utf-8"))
 assert cps == [{"id": "x", "label": "x", "slide": 1, "page": "", "text": "Whole text"}], cps
+# every deck lists the facts it uses that were never confirmed (offline part of the deck check)
+import sys; sys.path.insert(0, str(here.parent / "sources")); import update_check
+w = update_check.deck_check(here.parent / "examples/sample-gemini-101/deck.json", fetch_notes=False)
+assert any("never confirmed" in x and "path.memory" in x for x in w), w
 assert b.MISSING == ["test/nothing/step-1"], b.MISSING
 # orbs: both looks put some on body slides, never 2 running, never under a takeaway, same on rebuild
 spec = json.loads((here / "test/claude-101.json").read_text(encoding="utf-8"))

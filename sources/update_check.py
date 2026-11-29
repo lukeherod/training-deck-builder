@@ -3,12 +3,16 @@ and flag those that name a feature or menu item in the platform's facts.md.
 
     python sources/update_check.py            # last 7 days
     python sources/update_check.py --days 30
+    python sources/update_check.py --deck examples/sample-gemini-101/deck.json [more deck.json ...]
 
-Writes updates/<yyyy-mm-dd>.md only when something is flagged, so the scheduled workflow opens a
-pull request only when there is something to review. It never edits facts.md: a person confirms each
-change on screen and edits the fact in the same pull request (docs/update-check.md).
-ChatGPT's help centre refuses scripts; read it in a browser (the report says so)."""
-import re, sys, html, urllib.request, xml.etree.ElementTree as ET
+Weekly mode writes updates/<yyyy-mm-dd>.md only when something is flagged, so the scheduled workflow
+opens a pull request only when there is something to review.
+Deck mode checks only the facts one deck uses: release notes since those facts were last confirmed
+(up to 90 days back), and facts never confirmed or not confirmed for 90 days. build_deck.py runs it
+on every build, and the Checks workflow runs it on every deck.json in the repo.
+It never edits facts.md: a person confirms each change on screen and edits the fact in a pull request
+(docs/update-check.md). ChatGPT's help centre refuses scripts; read it in a browser (the report says so)."""
+import functools, json, os, re, sys, html, urllib.request, xml.etree.ElementTree as ET
 from datetime import date, datetime, timedelta
 from pathlib import Path
 import yaml
@@ -30,6 +34,7 @@ DATE = re.compile(rf'^\W*(?:Week of\s+)?(?:({M})\s+(\d{{1,2}}),?\s+(20\d\d)|(\d{
 ITEM = re.compile(r'\n(?=[^\n]{5,200}\[(?:Windows|Web|Mac|iOS|Android|Linux)[^\]]*\]\s*\n)')  # Copilot: one item per "Title [Web]" line
 
 
+@functools.lru_cache(maxsize=None)  # one read per page per run, however many decks
 def fetch(url):
     req = urllib.request.Request(url, headers={'User-Agent': 'AIRE-training-update-check'})
     return urllib.request.urlopen(req, timeout=60).read().decode('utf-8', 'replace')
@@ -78,29 +83,80 @@ def terms(platform):
     return out, facts
 
 
+def flagged_entries(platform, since, words):
+    """Release-note entries since a date that name one of the given terms: (date, text, fact keys, change words, url),
+    or (None, error, ...) for a page that could not be read."""
+    seen = set()
+    for kind, url in PAGES.get(platform, []):
+        try:
+            raw = fetch(url)
+        except Exception as e:
+            yield None, f'Could not read {url}: {e}. Read it in a browser.', [], [], url; continue
+        for d, text in (atom_entries(raw) if kind == 'atom' else page_entries(raw)):
+            if d < since or text[:80] in seen or text.startswith('Updates released between'): continue
+            seen.add(text[:80])
+            keys = sorted({k for w, ks in words.items() if re.search(r'\b' + re.escape(w) + r'\b', text, re.I) for k in ks})
+            if keys:
+                yield d, text, keys, [w for w in CHANGE_WORDS if w in text.lower()], url
+
+
+def deck_check(deck_path, today=None, fetch_notes=True):
+    """Is anything this deck teaches possibly out of date? Returns the warning lines (empty = nothing found)."""
+    today = today or date.today()
+    deck_path = Path(deck_path)
+    spec = json.loads(deck_path.read_text(encoding='utf-8'))
+    if not spec.get('facts'): return []
+    platform = (deck_path.parent / spec['facts']).resolve().parent.name
+    words, facts = terms(platform)
+    used = set()
+    for ref in re.findall(r'\{\{facts\.([^}]+)\}\}', json.dumps(spec)):  # same longest-key match as build_deck.resolve
+        parts = ref.split('.')
+        used.update(['.'.join(parts[:i]) for i in range(len(parts), 0, -1) if '.'.join(parts[:i]) in facts][:1])
+    out, checked, never = [], {}, []
+    for k in sorted(used):
+        c = facts[k].get('checked')
+        if not c: never.append(k); continue
+        checked[k] = datetime.strptime(str(c), '%d/%m/%Y').date()
+        if (today - checked[k]).days > 90: out.append(f'fact `{k}` was last confirmed {checked[k]:%d/%m/%Y}, over 90 days ago')
+    if never: out.append(f'{len(never)} facts never confirmed on screen or a help page: {", ".join(never)}')
+    since = max(today - timedelta(days=90), min(checked.values(), default=today - timedelta(days=30)))
+    if fetch_notes and platform in BROWSER_ONLY:
+        out.append(f'{platform} release notes since {since:%d/%m/%Y} need reading in a browser: {BROWSER_ONLY[platform]}')
+    elif fetch_notes:
+        mine = {w: ks & used for w, ks in words.items() if ks & used}
+        for d, text, keys, change, url in flagged_entries(platform, since, mine):
+            if d is None: out.append(text); continue
+            # a note older than a fact's last check was already reviewed for that fact
+            keys = [k for k in keys if k not in checked or d > checked[k]]
+            if keys:
+                out.append(f'release note {d:%d/%m/%Y}{" (" + ", ".join(change) + ")" if change else ""} may change '
+                           f'{", ".join(f"`{k}`" for k in keys)}: {text[:200]} ({url})')
+    return out
+
+
+def deck_main(paths):
+    gh = os.environ.get('GITHUB_ACTIONS') == 'true'
+    for p in paths:
+        warnings = deck_check(p)
+        print(f'{p}: {"up to date" if not warnings else f"{len(warnings)} to check before delivery"}')
+        for w in warnings:
+            print(f'::warning file={p},title=Check before delivery::{w}' if gh else f'  check: {w}')
+
+
 def main():
+    if '--deck' in sys.argv: return deck_main(sys.argv[sys.argv.index('--deck') + 1:])
     days = int(sys.argv[sys.argv.index('--days') + 1]) if '--days' in sys.argv else 7
     since = date.today() - timedelta(days=days)
     lines, flagged = [], 0
-    for platform, sources in PAGES.items():
+    for platform in PAGES:
         words, facts = terms(platform)
         lines.append(f'\n## {platform.capitalize()}\n')
-        seen = set()
-        for kind, url in sources:
-            try:
-                raw = fetch(url)
-            except Exception as e:
-                lines.append(f'- Could not read {url}: {e}. Read it in a browser.'); continue
-            for d, text in (atom_entries(raw) if kind == 'atom' else page_entries(raw)):
-                if d < since or text[:80] in seen or text.startswith('Updates released between'): continue
-                seen.add(text[:80])
-                keys = sorted({k for w, ks in words.items() if re.search(r'\b' + re.escape(w) + r'\b', text, re.I) for k in ks})
-                change = [w for w in CHANGE_WORDS if w in text.lower()]
-                if keys:
-                    flagged += 1
-                    used = sorted({u for k in keys for u in (facts[k].get('used_in') or [])})
-                    lines.append(f'- **{d:%d/%m/%Y}**{" (" + ", ".join(change) + ")" if change else ""}: {text[:400]}\n'
-                                 f'  - Facts: {", ".join(f"`{k}`" for k in keys)}\n  - Used in: {", ".join(used) or "none"}\n  - Source: {url}')
+        for d, text, keys, change, url in flagged_entries(platform, since, words):
+            if d is None: lines.append(f'- {text}'); continue
+            flagged += 1
+            used = sorted({u for k in keys for u in (facts[k].get('used_in') or [])})
+            lines.append(f'- **{d:%d/%m/%Y}**{" (" + ", ".join(change) + ")" if change else ""}: {text[:400]}\n'
+                         f'  - Facts: {", ".join(f"`{k}`" for k in keys)}\n  - Used in: {", ".join(used) or "none"}\n  - Source: {url}')
         if len(lines) and lines[-1].startswith('\n## '):
             lines.append('Nothing that touches the course.')
     for platform, url in BROWSER_ONLY.items():
