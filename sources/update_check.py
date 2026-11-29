@@ -139,8 +139,10 @@ def deck_main(paths):
     for p in paths:
         warnings = deck_check(p)
         print(f'{p}: {"up to date" if not warnings else f"{len(warnings)} to check before delivery"}')
+        if gh and warnings:  # one annotation per deck: GitHub shows only 10 per step
+            print(f'::warning file={p},title={len(warnings)} to check before delivery::' + '%0A'.join(f'- {w}' for w in warnings))
         for w in warnings:
-            print(f'::warning file={p},title=Check before delivery::{w}' if gh else f'  check: {w}')
+            print(f'  check: {w}')
 
 
 def main():
