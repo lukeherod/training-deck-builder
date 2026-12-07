@@ -10,6 +10,8 @@ trainers: [<Name>, <Name>]
 location: <venue or online, or null>
 plan: <the client's licence or plan, e.g. Business, Enterprise, Edu, or null>   # some facts depend on it
 modules: [intro, module-1, module-2, wrap-up]    # section ids from the course file, in delivery order
+minutes: {module-1: 30, module-2: 45}           # module minutes from the SOW; a module with none takes the sum of its exercise minutes in the core
+breaks: [after module-4]                          # where a short break falls, or []
 client_logo: <path or Drive id, or null>
 
 sources:                         # where every example below came from
@@ -19,17 +21,30 @@ sources:                         # where every example below came from
   pre_survey: <file, or null>
   deck: <the client's earlier or reference deck, with the date read, or null>
   workbook: <getaiready.now/training/<slug>/workbook, with the date read, or null>
+  exemplar: <sources/_exemplars/README.md, only for a fictional client, or null>
 
 connectors: [<connector>]        # switched on for this client now
 later: [<connector>]             # a later decision, named so the trainer can say so
 data_rules: <what may go into the tool, e.g. Public and Internal only>
+overrides: []                    # changes after the build: e.g. "drop: prompt/daily-brief", "hide: module-5 live demo"
 ---
+
+<!-- YAML: quote any value that starts with [ or contains ": ", e.g. later: ["[TO CONFIRM: document-control connector]"]. Unquoted, [TO CONFIRM: x] parses as a list and silently breaks the file. -->
 
 # <Client name>: client examples
 
 One file per client engagement. The builder fills each **Client example slot** in the course file from the section below with the same id. One bold label per slot, worded as below, so every client file reads the same. A slot with no entry here shows on the slide as "[Client example: ...]" for the trainer to finish. A slot the client is not taught says "Not taught for this client" and why.
 
-Rules: real work from the client's own world; no client data above the agreed classification; every figure has its source. Mark where each entry came from (proposal, workbook, deck, or "AIRE, for this example"). UK English, dd/mm/yyyy, no em dashes.
+Rules: real work from the client's own world; no client data above the agreed classification; every figure has its source. Mark where each entry came from (SOW, survey, discovery call, proposal, workbook, deck).
+
+AIRE may write a worked example (a prompt, a demo, an agent idea) from a use the client named in the SOW or survey: mark it "AIRE, from <source>". AIRE never invents a fact: a count, a date, a figure, a system, a meeting or a result. A slot with no grounded use stays empty, so the slide shows its bracket. Unknown details are `[TO CONFIRM: what]`. UK English, dd/mm/yyyy, no em dashes.
+
+## Session (SOW and survey)
+
+- **Who is in the room:** <teams, roles, numbers, from the SOW>.
+- **How they use AI now:** <survey figures, with the response count>.
+- **What worries them:** <survey concerns, in their words>.
+- **Asked for:** <systems they want connected, devices, anything the trainer should cover>.
 
 ## intro
 

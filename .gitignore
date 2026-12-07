@@ -10,3 +10,13 @@ archive/
 *.zip
 __pycache__/
 Training Deck Builder Time Tracking.xlsx
+
+# Private material: the client register and real client decks. Never commit.
+/reference/
+
+# Real engagements (client.md, specs, built client decks) live in the AIRE Drive or a local folder outside this repo.
+/engagements/
+.venv/
+
+# Skill bundle for the AIRE skills library: rebuild with tools/build_skill.py
+dist/

@@ -48,10 +48,19 @@ for lv in ['101','201']:
 
 # Layers: the shared content follows the core agenda, platform layers override only real sections,
 # required_facts matches the keys used, and no client name appears in the core, shared or platform files.
+# Names guarded: the private client register (AIRE_CLIENT_REGISTER or ../reference/client-register.txt)
+# and each example client's full name.
+import os
 clients=set()
-for p in glob.glob('../examples/*/client.md')+glob.glob('../clients/*/client.md'):
-    name=str(fm(p)[0].get('client',''))
-    clients|={w.lower() for w in re.findall(r'[A-Za-z]{3,}',name)}-{'sample','fictional'}
+reg=os.environ.get('AIRE_CLIENT_REGISTER','../reference/client-register.txt')
+if os.path.exists(reg):
+    for line in open(reg,encoding='utf-8'):
+        line=line.strip()
+        if line and not line.startswith('#'):
+            clients.add(line[5:].strip().lower() if line.startswith('case:') else line.lower())
+for p in glob.glob('../examples/*/client.md'):
+    name=str(fm(p)[0].get('client','')).split('(')[0].strip()
+    if name: clients.add(name.lower())
 for lv in ['101','201']:
     core=fm('../'+lv+'.md')[0]['sections']; ids={s['id'] for s in core}
     d,t=fm('_template/'+lv+'.md')
@@ -66,6 +75,6 @@ for lv in ['101','201']:
         if bad: print('  ',p,'overrides unknown sections',bad)
     for p in files+([q+'/facts.md' for q in ['claude','copilot','chatgpt','gemini']] if lv=='101' else []):
         t=open(p,encoding='utf-8').read()
-        hits=sorted({w for w in clients if re.search(r'\b'+w+r'\b',t,re.I)})
+        hits=sorted({w for w in clients if re.search(r'(?<![\w@-])'+re.escape(w)+r'(?![\w@-])',t,re.I)})
         if hits or '\u2013' in t or '\u2014' in t: print('  ',p,'client names',hits,'dashes',t.count('\u2013')+t.count('\u2014'))
 print('clients guarded:',len(clients))

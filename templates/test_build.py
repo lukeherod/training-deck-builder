@@ -64,3 +64,20 @@ sl = Presentation(out).slides[0]
 assert str(sl.background.fill.fore_color.rgb) == b.CREAM and not any(sh.name == "Orb" for sh in sl.shapes)
 assert any("tone must be" in e for e in b.check({"slides": [{"layout": "content", "header": "x", "tone": "pink", "cards": []}]}))
 print("cream ok")
+# plain card rows rotate through 4 designs; every style builds on both grounds; a bad style is caught
+cards = lambda k: [{"title": f"Title {i}", "body": "A body line that wraps a little."} for i in range(k)]
+rot = {"slides": [{"layout": "content", "header": f"R{i}", "cards": cards(3)} for i in range(5)]}
+out = Path(tempfile.mkdtemp()) / "rot.pptx"
+b.build(rot, out)
+marks = [{sh.name for sh in sl.shapes} for sl in Presentation(out).slides]
+assert "Card1" in marks[0] and "Row1Title" in marks[1] and "Feature" in marks[2] and "Col1Title" in marks[3] and "Card1" in marks[4], marks
+for tone in (None, "cream"):
+    for style, ks in (("cards", (2, 3, 4)), ("list", (2, 3, 4)), ("feature", (2, 3)), ("columns", (2, 3, 4)), ("bands", (3,)), ("grid", (4,))):
+        for k in ks:
+            s = {"layout": "content", "header": "x", "style": style, "cards": cards(k), "takeaway": "t"}
+            if tone: s["tone"] = tone
+            b.build({"slides": [s]}, Path(tempfile.mkdtemp()) / "s.pptx")
+b.build({"slides": [{"layout": "content", "header": "x", "cards": cards(3)}] * 2 + [{"layout": "content", "header": "x", "cards": cards(4)}]}, out)
+assert "Feature" not in {sh.name for sh in Presentation(out).slides[2].shapes}
+assert any("style is" in e for e in b.check({"slides": [{"layout": "content", "header": "x", "style": "wavy", "cards": cards(2)}]}))
+print("styles ok")

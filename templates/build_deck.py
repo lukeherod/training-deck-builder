@@ -94,6 +94,7 @@ ORB = None                           # (side, inches in from that edge, top of t
 RNG = None                           # per-deck random.Random, so a rebuild gives the same deck
 LAST_ORB = 0                         # slide number of the last body orb
 SECTIONS = 0                         # section slides so far, so the mixed look alternates orbs
+PLAIN = 0                            # content slides with no style so far, for the rotation
 
 W, H, M = 13.333, 7.5, 0.75          # canvas and side margin, inches
 TAKEAWAY_TOP = 5.55
@@ -103,7 +104,8 @@ TAKEAWAY_TOP = 5.55
 LIMITS = {"headline": 60, "header": 60, "eyebrow": 48, "sub": 90, "takeaway": 110,
           "card_title": 40, "card_body": 160, "step_title": 24, "step_body": 110,
           "task": 60, "instruction": 70, "prompt": 900, "field_body": 180,
-          "stat_label": 70, "label": 40}
+          "stat_label": 70, "label": 40, "statement": 90, "question": 110, "learning": 80,
+          "panel_title": 40, "panel_body": 230}
 
 
 # ---------- primitives ----------
@@ -287,6 +289,18 @@ def content(slide, s, n):
     cards = s["cards"]
     assert 2 <= len(cards) <= 4, "content: 2 to 4 cards"
     gap, top, h = 0.25, 2.12, 2.85 if s.get("takeaway") else 3.9
+    global PLAIN
+    style = s.get("style")
+    if not style:  # a plain card row takes the next look in turn, so a deck never runs on one design
+        style = ROTATION[PLAIN % len(ROTATION)]; PLAIN += 1
+        if style == "feature" and len(cards) > 3:  # 3 stacked cards beside the feature are too cramped: take the next
+            style = ROTATION[PLAIN % len(ROTATION)]; PLAIN += 1
+    if style != "cards":
+        if style == "bands": assert len(cards) == 3, "content style bands: 3 cards"
+        if style == "grid": assert len(cards) == 4, "content style grid: 4 cards"
+        STYLES[style](slide, s, cards, top, h)
+        takeaway(slide, s.get("takeaway")); footer(slide, s.get("footer"), n)
+        return
     w = (W - 2 * M - gap * (len(cards) - 1)) / len(cards)
     # push every body below the longest wrapped title, so bodies line up across the row
     extra = 0.3 * (max(lines(c["title"], w - 0.44, 18) for c in cards) - 1)
@@ -305,6 +319,7 @@ def content(slide, s, n):
 def prompt(slide, s, n):
     """Training addition (not one of the 10 design-system layouts): the content
     layout with one full-width card holding a copy-ready prompt."""
+    if s.get("spotlight"): return spotlight(slide, s, n)
     body_head(slide, s, n)
     top = 2.12
     h = (TAKEAWAY_TOP - 0.25 - top) if s.get("takeaway") else (H - 0.85 - top)
@@ -462,6 +477,12 @@ def stat(slide, s, n):
              color=L["title"] if L["dark_body"] else INDIGO, name="Dek")
     st = s["stats"]
     assert 2 <= len(st) <= 4, "stat: 2 to 4 figures"
+    if s.get("chart") == "bars":
+        bars(slide, s, 2.75 if s.get("dek") else 2.2)
+        takeaway(slide, s.get("takeaway"))
+        text(slide, M, 6.3, W - 2 * M, 0.2, s["source"], font=MONO, size=7.8, color=L["footer"], name="Source")
+        footer(slide, s.get("footer"), n)
+        return
     gap = 0.16; w = (W - 2 * M - gap * (len(st) - 1)) / len(st)
     for i, f in enumerate(st):
         x = M + i * (w + gap)
@@ -495,8 +516,279 @@ def handout(slide, s, n):
     takeaway(slide, s.get("takeaway"))
     footer(slide, s.get("footer") or f"Handout / {s.get('format', 'A5 card')}", n)
 
+# ---------- variety layouts ----------
+# From the newest client decks (Nov 2026): a statement
+# slide, a speech-bubble question, a "You are here" staircase for module recaps,
+# a before-and-after comparison with an arrow, coloured bands, a 2 by 2 grid,
+# a bar chart and a spotlight prompt. Shapes and type only; no drawn logos.
+MODULES = []                         # (module headline) per shown "Module" section, for progress slides
+
+def fit(value, w, h, sizes, line=1.1):
+    """Largest size in sizes at which value fits w by h inches."""
+    for size in sizes:
+        if lines(value, w, size) * size * line * 1.2 / 72 <= h: return size
+    return sizes[-1]
+
+def statement(slide, s, n):
+    """One big line on an ink ground: a moment, a break, a reset."""
+    ground(slide, INK)
+    if s.get("orb") is not False:
+        picture(slide, ASSETS / "AIRE_Slide_Orb_Corner.png", w=3.73, h=5.0, right=0, bottom=0, name="Orb")
+    logo_small(slide, True)
+    if s.get("eyebrow"):
+        text(slide, M, 1.9, 8, 0.2, s["eyebrow"], size=12, color=L["label"], mono=True, name="Eyebrow")
+    size = fit(s["statement"], 8.6, 2.4, (48, 44, 40, 36))
+    text(slide, M, 2.3, 8.6, 2.4, s["statement"], font=L["display"], size=size, bold=L["display_bold"],
+         color="FFFEFB", line=1.05, anchor=MSO_ANCHOR.BOTTOM, name="Statement")
+    if s.get("sub"):
+        text(slide, M, 4.95, 8.2, 0.8, s["sub"], font=L["key_font"], size=22, color=ORANGE,
+             line=1.2, name="Sub")
+    footer(slide, s.get("footer"), n, dark_ground=True)
+
+def question(slide, s, n):
+    """An orange speech bubble asking the room one question."""
+    if s.get("header"): body_head(slide, {**s, "orb": s.get("orb", False)}, n); top = 2.1
+    else: ground(slide, L["bg"]); logo_small(slide, L["dark_body"] and not L.get("cream")); top = 1.4
+    bw, bh = 6.2, 3.3
+    x = (W - bw) / 2
+    b = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGULAR_CALLOUT, Inches(x), Inches(top), Inches(bw), Inches(bh))
+    b.name = "Bubble"
+    b.adjustments[0], b.adjustments[1], b.adjustments[2] = -0.32, 0.72, 0.3  # tail down and left
+    b.fill.solid(); b.fill.fore_color.rgb = rgb(ORANGE); b.line.fill.background()
+    spPr = b._element.spPr
+    for e in spPr.findall(qn("a:effectLst")): spPr.remove(e)
+    etree.SubElement(spPr, qn("a:effectLst"))
+    size = fit(s["question"], bw - 1.0, bh - 0.8, (30, 28, 26, 24, 22))
+    text(slide, x + 0.5, top + 0.4, bw - 1.0, bh - 0.8, s["question"], font=L["key_font"], size=size,
+         bold=True, color="FFFEFB", align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE, line=1.1, name="Question")
+    if s.get("sub"):
+        text(slide, M, top + bh + 0.75, W - 2 * M, 0.4, s["sub"], size=14, color=L["muted"],
+             align=PP_ALIGN.CENTER, name="Sub")
+    footer(slide, s.get("footer"), n)
+
+def progress(slide, s, n):
+    """Module recap: a staircase of the course's modules with "You are here" on
+    this one, and the key learnings beside it. The stairs come from the deck's
+    shown "Module" section slides; "current" (1-based) defaults to the last one before this slide."""
+    body_head(slide, {**s, "orb": s.get("orb", False)}, n)
+    mods, cur = s.get("_modules") or MODULES, s.get("current") or s.get("_current") or 1
+    k = len(mods)
+    assert 2 <= k <= 8, "progress: the deck needs 2 to 8 Module section slides"
+    x0, base, sw = M, 6.25, 7.6 / k
+    lo, hi = 0.95, 3.35
+    todo_fill, todo_line = (CREAM, None) if L["dark_body"] and not L.get("cream") else (L["card_fill"], L["card_line"])
+    for i, name in enumerate(mods):
+        h = lo + (hi - lo) * i / (k - 1)
+        x, y = x0 + i * sw, base - h
+        done = i < cur
+        box(slide, x, y, sw, h, fill=ORANGE if done else todo_fill, line=None if done else todo_line,
+            name=f"Stair{i+1}")
+        text(slide, x + 0.1, y + 0.1, sw - 0.2, h - 0.2, name, size=10 if k > 5 else 11, color=INK,
+             line=1.1, name=f"Stair{i+1}Name")
+        text(slide, x, base + 0.08, sw, 0.16, f"Module {i+1}", size=7.5, color=L["footer"], mono=True,
+             align=PP_ALIGN.CENTER)
+    cx = x0 + (cur - 1) * sw
+    # the "You are here" marker sits above the current stair
+    ytop = base - (lo + (hi - lo) * (cur - 1) / (k - 1))
+    text(slide, cx, ytop - 0.62, sw + 0.4, 0.2, "You are here", size=8.5, color=L["label"], mono=True, name="YouAreHere")
+    tri = slide.shapes.add_shape(MSO_SHAPE.ISOSCELES_TRIANGLE, Inches(cx + 0.12), Inches(ytop - 0.32),
+                                 Inches(0.2), Inches(0.16))
+    tri.rotation = 180; tri.fill.solid(); tri.fill.fore_color.rgb = rgb(ORANGE); tri.line.fill.background()
+    tri.name = "Marker"
+    rx, rw = 8.85, W - M - 8.85
+    text(slide, rx, 2.1, rw, 0.2, "What you can do now", size=9.5, color=L["label"], mono=True)
+    ls = s["learnings"]  # strings, or {title, body}
+    assert 2 <= len(ls) <= 4, "progress: 2 to 4 learnings"
+    gap = 0.16; lh = (base - 2.45 - gap * (len(ls) - 1)) / len(ls)
+    for i, t in enumerate(ls):
+        y = 2.45 + i * (lh + gap)
+        card(slide, rx, y, rw, lh, name=f"Learning{i+1}")
+        if isinstance(t, dict):
+            text(slide, rx + 0.2, y + 0.12, rw - 0.4, 0.3, t["title"], size=13, bold=True, color=L["title"],
+                 name=f"Learning{i+1}Title")
+            size = min(fit(x.get("body", ""), rw - 0.6, lh - 0.5, (10.5, 9.5, 9), line=1.2)
+                       for x in ls if isinstance(x, dict))  # one size for every card
+            text(slide, rx + 0.2, y + 0.42, rw - 0.4, lh - 0.5, t.get("body", ""), size=size,
+                 color=L["muted"], line=1.2, name=f"Learning{i+1}Body")
+        else:
+            text(slide, rx + 0.2, y, rw - 0.4, lh, t, size=13, color=L["title"], line=1.25,
+                 anchor=MSO_ANCHOR.MIDDLE, name=f"Learning{i+1}Text")
+    footer(slide, s.get("footer"), n)
+
+def compare(slide, s, n):
+    """Before and after: two panels and an orange arrow; the right one is the way to work."""
+    body_head(slide, s, n)
+    gap = 1.0
+    pw = (W - 2 * M - gap) / 2
+    top = 2.12
+    h = (TAKEAWAY_TOP - 0.25 - top) if s.get("takeaway") else (H - 0.9 - top)
+    bs = 17 if all(len(s[k].get("body", "")) <= 110 for k in ("left", "right")) else 13.5  # short text reads larger
+    need = max(0.62 + 0.42 * lines(s[k]["title"], pw - 0.6, 22) + 0.2
+               + lines(s[k].get("body", ""), pw - 0.6, bs) * bs * 1.4 * 1.2 / 72 + 0.45 for k in ("left", "right"))
+    room = h
+    h = min(h, max(2.6, need))  # short panels hug their text instead of filling the slide
+    if not s.get("takeaway"): top += (room - h) / 2.5  # and sit near the middle of the space
+    for side, x in (("left", M), ("right", M + pw + gap)):
+        p = s[side]
+        lit = side == "right"
+        fill, line_c = ("FFFFFF", None) if lit else (L["card_fill"], L["card_line"])
+        tcol, bcol = (INK, GRAY700) if lit else (L["title"], L["muted"])
+        if lit and L.get("cream"):  # on cream the way to work is the ink panel
+            fill, tcol, bcol = INK, "FFFEFB", "D9D2CB"
+        box(slide, x, top, pw, h, fill=fill, line=line_c, radius=8, shadow=L["shadow"], name=f"{side.title()}Panel")
+        text(slide, x + 0.3, top + 0.28, pw - 0.6, 0.2, p.get("label", ""), size=9.5,
+             color=(ORANGE if L.get("cream") else MAGENTA) if lit else L["label"], mono=True)
+        text(slide, x + 0.3, top + 0.62, pw - 0.6, 0.9, p["title"], font=L["key_font"], size=22,
+             bold=True, color=tcol, line=1.1, name=f"{side.title()}Title")
+        ty = top + 0.62 + 0.42 * lines(p["title"], pw - 0.6, 22) + 0.2
+        text(slide, x + 0.3, ty, pw - 0.6, top + h - ty - 0.2, p.get("body", ""), size=bs,
+             color=bcol, line=1.4, name=f"{side.title()}Body")
+    a = slide.shapes.add_shape(MSO_SHAPE.CHEVRON, Inches(M + pw + 0.3), Inches(top + h / 2 - 0.45),
+                               Inches(0.42), Inches(0.9))
+    a.fill.solid(); a.fill.fore_color.rgb = rgb(ORANGE); a.line.fill.background(); a.name = "Arrow"
+    takeaway(slide, s.get("takeaway"))
+    footer(slide, s.get("footer"), n)
+
+def bands(slide, s, cards, top, h):
+    """content style "bands": 3 solid colour blocks, the way the newest decks show a mood or a scale."""
+    fills = [(ORANGE, INK), (CREAM, INK), (INK800 if not L.get("cream") else INK, "FFFEFB")]
+    gap = 0.2; w = (W - 2 * M - gap * (len(cards) - 1)) / len(cards)
+    for i, c in enumerate(cards):
+        x = M + i * (w + gap)
+        f, t = fills[i % 3]
+        box(slide, x, top, w, h, fill=f, line=L["card_line"] if f == INK800 else None, name=f"Band{i+1}")
+        size = fit(c["title"].upper(), w - 0.5, 0.9, (26, 22, 20, 18))
+        text(slide, x + 0.25, top + 0.3, w - 0.5, 0.9, c["title"].upper(), font=L["display"], size=size,
+             bold=L["display_bold"], color=t, line=1.0, name=f"Band{i+1}Title")
+        size = fit(c.get("body", ""), w - 0.5, h - 1.5, (17, 15, 14, 13), line=1.2)
+        text(slide, x + 0.25, top + 1.3, w - 0.5, h - 1.5, c.get("body", ""), font=L["serif"] or L["body_font"],
+             size=size, color=t, line=1.2, name=f"Band{i+1}Body")
+
+def grid(slide, s, cards, top, h):
+    """content style "grid": 4 cards, 2 by 2, number and title beside the body."""
+    gap = 0.22; w = (W - 2 * M - gap) / 2; ch = (h - gap) / 2
+    for i, c in enumerate(cards):
+        x, y = M + (i % 2) * (w + gap), top + (i // 2) * (ch + gap)
+        card(slide, x, y, w, ch, name=f"Card{i+1}")
+        text(slide, x + 0.25, y + 0.22, 0.6, 0.2, c.get("number", f"{i+1:02d}"), size=9.5,
+             color=L["label"], mono=True, name=f"Card{i+1}Number")
+        text(slide, x + 0.25, y + 0.5, 2.0, ch - 0.7, c["title"], size=17, color=L["title"], line=1.15,
+             name=f"Card{i+1}Title")
+        size = fit(c.get("body", ""), w - 2.7, ch - 0.7, (12.5, 11.5, 11), line=1.35)
+        text(slide, x + 2.45, y + 0.53, w - 2.7, ch - 0.7, c.get("body", ""), size=size,
+             color=L["muted"], line=1.35, name=f"Card{i+1}Body")
+
+def rows(slide, s, cards, top, h):
+    """content style "list": numbered rows, a big orange number, the title, then the body, ruled apart."""
+    k = len(cards); rh = h / k
+    for i, c in enumerate(cards):
+        y = top + i * rh
+        box(slide, M, y, W - 2 * M, 0.012, fill=ORANGE if i == 0 else L["card_line"], name=f"Rule{i+1}")
+        num, col = c.get("number", f"{i+1:02d}"), ORANGE if not L.get("cream") else MAGENTA
+        if len(num) <= 3:
+            text(slide, M, y, 1.0, rh, num, font=L["display"], size=30 if rh > 0.8 else 24,
+                 bold=L["display_bold"], color=col, anchor=MSO_ANCHOR.MIDDLE, name=f"Row{i+1}Number")
+        else:  # a word for a number ("SAMPLE") takes the small label instead
+            text(slide, M, y, 1.05, rh, num, size=9, color=col, mono=True, track=0.08,
+                 anchor=MSO_ANCHOR.MIDDLE, name=f"Row{i+1}Number")
+        size = fit(c["title"], 3.7 * 0.85, rh - 0.12, (19, 17, 15, 14), line=1.15)
+        text(slide, M + 1.15, y, 3.7, rh, c["title"], font=L["key_font"], size=size, bold=True,
+             color=L["title"], line=1.15, anchor=MSO_ANCHOR.MIDDLE, name=f"Row{i+1}Title")
+        bx = M + 5.1
+        size = fit(c.get("body", ""), W - M - bx, rh - 0.12, (14, 13, 12, 11), line=1.3)
+        text(slide, bx, y, W - M - bx, rh, c.get("body", ""), size=size, color=L["muted"], line=1.3,
+             anchor=MSO_ANCHOR.MIDDLE, name=f"Row{i+1}Body")
+
+def feature(slide, s, cards, top, h):
+    """content style "feature": the first card large in orange, the rest stacked beside it."""
+    fw, gap = 4.7, 0.25
+    box(slide, M, top, fw, h, fill=ORANGE, radius=8, name="Feature")
+    c = cards[0]
+    text(slide, M + 0.35, top + 0.35, fw - 0.7, 0.2, c.get("number", "01"), size=10, color=INK, mono=True,
+         name="FeatureNumber")
+    size = fit(c["title"], fw - 0.7, 1.3, (30, 26, 22, 20), line=1.05)
+    tl = lines(c["title"], fw - 0.7, size)
+    text(slide, M + 0.35, top + 0.7, fw - 0.7, 1.3, c["title"], font=L["display"], size=size,
+         bold=L["display_bold"], color=INK, line=1.05, name="FeatureTitle")
+    by = top + 0.8 + tl * size * 1.05 * 1.2 / 72 + 0.15
+    size = fit(c.get("body", ""), fw - 0.7, top + h - by - 0.3, (16, 15, 14, 13, 12), line=1.3)
+    text(slide, M + 0.35, by, fw - 0.7, top + h - by - 0.3, c.get("body", ""), size=size, color=INK,
+         line=1.3, name="FeatureBody")
+    rest = cards[1:]; rx = M + fw + gap; rw = W - M - rx
+    ch = (h - gap * (len(rest) - 1)) / len(rest)
+    for i, c in enumerate(rest):
+        y = top + i * (ch + gap)
+        card(slide, rx, y, rw, ch, name=f"Card{i+2}")
+        text(slide, rx + 0.3, y + 0.2, 0.6, 0.2, c.get("number", f"{i+2:02d}"), size=9.5, color=L["label"],
+             mono=True, name=f"Card{i+2}Number")
+        tw = 2.3
+        size = fit(c["title"], tw * 0.85, ch - 0.5, (18, 16, 15, 14), line=1.15)
+        text(slide, rx + 0.3, y + 0.45, tw, ch - 0.6, c["title"], font=L["key_font"], size=size, bold=True,
+             color=L["title"], line=1.15, name=f"Card{i+2}Title")
+        bw = rw - tw - 0.9
+        size = fit(c.get("body", ""), bw, ch - 0.4, (14, 13, 12, 11), line=1.3)
+        text(slide, rx + tw + 0.6, y, bw, ch, c.get("body", ""), size=size, color=L["muted"], line=1.3,
+             anchor=MSO_ANCHOR.MIDDLE, name=f"Card{i+2}Body")
+
+def columns(slide, s, cards, top, h):
+    """content style "columns": open columns under an orange rule, a big number on each, no boxes."""
+    gap = 0.45; w = (W - 2 * M - gap * (len(cards) - 1)) / len(cards)
+    ts = min(fit(c["title"], w * 0.85, 0.85, (20, 18, 16), line=1.15) for c in cards)  # bold runs wide: measure narrower
+    tl = max(lines(c["title"], w * 0.85, ts) for c in cards)
+    for i, c in enumerate(cards):
+        x = M + i * (w + gap)
+        box(slide, x, top + 0.05, w, 0.05, fill=ORANGE if not L.get("cream") else MAGENTA, name=f"Col{i+1}Rule")
+        num = c.get("number", f"{i+1:02d}")
+        text(slide, x, top + 0.3, w, 0.8, num, font=L["display"], size=44 if len(num) <= 4 else 26,
+             bold=L["display_bold"], color=L["title"], line=1.0, name=f"Col{i+1}Number")
+        text(slide, x, top + 1.25, w, 0.85, c["title"], font=L["key_font"], size=ts, bold=True,
+             color=L["title"], line=1.15, name=f"Col{i+1}Title")
+        by = top + 1.3 + tl * ts * 1.15 * 1.2 / 72 + 0.15  # every body starts on one line, under the longest title
+        size = fit(c.get("body", ""), w, top + h - by, (14, 13, 12, 11), line=1.4)
+        text(slide, x, by, w, top + h - by, c.get("body", ""), size=size, color=L["muted"], line=1.4,
+             name=f"Col{i+1}Body")
+
+STYLES = dict(bands=bands, grid=grid, list=rows, feature=feature, columns=columns)
+ROTATION = ("cards", "list", "feature", "columns")  # plain content slides cycle through these
+
+def bars(slide, s, top):
+    """stat chart "bars": one horizontal bar per figure, longest in orange."""
+    st = s["stats"]
+    vals = [float(re.sub(r"[^\d.]", "", f["figure"]) or 0) for f in st]
+    big = max(vals) or 1
+    lw, bx = 4.4, M + 4.7
+    bw = W - M - bx - 1.3
+    bottom = TAKEAWAY_TOP - 0.3 if s.get("takeaway") else 6.0
+    rh = min(0.62, (bottom - top - 0.2 * (len(st) - 1)) / len(st))
+    for i, (f, v) in enumerate(zip(st, vals)):
+        y = top + i * (rh + 0.2)
+        text(slide, M, y, lw, rh, f["label"], size=13, color=L["text"], anchor=MSO_ANCHOR.MIDDLE, line=1.15,
+             name=f"Bar{i+1}Label")
+        w = max(0.12, bw * v / big)
+        box(slide, bx, y, w, rh, fill=ORANGE if v == big else (CREAM if not L.get("cream") else INK),
+            name=f"Bar{i+1}")
+        text(slide, bx + w + 0.15, y, 1.2, rh, f["figure"], font=L["display"], size=24,
+             bold=L["display_bold"], color=L["risk"] if f.get("risk") else L["figure"],
+             anchor=MSO_ANCHOR.MIDDLE, name=f"Bar{i+1}Figure")
+
+def spotlight(slide, s, n):
+    """prompt with "spotlight": true: a short prompt large on one white card."""
+    body_head(slide, {**s, "orb": s.get("orb", False)}, n)
+    top = 2.2
+    bottom = TAKEAWAY_TOP - 0.3 if s.get("takeaway") else H - 1.0
+    cw = 9.4; x = (W - cw) / 2
+    box(slide, x, top, cw, bottom - top, fill="FFFFFF", radius=8, shadow=L["shadow"], name="PromptCard")
+    text(slide, x + 0.5, top + 0.3, cw - 1, 0.2, s.get("label", "Copy this prompt"), size=9.5,
+         color=MAGENTA, mono=True, align=PP_ALIGN.CENTER, name="PromptLabel")
+    size = fit(s["prompt"], cw - 1.2, bottom - top - 1.0, (22, 20, 18, 16), line=1.3)
+    text(slide, x + 0.6, top + 0.7, cw - 1.2, bottom - top - 1.0, s["prompt"], font=L["key_font"], size=size,
+         color=INK, line=1.3, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE, name="PromptText")
+    takeaway(slide, s.get("takeaway"))
+    footer(slide, s.get("footer"), n)
+
 LAYOUTS = dict(title=title, section=section, content=content, prompt=prompt, steps=steps,
-               table=table, timer=timer, walkthrough=walkthrough, stat=stat, handout=handout)
+               table=table, timer=timer, walkthrough=walkthrough, stat=stat, handout=handout,
+               statement=statement, question=question, progress=progress, compare=compare)
 
 
 # ---------- facts ----------
@@ -535,7 +827,9 @@ def resolve(spec, base=Path(".")):
 # Limits for fields inside a list, by (list, field); None is a plain string item.
 LIST_LIMITS = {("steps", "title"): "step_title", ("steps", "body"): "step_body",
                ("stats", "label"): "stat_label", ("fields", "body"): "field_body",
-               ("tasks", None): "task", ("cards", "title"): "card_title", ("cards", "body"): "card_body"}
+               ("tasks", None): "task", ("cards", "title"): "card_title", ("cards", "body"): "card_body",
+               ("learnings", None): "learning", ("learnings", "title"): "card_title", ("learnings", "body"): "learning", ("left", "title"): "panel_title", ("left", "body"): "panel_body",
+               ("right", "title"): "panel_title", ("right", "body"): "panel_body"}
 PROMPT_KEYS = ("prompt", "full_prompt")   # verbatim prompt text: exclamation points and en dashes allowed
 
 def check(spec):
@@ -556,11 +850,18 @@ def check(spec):
             if "{{" in v: errs.append(f"{path}: unresolved {v[v.index('{{'):][:40]}")
             m = re.search(r"\.(\w+)\[\d+\](?:\.(\w+))?$", path)
             lim = LIMITS.get(LIST_LIMITS.get((m[1], m[2]), m[2]) if m else key)
+            side = re.search(r"\.(left|right)\.(title|body)$", path)
+            if side: lim = LIMITS[LIST_LIMITS[(side[1], side[2])]]
             if lim and len(v) > lim: errs.append(f"{path}: {len(v)} chars, limit {lim}")
     for i, s in enumerate(spec["slides"], 1):
         if s.get("layout") not in LAYOUTS: errs.append(f"slide {i}: unknown layout {s.get('layout')}")
         if s.get("tone") not in (None, "cream"): errs.append(f"slide {i}: tone must be \"cream\" or left out")
         if s.get("orb") not in (None, False, *ORB_CHOICES): errs.append(f"slide {i}: orb must be false or one of {ORB_CHOICES}")
+        if s.get("style") not in (None, "cards", "list", "feature", "columns", "bands", "grid") or (s.get("style") and s.get("layout") != "content"):
+            errs.append(f"slide {i}: style is cards, list, feature, columns, bands or grid, on content slides only")
+        if s.get("chart") not in (None, "bars"): errs.append(f"slide {i}: chart must be \"bars\" or left out")
+        if s.get("spotlight") and len(s.get("prompt", "")) > 300:
+            errs.append(f"slide {i}: spotlight prompts are 300 characters at most; drop spotlight")
         if s.get("layout") == "prompt" and "[..." in s.get("prompt", "") and not s.get("full_prompt"):
             errs.append(f"slide {i}: prompt is an excerpt; add full_prompt so the workbook gets the whole text")
         walk({k: v for k, v in s.items() if k != "notes"}, f"slide {i}")
@@ -568,7 +869,7 @@ def check(spec):
 
 
 def build(spec, out, base=Path(".")):
-    global L, RNG, LAST_ORB, SHOTS, SECTIONS
+    global L, RNG, LAST_ORB, SHOTS, SECTIONS, PLAIN
     for key in resolve(spec, base):
         print(f"  check before use: fact {key} has not been confirmed on screen or a help page")
     errs = check(spec)
@@ -577,10 +878,18 @@ def build(spec, out, base=Path(".")):
     SHOTS = base / spec["screenshots"] if spec.get("screenshots") else HERE / "screenshots"
     MISSING.clear()
     RNG, LAST_ORB, SECTIONS = random.Random(json.dumps(spec["slides"][0], sort_keys=True)), 0, 0  # same deck, same orbs
+    PLAIN = 0
     prs = Presentation()
     prs.slide_width, prs.slide_height = Inches(W), Inches(H)
     set_theme(prs)
     blank = prs.slide_layouts[6]
+    MODULES.clear(); cur = 0
+    for s in spec["slides"]:
+        if s.get("layout") == "section" and not s.get("hidden") and s.get("label", "").startswith("Module"):
+            MODULES.append(s["headline"])
+    for s in spec["slides"]:
+        if s.get("layout") == "section" and not s.get("hidden") and s.get("label", "").startswith("Module"): cur += 1
+        if s.get("layout") == "progress": s["_current"] = max(cur, 1)
     for n, s in enumerate(spec["slides"], 1):
         slide = prs.slides.add_slide(blank)
         base = L
@@ -594,6 +903,8 @@ def build(spec, out, base=Path(".")):
         if notes: slide.notes_slide.notes_text_frame.text = notes
         if s.get("hidden"): slide._element.set("show", "0")
     for shot in MISSING: print(f"  missing screenshot: {shot}")
+    gaps = len(set(MISSING))  # a deck with a gap is not ready: the skill runs screenshots until this reads 0
+    print(f"  Screenshots: {gaps} missing" + (" (not ready: take them with the screenshots command)" if gaps else ""))
     cp = prs.core_properties  # company metadata, not the person who ran the build
     cp.author = cp.last_modified_by = "AIRE"
     cp.comments = ""

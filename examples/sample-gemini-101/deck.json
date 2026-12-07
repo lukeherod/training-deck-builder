@@ -71,7 +71,8 @@
     }
    ],
    "takeaway": "Together they drive ready, fire, aim. Today we aim first.",
-   "footer": "Introduction"
+   "footer": "Introduction",
+   "style": "bands"
   },
   {
    "layout": "stat",
@@ -99,7 +100,8 @@
    "takeaway": "AI adoption is fragmented: bolt-on models in enterprise software, stand-alone AI platforms.",
    "source": "AIRE, observed across our client sessions, 2026",
    "footer": "Introduction",
-   "notes": "Talk track: If you feel behind, you are in the majority. Most teams we meet sit in the 50% using a personal account as a search engine, and today moves you past that."
+   "notes": "Talk track: If you feel behind, you are in the majority. Most teams we meet sit in the 50% using a personal account as a search engine, and today moves you past that.",
+   "chart": "bars"
   },
   {
    "layout": "table",
@@ -209,29 +211,16 @@
    ],
    "takeaway": "Open a few {{facts.name.platform}} tabs: separate tabs, separate tasks.",
    "footer": "Introduction",
-   "notes": "SAMPLE data rule for Sample Co: Public and Internal only; no tax file numbers, client bank details or ATO portal data."
+   "notes": "SAMPLE data rule for Sample Co: Public and Internal only; no tax file numbers, client bank details or ATO portal data.",
+   "style": "grid"
   },
   {
-   "layout": "content",
-   "eyebrow": "Introduction",
-   "header": "A reminder before we start",
-   "cards": [
-    {
-     "title": "Be open",
-     "body": "This is a new digital skill set, and challenges are part of it."
-    },
-    {
-     "title": "Be patient",
-     "body": "We all learn at different paces."
-    },
-    {
-     "title": "Be ambitious",
-     "body": "Bring real work. Every prompt is in your workbook, ready to copy."
-    }
-   ],
-   "takeaway": "Laptops open, workbook open, next to {{facts.name.platform}}.",
+   "layout": "statement",
+   "eyebrow": "A reminder before we start",
+   "statement": "Be open. Be patient. Be ambitious.",
+   "sub": "This is a new digital skill set, and we all learn at different paces.",
    "footer": "Introduction",
-   "notes": "Talk track: This is hands-on. Copy prompts from the workbook rather than typing them, and replace every square bracket before you press send."
+   "notes": "Talk track: This is hands-on. Copy prompts from the workbook rather than typing them, and replace every square bracket before you press send.\n\nOn the slide before: Be open: This is a new digital skill set, and challenges are part of it.; Be patient: We all learn at different paces.; Be ambitious: Bring real work. Every prompt is in your workbook, ready to copy.\nSay: Laptops open, workbook open, next to {{facts.name.platform}}."
   },
   {
    "layout": "section",
@@ -239,6 +228,12 @@
    "headline": "Personalising {{facts.name.platform}}",
    "sub": "{{facts.name.platform}} works better when it knows who you are and how you work.",
    "footer": "Module 1 / Personalising {{facts.name.platform}}"
+  },
+  {
+   "layout": "question",
+   "question": "Who has personalised the settings in their AI tools?",
+   "footer": "Module 1 / Personalising {{facts.name.platform}}",
+   "notes": "Hands up. Ask 1 or 2 people what they changed and whether it helped, then move on."
   },
   {
    "layout": "content",
@@ -335,24 +330,36 @@
    "notes": "path.settings is not yet confirmed on screen."
   },
   {
-   "layout": "walkthrough",
+   "layout": "compare",
    "eyebrow": "Custom instructions / Step 2 of 3",
    "header": "Save your instructions",
-   "step": 2,
-   "instruction": "Go to Personal context, then Your instructions for Gemini",
-   "screenshot": "gemini/custom-instructions/step-1",
-   "note": "The screen may read Personal Intelligence. Check the label before the session.",
+   "left": {
+    "label": "Step 2",
+    "title": "Do this",
+    "body": "Go to Personal context, then Your instructions for Gemini"
+   },
+   "right": {
+    "label": "Then",
+    "title": "You should see",
+    "body": "The screen may read Personal Intelligence. Check the label before the session."
+   },
    "footer": "Module 1 / Personalising {{facts.name.platform}}",
    "notes": "Gemini platform note: Google's pages use 2 labels for this screen. Personal Intelligence only shows when Gemini's language is English. Full path: {{facts.path.custom_instructions}}."
   },
   {
-   "layout": "walkthrough",
+   "layout": "compare",
    "eyebrow": "Custom instructions / Step 3 of 3",
    "header": "Save your instructions",
-   "step": 3,
-   "instruction": "Paste your instructions and save",
-   "screenshot": "gemini/custom-instructions/step-2",
-   "note": "Your instructions now apply to every new chat.",
+   "left": {
+    "label": "Step 3",
+    "title": "Do this",
+    "body": "Paste your instructions and save"
+   },
+   "right": {
+    "label": "Then",
+    "title": "You should see",
+    "body": "Your instructions now apply to every new chat."
+   },
    "footer": "Module 1 / Personalising {{facts.name.platform}}"
   },
   {
@@ -400,20 +407,26 @@
    "notes": "Gemini platform note. Talk track: Check your saved info once a month and delete anything out of date. Anything that must apply every time belongs in your instructions."
   },
   {
-   "layout": "walkthrough",
+   "layout": "compare",
    "eyebrow": "Saved info",
    "header": "Check your saved info",
-   "step": 1,
-   "instruction": "Open {{facts.path.memory}}",
-   "screenshot": "gemini/memory/step-1",
-   "note": "Read, edit or delete what it keeps.",
+   "left": {
+    "label": "Step 1",
+    "title": "Do this",
+    "body": "Open {{facts.path.memory}}"
+   },
+   "right": {
+    "label": "Then",
+    "title": "You should see",
+    "body": "Read, edit or delete what it keeps."
+   },
    "footer": "Module 1 / Personalising {{facts.name.platform}}"
   },
   {
-   "layout": "content",
+   "layout": "progress",
    "eyebrow": "Module 1 / Key learnings",
-   "header": "What you can do now",
-   "cards": [
+   "header": "Well done. Next up: Platform tour",
+   "learnings": [
     {
      "title": "Reflective modelling",
      "body": "Ask the tool to ask you questions before it writes."
@@ -427,8 +440,8 @@
      "body": "They do different jobs. Check both once a month."
     }
    ],
-   "takeaway": "Next: a tour of every control you need. Road map: module 1 of 6 done.",
-   "footer": "Module 1 / Personalising {{facts.name.platform}}"
+   "footer": "Module 1 / Personalising {{facts.name.platform}}",
+   "notes": "Say: Next: a tour of every control you need. Road map: module 1 of 6 done."
   },
   {
    "layout": "section",
@@ -607,35 +620,53 @@
    "tone": "cream"
   },
   {
-   "layout": "walkthrough",
+   "layout": "compare",
    "eyebrow": "Inside your apps / 1 of 3",
    "header": "{{facts.name.platform}} in Gmail",
-   "step": 1,
-   "instruction": "Open a long thread, then open {{facts.name.platform}} in Gmail",
-   "screenshot": "gemini/in-apps/step-1",
-   "note": "The side panel opens on the thread in front of you.",
+   "left": {
+    "label": "Step 1",
+    "title": "Do this",
+    "body": "Open a long thread, then open {{facts.name.platform}} in Gmail"
+   },
+   "right": {
+    "label": "Then",
+    "title": "You should see",
+    "body": "The side panel opens on the thread in front of you."
+   },
    "footer": "Module 2 / Platform tour",
    "tone": "cream"
   },
   {
-   "layout": "walkthrough",
+   "layout": "compare",
    "eyebrow": "Inside your apps / 2 of 3",
    "header": "{{facts.name.platform}} in Sheets",
-   "step": 2,
-   "instruction": "Open a Sheet, then open {{facts.name.platform}}",
-   "screenshot": "gemini/in-apps/step-2",
-   "note": "Ask for a summary, a formula or a comparison.",
+   "left": {
+    "label": "Step 2",
+    "title": "Do this",
+    "body": "Open a Sheet, then open {{facts.name.platform}}"
+   },
+   "right": {
+    "label": "Then",
+    "title": "You should see",
+    "body": "Ask for a summary, a formula or a comparison."
+   },
    "footer": "Module 2 / Platform tour",
    "tone": "cream"
   },
   {
-   "layout": "walkthrough",
+   "layout": "compare",
    "eyebrow": "Inside your apps / 3 of 3",
    "header": "{{facts.name.platform}} in Docs",
-   "step": 3,
-   "instruction": "Open a Doc, then open {{facts.name.platform}}",
-   "screenshot": "gemini/in-apps/step-3",
-   "note": "Ask for one useful change to the open document.",
+   "left": {
+    "label": "Step 3",
+    "title": "Do this",
+    "body": "Open a Doc, then open {{facts.name.platform}}"
+   },
+   "right": {
+    "label": "Then",
+    "title": "You should see",
+    "body": "Ask for one useful change to the open document."
+   },
    "footer": "Module 2 / Platform tour",
    "tone": "cream"
   },
@@ -714,10 +745,10 @@
    "tone": "cream"
   },
   {
-   "layout": "content",
+   "layout": "progress",
    "eyebrow": "Module 2 / Key learnings",
-   "header": "What you can do now",
-   "cards": [
+   "header": "Well done. Next up: The art of prompting",
+   "learnings": [
     {
      "title": "The text box",
      "body": "Models, Tools, files and @ apps all start here."
@@ -731,9 +762,9 @@
      "body": "{{facts.name.platform}} works in Gmail, Docs and Sheets on what is open."
     }
    ],
-   "takeaway": "Every plan has a limit: new task, new chat, the right model, a short prompt.",
    "footer": "Module 2 / Platform tour",
-   "tone": "cream"
+   "tone": "cream",
+   "notes": "Say: Every plan has a limit: new task, new chat, the right model, a short prompt."
   },
   {
    "layout": "section",
@@ -743,23 +774,23 @@
    "footer": "Module 3 / The art of prompting"
   },
   {
-   "layout": "content",
+   "layout": "compare",
    "eyebrow": "The art of prompting",
    "header": "Transactional vs conversational",
-   "cards": [
-    {
-     "title": "Transactional",
-     "body": "\"How can I be more productive with AI?\""
-    },
-    {
-     "title": "Conversational",
-     "body": "A role, the context, a clear request and the output you want."
-    }
-   ],
+   "left": {
+    "label": "Before",
+    "title": "Transactional",
+    "body": "\"How can I be more productive with AI?\""
+   },
+   "right": {
+    "label": "After",
+    "title": "Conversational",
+    "body": "A role, the context, a clear request and the output you want."
+   },
    "takeaway": "This is prompt engineering: brief it like a new colleague.",
    "footer": "Module 3 / The art of prompting",
-   "notes": "Talk track: We all learned to search with 3 keywords. This tool works better the way you would brief a new colleague: full context up front, fewer rounds to finish.",
-   "tone": "cream"
+   "tone": "cream",
+   "notes": "Talk track: We all learned to search with 3 keywords. This tool works better the way you would brief a new colleague: full context up front, fewer rounds to finish."
   },
   {
    "layout": "content",
@@ -788,21 +819,19 @@
    "tone": "cream"
   },
   {
-   "layout": "content",
+   "layout": "compare",
    "eyebrow": "The art of prompting",
    "header": "Better prompts come in 2 parts",
-   "cards": [
-    {
-     "number": "Part 1",
-     "title": "Use a framework",
-     "body": "RCRO is the base for every prompt."
-    },
-    {
-     "number": "Part 2",
-     "title": "Match it to the job",
-     "body": "Add one line to RCRO: Restrict, Write, Check or Think."
-    }
-   ],
+   "left": {
+    "label": "Part 1",
+    "title": "Use a framework",
+    "body": "RCRO is the base for every prompt."
+   },
+   "right": {
+    "label": "Part 2",
+    "title": "Match it to the job",
+    "body": "Add one line to RCRO: Restrict, Write, Check or Think."
+   },
    "takeaway": "Framework first, then the line for the job.",
    "footer": "Module 3 / The art of prompting",
    "tone": "cream"
@@ -866,7 +895,8 @@
    "prompt": "Rate my prompt out of 10 using RCRO, then rewrite it.",
    "takeaway": "Use this after any conversation that went badly.",
    "footer": "Module 3 / The art of prompting",
-   "tone": "cream"
+   "tone": "cream",
+   "spotlight": true
   },
   {
    "layout": "prompt",
@@ -876,7 +906,8 @@
    "prompt": "Based on what you know about me, how could I have improved my original prompt to give me a better outcome?",
    "takeaway": "It knows your instructions, so its advice fits your work.",
    "footer": "Module 3 / The art of prompting",
-   "tone": "cream"
+   "tone": "cream",
+   "spotlight": true
   },
   {
    "layout": "table",
@@ -940,7 +971,7 @@
    "prompt": "Using only this report, what is the fixed fee for the 2026 company tax return? If anything needed isn't in the report, write NOT STATED. Flag up to 3 gaps that would change the recommendation.",
    "takeaway": "Upload the sample engagement letter to a new chat first.",
    "footer": "Module 3 / 10 min",
-   "notes": "Client example slot (SAMPLE): a fictional 2-page engagement letter between Sample Co and Harbour Bakery Pty Ltd (fictional), in the workbook pack. The template prompt says 'this report' even when the sample is a letter.",
+   "notes": "Client example slot (SAMPLE): a fictional 2-page engagement letter between Sample Co and Harbour Café Pty Ltd (fictional), in the workbook pack. The template prompt says 'this report' even when the sample is a letter.",
    "tone": "cream"
   },
   {
@@ -988,6 +1019,13 @@
    "tone": "cream"
   },
   {
+   "layout": "question",
+   "question": "Have you ever had an AI chat lose track of the subject?",
+   "footer": "Module 3 / The art of prompting",
+   "notes": "Hands up. Ask 1 person what happened. The next slide explains why.",
+   "tone": "cream"
+  },
+  {
    "layout": "content",
    "eyebrow": "The art of prompting",
    "header": "Long conversations reduce model performance",
@@ -1030,7 +1068,8 @@
    ],
    "takeaway": "A plausible answer is not the same as a checked answer.",
    "footer": "Module 3 / The art of prompting",
-   "tone": "cream"
+   "tone": "cream",
+   "style": "bands"
   },
   {
    "layout": "content",
@@ -1080,7 +1119,8 @@
    "takeaway": "Save the 3 guardrails as one reusable prompt to start.",
    "footer": "Module 3 / The art of prompting",
    "notes": "Talk track: Behaviour stays on in the background. Evidence reporting comes on only when you ask for it, so set the behaviour once and run the check when the answer matters. Gemini has no saved-prompt fact: keep it in the workbook, or save it as a skill (Module 6).",
-   "tone": "cream"
+   "tone": "cream",
+   "style": "grid"
   },
   {
    "layout": "prompt",
@@ -1091,7 +1131,8 @@
    "takeaway": "Try: \"I work at Sample Co and spend hours answering client emails about tax deadlines. How can AI help me?\"",
    "footer": "Module 3 / 5 min",
    "notes": "Client example slot (SAMPLE): Sample Co's starting prompt goes in the takeaway; [INSERT PROMPT] stays as written.",
-   "tone": "cream"
+   "tone": "cream",
+   "spotlight": true
   },
   {
    "layout": "timer",
@@ -1131,13 +1172,14 @@
    ],
    "takeaway": "4 habits that turn a basic ask into a useful answer.",
    "footer": "Module 3 / The art of prompting",
-   "tone": "cream"
+   "tone": "cream",
+   "style": "grid"
   },
   {
-   "layout": "content",
+   "layout": "progress",
    "eyebrow": "Module 3 / Key learnings",
-   "header": "What you can do now",
-   "cards": [
+   "header": "Well done. Next up: Deep research",
+   "learnings": [
     {
      "title": "RCRO first",
      "body": "Then add the line for your job: Restrict, Write, Check or Think."
@@ -1151,9 +1193,9 @@
      "body": "One topic per chat. Examples and strict instructions."
     }
    ],
-   "takeaway": "Next: one prompt, hundreds of sources.",
    "footer": "Module 3 / The art of prompting",
-   "tone": "cream"
+   "tone": "cream",
+   "notes": "Say: Next: one prompt, hundreds of sources."
   },
   {
    "layout": "section",
@@ -1284,13 +1326,19 @@
    "notes": "Gemini platform note."
   },
   {
-   "layout": "walkthrough",
+   "layout": "compare",
    "eyebrow": "{{facts.name.long_research}} / Step 3 of 5",
    "header": "Read the research plan",
-   "step": 3,
-   "instruction": "Select Edit plan to change it, then start",
-   "screenshot": "gemini/deep-research/step-3",
-   "note": "It normally takes 5 to 10 minutes.",
+   "left": {
+    "label": "Step 3",
+    "title": "Do this",
+    "body": "Select Edit plan to change it, then start"
+   },
+   "right": {
+    "label": "Then",
+    "title": "You should see",
+    "body": "It normally takes 5 to 10 minutes."
+   },
    "footer": "Module 4 / {{facts.name.long_research}}",
    "notes": "Talk track: Read the plan. Changing the plan now is cheaper than rerunning the report."
   },
@@ -1340,10 +1388,10 @@
    "notes": "Done when you have one finished report and 3 citations checked against what the report says."
   },
   {
-   "layout": "content",
+   "layout": "progress",
    "eyebrow": "Module 4 / Key learnings",
-   "header": "What you can do now",
-   "cards": [
+   "header": "Well done. Next up: Saved workspaces",
+   "learnings": [
     {
      "title": "Start from the decision",
      "body": "Tie the research to a decision from the start."
@@ -1357,8 +1405,8 @@
      "body": "Check the citations, then turn the report into a document."
     }
    ],
-   "takeaway": "Next: keep each body of work in one place.",
-   "footer": "Module 4 / {{facts.name.long_research}}"
+   "footer": "Module 4 / {{facts.name.long_research}}",
+   "notes": "Say: Next: keep each body of work in one place."
   },
   {
    "layout": "section",
@@ -1412,7 +1460,8 @@
     }
    ],
    "takeaway": "Instructions say how to behave. Files say what is true.",
-   "footer": "Module 5 / {{facts.name.saved_workspace}}"
+   "footer": "Module 5 / {{facts.name.saved_workspace}}",
+   "style": "bands"
   },
   {
    "layout": "walkthrough",
@@ -1510,23 +1559,35 @@
    "full_prompt": "Now help me build the saved workspace [X]. Match the depth to its level: keep a Level 1 build short, and give a Level 3 build in full. Give me the steps below in order.\n\n1. Create the saved workspace\nGive me click-by-click steps to create a saved workspace ({{facts.name.saved_workspace.one}} in {{facts.name.platform}}) on the platform I'm using. If you're not sure of a current menu label, tell me what to look for rather than guess.\n2. Name and description\nGive me a short, clear name and a one-line description of what it's for.\n3. Files to upload (Levels 2 and 3)\nList the specific documents I should add, with one line on why each one matters. If a document lives in an app you're already connected to, tell me whether to upload a copy or have you read it from the app, and recommend one. Keep it to the files that will change your answers. For Level 1, skip this step or suggest one reference file at most.\n4. Instructions (Levels 2 and 3)\nWrite the instructions ready to paste into the saved workspace.\n\n* Level 2: who I am in this work, the context you need, what good output looks like, and the style rules I keep correcting.\n* Level 3: everything in Level 2, plus the workflow: what triggers it, the inputs I'll give, the steps in order with the connected app used at each step, the output format, and a quality check to run before handing anything back.\nFor Level 1, say that no instructions are needed and why.\n\n5. Chats to bring in\nList the themes from my past chats that belong in this saved workspace, so I can move those chats in if my platform allows it. Then give me 3 starter chats to open inside it, each with its opening message.\n6. Test it\nGive me the exact first message to send in the new saved workspace, and 2 or 3 signs that the response shows it is working.\n\nRules:\n\n* Keep it short. Use plain language and no jargon.\n* Never include personal or sensitive details about colleagues, clients or customers in the name, files or instructions.\n* Only plan around files I can upload and apps you can confirm are connected.\n* Recommend one option wherever there's a choice."
   },
   {
-   "layout": "walkthrough",
+   "layout": "compare",
    "eyebrow": "{{facts.name.saved_workspace}} / Step 2 of 3",
    "header": "Name it and add sources",
-   "step": 2,
-   "instruction": "Name the notebook and add 2 to 4 sources",
-   "screenshot": "gemini/saved-workspace/step-2",
-   "note": "The sources you really reference. Public and Internal only.",
+   "left": {
+    "label": "Step 2",
+    "title": "Do this",
+    "body": "Name the notebook and add 2 to 4 sources"
+   },
+   "right": {
+    "label": "Then",
+    "title": "You should see",
+    "body": "The sources you really reference. Public and Internal only."
+   },
    "footer": "Module 5 / {{facts.name.saved_workspace}}"
   },
   {
-   "layout": "walkthrough",
+   "layout": "compare",
    "eyebrow": "{{facts.name.saved_workspace}} / Step 3 of 3",
    "header": "Test it",
-   "step": 3,
-   "instruction": "Ask a question the sources answer",
-   "screenshot": "gemini/saved-workspace/step-3",
-   "note": "The answer should cite the notebook's sources.",
+   "left": {
+    "label": "Step 3",
+    "title": "Do this",
+    "body": "Ask a question the sources answer"
+   },
+   "right": {
+    "label": "Then",
+    "title": "You should see",
+    "body": "The answer should cite the notebook's sources."
+   },
    "footer": "Module 5 / {{facts.name.saved_workspace}}"
   },
   {
@@ -1607,13 +1668,14 @@
     }
    ],
    "takeaway": "Notebooks are decisions, not folders.",
-   "footer": "Module 5 / {{facts.name.saved_workspace}}"
+   "footer": "Module 5 / {{facts.name.saved_workspace}}",
+   "style": "grid"
   },
   {
-   "layout": "content",
+   "layout": "progress",
    "eyebrow": "Module 5 / Key learnings",
-   "header": "What you can do now",
-   "cards": [
+   "header": "Next up: Reusable instructions and personal agents",
+   "learnings": [
     {
      "title": "A knowledge base",
      "body": "Sources give every chat the same context."
@@ -1627,8 +1689,8 @@
      "body": "Levels 1 and 2 in a notebook. Level 3 in a skill."
     }
    ],
-   "takeaway": "Next: teach {{facts.name.platform}} to do a task your way, every time.",
-   "footer": "Module 5 / {{facts.name.saved_workspace}}"
+   "footer": "Module 5 / {{facts.name.saved_workspace}}",
+   "notes": "Say: Next: teach {{facts.name.platform}} to do a task your way, every time."
   },
   {
    "layout": "section",
@@ -2064,10 +2126,10 @@
    "notes": "Draft replies only; nothing sent. Save it as a skill to run each morning; a {{facts.name.workspace_studio}} flow can start it on a schedule where the team has one. Done when the brief has run once and you know when it will run next. Talk track: Keep the agent to drafting. Nothing gets sent, deleted or changed without you reading it first."
   },
   {
-   "layout": "content",
+   "layout": "progress",
    "eyebrow": "Module 6 / Key learnings",
-   "header": "What you can do now",
-   "cards": [
+   "header": "Well done on finishing this module",
+   "learnings": [
     {
      "title": "One job each",
      "body": "Know the process first. Find yours at {{facts.path.skills}}."
@@ -2081,8 +2143,8 @@
      "body": "Instructions plus tools plus a trigger. Start with your daily brief."
     }
    ],
-   "takeaway": "Teams, maintenance, connected skills and custom agents come in the 201.",
-   "footer": "Module 6 / {{facts.name.reusable_instructions}}"
+   "footer": "Module 6 / {{facts.name.reusable_instructions}}",
+   "notes": "Say: Teams, maintenance, connected skills and custom agents come in the 201."
   },
   {
    "layout": "section",

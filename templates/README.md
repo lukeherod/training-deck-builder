@@ -27,13 +27,13 @@ The middle step is the future `/training-deck-builder` skill's job: Claude reads
 
 ## Layouts
 
-The design system's 10 slide layouts, minus Chart, plus one training addition.
+The design system's 10 slide layouts, minus Chart, plus `prompt` and 4 layouts from the newest client decks (`statement`, `question`, `progress`, `compare`). Field details for all 14: `.claude/skills/training-deck-builder/reference/spec-format.md`.
 
 | Layout | Use in a course | Fields |
 |---|---|---|
 | `title` | First slide | headline, sub, meta, client_logo (optional) |
 | `section` | Module opener, break | label, headline, sub, footer |
-| `content` | Default body slide: 2 to 4 cards | eyebrow, header, cards[{title, body, number}], takeaway |
+| `content` | Default body slide: 2 to 4 cards. With no `style`, card rows take 4 designs in turn (`cards`, `list`, `feature`, `columns`); `bands` (3 cards) and `grid` (4 cards) on request | eyebrow, header, cards[{title, body, number}], style, takeaway |
 | `prompt` | A copy-ready prompt from a ```` ```prompt ```` block, verbatim | eyebrow, header, label (`Prompt / <id>`), prompt, full_prompt (required when the prompt is an excerpt; goes in the speaker notes), takeaway |
 | `steps` | A process, 3 to 6 steps | eyebrow, header, steps[{title, body, output}], takeaway |
 | `table` | Agenda, comparison, "line to add" tables | eyebrow, header, columns, rows, widths, highlight |
@@ -41,10 +41,14 @@ The design system's 10 slide layouts, minus Chart, plus one training addition.
 | `walkthrough` | One click of a how-to, on a screenshot | eyebrow, header, step, instruction, screenshot (an id), callout, note |
 | `stat` | 2 to 4 sourced figures | eyebrow, header, dek, stats[{figure, label, risk}], takeaway, source (required) |
 | `handout` | Challenge cards, design sheets | eyebrow, header, dek, fields[{label, body, risk}], format, takeaway |
+| `statement` | A line to the room, a reset, a break | eyebrow, statement, sub |
+| `question` | A question to the room, in a speech bubble | header (optional), question, sub |
+| `progress` | Module recap on the "You are here" staircase | eyebrow, header, learnings (2 to 4) |
+| `compare` | Before and after, with an arrow | eyebrow, header, left{label, title, body}, right{...}, takeaway |
 
 Every slide also takes `footer` (left footer text), `notes` (speaker notes: talk track and facilitation) and `hidden`.
 
-**Not built yet:** Chart (no 101 or 201 slide needs one; add it when one does, as a native PowerPoint chart). `prompt` is not in the design system; it is the content layout with one full-width card. Kept as a training layout (`../docs/decisions.md`).
+**Not built yet:** a native PowerPoint chart (`stat` with `"chart": "bars"` covers the session figures). `prompt` is not in the design system; it is the content layout with one full-width card. Kept as a training layout (`../docs/decisions.md`).
 
 ## What the builder enforces
 

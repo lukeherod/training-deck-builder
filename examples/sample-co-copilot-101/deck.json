@@ -1,13 +1,13 @@
 {
- "source": "sources/_template/101.md (updated 19/11/2026) with sources/copilot/facts.md and examples/gadens-copilot-101/client.md. Copilot platform notes included. 2 sessions: Session 1 intro and Modules 1 to 3, Session 2 Modules 4 to 6 and wrap-up.",
+ "source": "sources/_template/101.md (updated 19/11/2026) with sources/copilot/facts.md and examples/sample-co-copilot-101/client.md. Copilot platform notes included. 2 sessions: Session 1 intro and Modules 1 to 3, Session 2 Modules 4 to 6 and wrap-up. SAMPLE: Sample Co is fictional.",
  "facts": "../../sources/copilot/facts.md",
  "slides": [
   {
    "layout": "title",
-   "headline": "AI Upskilling for Gadens",
+   "headline": "AI Upskilling for Sample Co (fictional)",
    "sub": "{{facts.name.platform}} AI 101 Foundations",
-   "meta": "[Session date] / 2 sessions / [Trainer name], AI Trainer",
-   "notes": "Session 1: intro and template Modules 1 to 3 (v4 Modules 1 to 4; accuracy sits in Module 3, and the in-app work from v4 Module 6 sits in Module 2). Session 2: template Modules 4 and 6 (v4 Module 5) and wrap-up. Module 5, saved workspaces, is hidden: v4 does not teach it. The session date is not in the v4 deck; the trainer fills it. No approved Gadens logo supplied, so client_logo is empty."
+   "meta": "SAMPLE / 22/01/2027 / 2 sessions / SAMPLE Trainer A and SAMPLE Trainer B",
+   "notes": "SAMPLE. Session 1: intro and Modules 1 to 3. Session 2: Modules 4 and 6 and wrap-up. Module 5, saved workspaces, is hidden: the 2 sessions leave no time for it. SAMPLE deck for a fictional client. No client logo: the client is fictional."
   },
   {
    "layout": "content",
@@ -20,11 +20,11 @@
     },
     {
      "title": "Your platform",
-     "body": "We train your team on your chosen platform. For Gadens, that is {{facts.name.platform}}."
+     "body": "We train your team on your chosen platform. For Sample Co, that is {{facts.name.platform}}."
     },
     {
      "title": "Your trainer",
-     "body": "[Trainer name], AI Trainer."
+     "body": "SAMPLE Trainer A and SAMPLE Trainer B, AI Trainers."
     }
    ],
    "takeaway": "Today is hands on: laptops open, workbook open.",
@@ -71,7 +71,8 @@
     }
    ],
    "takeaway": "Together they drive ready, fire, aim. Everyone feels behind, including the people ahead.",
-   "footer": "Session 1 / Introduction"
+   "footer": "Session 1 / Introduction",
+   "style": "bands"
   },
   {
    "layout": "stat",
@@ -99,7 +100,8 @@
    "takeaway": "If you feel behind, you are in the majority. Today moves you past the 50%.",
    "source": "AIRE, observations across our client training sessions, 2026",
    "footer": "Session 1 / Introduction",
-   "notes": "AI adoption is fragmented: enterprise software with a bolt-on model on one side, stand-alone AI platforms on the other. Copilot sits inside Microsoft 365, where Gadens already works."
+   "notes": "AI adoption is fragmented: enterprise software with a bolt-on model on one side, stand-alone AI platforms on the other. Copilot sits inside Microsoft 365, where Sample Co already works.",
+   "chart": "bars"
   },
   {
    "layout": "content",
@@ -112,16 +114,16 @@
     },
     {
      "title": "It sees what you can see",
-     "body": "{{facts.connectors.visibility}} So it may surface old drafts or another client's work."
+     "body": "{{facts.connectors.visibility}} So it may surface last year's return or another client's working papers."
     },
     {
-     "title": "The real risk at Gadens",
-     "body": "Personal tools used for work. Keep work conversations, data and questions inside the work boundary."
+     "title": "The real risk at Sample Co",
+     "body": "Personal AI accounts used for client work, and client financials pasted into an unapproved tool."
     }
    ],
-   "takeaway": "Your Gadens work account is the safe one. Keep personal tools out of client work.",
+   "takeaway": "Your Sample Co work account is the safe one. Keep personal AI accounts out of client work.",
    "footer": "Session 1 / Introduction",
-   "notes": "Talk track: The business account is the safe one. The risk is the personal account on your phone, so keep work inside the work account. Client example slot (client.md, intro): Gadens v4 slides 4 to 6 and 24. Source: Gadens v4 deck, slides 4 to 6 and 24, read 19/11/2026."
+   "notes": "Talk track: The business account is the safe one. The risk is the personal account on your phone, so keep work inside the work account. Client example slot (client.md, intro). SAMPLE: invented by AIRE for this example."
   },
   {
    "layout": "table",
@@ -172,7 +174,7 @@
     ]
    ],
    "footer": "Session 1 / Introduction",
-   "notes": "Session 1: intro and template Modules 1 to 3 (v4 Modules 1 to 4; accuracy sits in Module 3, and the in-app work from v4 Module 6 sits in Module 2). Session 2: template Modules 4 and 6 (v4 Module 5) and wrap-up. Module 5, saved workspaces, is hidden: v4 does not teach it."
+   "notes": "SAMPLE. Session 1: intro and Modules 1 to 3. Session 2: Modules 4 and 6 and wrap-up. Module 5, saved workspaces, is hidden: the 2 sessions leave no time for it."
   },
   {
    "layout": "content",
@@ -184,8 +186,8 @@
      "body": "Use your work {{facts.name.platform}} account, not a personal one."
     },
     {
-     "title": "Approved information only",
-     "body": "Follow the firm's confidentiality rules. Practise on a sanitised copy."
+     "title": "Public and Internal only",
+     "body": "No tax file numbers, client bank details or ATO portal data in Copilot."
     },
     {
      "title": "Check every output",
@@ -197,29 +199,16 @@
     }
    ],
    "takeaway": "Open a few Copilot tabs: separate tabs, separate tasks.",
-   "footer": "Session 1 / Introduction"
+   "footer": "Session 1 / Introduction",
+   "style": "grid"
   },
   {
-   "layout": "content",
-   "eyebrow": "Introduction",
-   "header": "A reminder before we start",
-   "cards": [
-    {
-     "title": "Be open to challenges",
-     "body": "This is a new digital skill set."
-    },
-    {
-     "title": "Be patient",
-     "body": "We all learn at different paces."
-    },
-    {
-     "title": "Be ambitious",
-     "body": "Try it on real work, not just the examples."
-    }
-   ],
-   "takeaway": "Laptops open, workbook open. Every prompt is in it, ready to copy.",
+   "layout": "statement",
+   "eyebrow": "A reminder before we start",
+   "statement": "Be open to challenges. Be patient. Be ambitious.",
+   "sub": "This is a new digital skill set, and we all learn at different paces.",
    "footer": "Session 1 / Introduction",
-   "notes": "Talk track: This is hands-on. Copy prompts from the workbook rather than typing them, and replace every square bracket before you press send."
+   "notes": "Talk track: This is hands-on. Copy prompts from the workbook rather than typing them, and replace every square bracket before you press send.\n\nOn the slide before: Be open to challenges: This is a new digital skill set.; Be patient: We all learn at different paces.; Be ambitious: Try it on real work, not just the examples.\nSay: Laptops open, workbook open. Every prompt is in it, ready to copy."
   },
   {
    "layout": "section",
@@ -227,6 +216,12 @@
    "headline": "Personalising {{facts.name.platform}}",
    "sub": "Copilot works better when it knows who you are and how you work.",
    "footer": "Session 1 / Module 1"
+  },
+  {
+   "layout": "question",
+   "question": "Who has personalised the settings in their AI tools?",
+   "footer": "Session 1 / Module 1",
+   "notes": "Hands up. Ask 1 or 2 people what they changed and whether it helped, then move on."
   },
   {
    "layout": "content",
@@ -337,13 +332,19 @@
    "notes": "Full path: {{facts.path.custom_instructions}}."
   },
   {
-   "layout": "walkthrough",
+   "layout": "compare",
    "eyebrow": "Custom instructions / Step 3 of 3",
    "header": "Save your instructions",
-   "step": 3,
-   "instruction": "Select Edit instructions, paste and save",
-   "screenshot": "copilot/custom-instructions/step-2",
-   "note": "Start a new chat so your instructions take effect.",
+   "left": {
+    "label": "Step 3",
+    "title": "Do this",
+    "body": "Select Edit instructions, paste and save"
+   },
+   "right": {
+    "label": "Then",
+    "title": "You should see",
+    "body": "Start a new chat so your instructions take effect."
+   },
    "footer": "Session 1 / Module 1"
   },
   {
@@ -377,7 +378,7 @@
    "screenshot": "copilot/memory/step-1",
    "note": "Turn saved memories on. Copilot remembers your past chats, likes and dislikes.",
    "footer": "Session 1 / Module 1",
-   "notes": "Admins decide whether memory is available. Outlook has its own custom instructions ({{facts.path.outlook_custom_instructions}}); Gadens v4 does not teach them, so mention only if asked."
+   "notes": "Admins decide whether memory is available. Outlook has its own custom instructions ({{facts.path.outlook_custom_instructions}}); this example does not teach them, so mention only if asked."
   },
   {
    "layout": "content",
@@ -402,10 +403,10 @@
    "notes": "Talk track: Check your memory once a month and delete anything out of date."
   },
   {
-   "layout": "content",
+   "layout": "progress",
    "eyebrow": "Module 1 / Key learnings",
-   "header": "What you can do now",
-   "cards": [
+   "header": "Well done. Next up: Platform tour",
+   "learnings": [
     {
      "title": "Reflective modelling",
      "body": "Ask the tool to ask you questions before it writes."
@@ -419,8 +420,8 @@
      "body": "Copilot learns how you work over time."
     }
    ],
-   "takeaway": "You are here: module 1 of 6. Next, a tour of every control you need.",
-   "footer": "Session 1 / Module 1"
+   "footer": "Session 1 / Module 1",
+   "notes": "Say: You are here: module 1 of 6. Next, a tour of every control you need."
   },
   {
    "layout": "section",
@@ -432,20 +433,20 @@
   {
    "layout": "content",
    "eyebrow": "Platform tour",
-   "header": "Copilot and Harvey: which tool for which work",
+   "header": "Copilot and the ledger: which tool for which work",
    "cards": [
     {
      "title": "Copilot: the generalist",
-     "body": "The everyday tool for your inbox, your documents, your meetings, your comms and your admin."
+     "body": "The everyday tool for your inbox, your documents, your meetings, your client letters and your admin."
     },
     {
-     "title": "Harvey: the specialist",
-     "body": "The firm's legal AI: legal analysis, legal drafting, legal research. It has its own training, separate from this program."
+     "title": "The ledger and practice system",
+     "body": "The specialists: figures, tax calculations, lodgements and client records live there. Copilot drafts around them."
     }
    ],
-   "takeaway": "Today is Copilot only. Legal research, authorities and citations go to Harvey and primary sources.",
+   "takeaway": "Today is Copilot only. Tax figures and lodgements come from the ledger and the ATO, never from Copilot.",
    "footer": "Session 1 / Module 2",
-   "notes": "Client example slot (client.md, module-2): Gadens v4 slides 21 and 50.",
+   "notes": "Client example slot (client.md, module-2). SAMPLE: written by AIRE for this example.",
    "tone": "cream"
   },
   {
@@ -454,12 +455,12 @@
    "header": "What Copilot should never do",
    "cards": [
     {
-     "title": "Legal judgement",
-     "body": "Copilot can draft and summarise. Advice, risk calls and legal conclusions stay with you."
+     "title": "Tax advice",
+     "body": "Copilot can draft and summarise. Advice, risk calls and tax positions stay with you."
     },
     {
-     "title": "Legal research and citations",
-     "body": "Cases, legislation and citations come from your research tools or Harvey, never from Copilot."
+     "title": "Tax figures and lodgements",
+     "body": "Calculations, rulings and lodgement dates come from the ledger and the ATO, never from Copilot."
     },
     {
      "title": "Guarantee accuracy",
@@ -468,7 +469,7 @@
    ],
    "takeaway": "Use it for first drafts, summaries, plain-English rewrites, finding and formatting.",
    "footer": "Session 1 / Module 2",
-   "notes": "Recommended uses (v4 slide 22): first drafts of routine documents and emails; summarising long documents, threads and meetings; plain-English rewrites for non-lawyer readers; finding and synthesising across your inbox and files; formatting, restructuring, tone changes.",
+   "notes": "Recommended uses: first drafts of routine documents and emails; summarising long documents, threads and meetings; plain-English rewrites for clients; finding and synthesising across your inbox and files; formatting, restructuring, tone changes. SAMPLE: written by AIRE for this example.",
    "tone": "cream"
   },
   {
@@ -537,7 +538,7 @@
    "screenshot": "copilot/images/step-1",
    "note": "Create opens. Images take time, so explore the editor while you wait.",
    "footer": "Session 1 / Module 2",
-   "notes": "Path: {{facts.path.create.nav}}. Brand kits: {{facts.path.brand_kits}}. Load your brand once and Copilot applies it to every image. Name a brand owner before anyone loads a kit. Capture screenshots on an AIRE or Gadens kit only.",
+   "notes": "Path: {{facts.path.create.nav}}. Brand kits: {{facts.path.brand_kits}}. Load your brand once and Copilot applies it to every image. Name a brand owner before anyone loads a kit. Capture screenshots on an AIRE kit only: Sample Co is fictional and has no brand kit.",
    "tone": "cream"
   },
   {
@@ -551,7 +552,7 @@
     "Download it and share it with the training team"
    ],
    "footer": "Session 1 / Module 2 / 5 min",
-   "notes": "Gadens v4 slides 33 and 36. Brand kits: {{facts.path.brand_kits}}.",
+   "notes": "SAMPLE: Sample Co has no brand kit, as the client is fictional. Brand kits: {{facts.path.brand_kits}}.",
    "tone": "cream"
   },
   {
@@ -586,7 +587,7 @@
     ]
    ],
    "footer": "Session 1 / Module 2",
-   "notes": "Preview; show only to the enabled group. Copilot Cowork is preview, billed on top of the licence, and Gadens v4 does not teach it. Rule of thumb: if you would hand it to a colleague with a folder and a deadline, use {{facts.name.hand_off}}. Still thinking it through? Stay in Chat. Cowork is preview, for people in the enabled group only, and asks before it sends, schedules or posts. Talk track: Hand-off can do too much. Start with low-stakes tasks and ask it to show you its plan first.",
+   "notes": "Preview; show only to the enabled group. Copilot Cowork is preview, billed on top of the licence, and this example does not teach it. Rule of thumb: if you would hand it to a colleague with a folder and a deadline, use {{facts.name.hand_off}}. Still thinking it through? Stay in Chat. Cowork is preview, for people in the enabled group only, and asks before it sends, schedules or posts. Talk track: Hand-off can do too much. Start with low-stakes tasks and ask it to show you its plan first.",
    "hidden": true,
    "tone": "cream"
   },
@@ -600,7 +601,7 @@
    "note": "No switch? Cowork is not on for your account yet.",
    "footer": "Session 1 / Module 2",
    "hidden": true,
-   "notes": "Preview; show only to the enabled group. Copilot Cowork is preview, billed on top of the licence, and Gadens v4 does not teach it. ",
+   "notes": "Preview; show only to the enabled group. Copilot Cowork is preview, billed on top of the licence, and this example does not teach it. ",
    "tone": "cream"
   },
   {
@@ -613,7 +614,7 @@
      "body": "{{facts.connectors.visibility}}"
     },
     {
-     "title": "On now at Gadens",
+     "title": "On now at Sample Co",
      "body": "Work: your Microsoft 365 email, Teams chats, files and meetings."
     },
     {
@@ -623,7 +624,7 @@
    ],
    "takeaway": "A connector is not a back door. The permissions you have today still apply.",
    "footer": "Session 1 / Module 2",
-   "notes": "Client example slot (client.md, module-2): no later connector named; Harvey is a separate tool, not a connector. Microsoft calls them {{facts.name.connected_apps}}. Type / in the chat box to bring an email, meeting or file into the prompt: {{facts.path.references}}.",
+   "notes": "Client example slot (client.md, module-2). SAMPLE: later, the practice-management system and the accounting ledger, with no connector confirmed. Microsoft calls them {{facts.name.connected_apps}}. Type / in the chat box to bring an email, meeting or file into the prompt: {{facts.path.references}}.",
    "tone": "cream"
   },
   {
@@ -635,7 +636,7 @@
    "screenshot": "copilot/connectors/step-1",
    "note": "Your screen may show Work and Web tabs or a Work IQ button.",
    "footer": "Session 1 / Module 2",
-   "notes": "Fact path.work_toggle: {{facts.path.work_toggle}}. Gadens v4 screenshots show the Work IQ button; confirm on the day.",
+   "notes": "Fact path.work_toggle: {{facts.path.work_toggle}}. Some tenants show a Work IQ button; confirm on the day.",
    "tone": "cream"
   },
   {
@@ -645,18 +646,18 @@
    "cards": [
     {
      "title": "It may surface old work",
-     "body": "Old drafts or outdated documents you can technically open."
+     "body": "Last year's return or an outdated working paper you can technically open."
     },
     {
      "title": "It may surface another client",
-     "body": "It looks across all your documents, including old clients."
+     "body": "It looks across all your files, including former clients' working papers."
     },
     {
      "title": "It sees what you can see",
      "body": "Everything you can open in Microsoft 365 is in reach."
     }
    ],
-   "takeaway": "Always check what it grounded on: the right client, and the latest version.",
+   "takeaway": "Always check what it grounded on: the right client, and the right year.",
    "footer": "Session 1 / Module 2",
    "tone": "cream"
   },
@@ -683,13 +684,19 @@
    "tone": "cream"
   },
   {
-   "layout": "walkthrough",
+   "layout": "compare",
    "eyebrow": "Inside your apps / Step 1 of 3",
    "header": "Copilot in Word",
-   "step": 1,
-   "instruction": "Open the document, then select Copilot",
-   "screenshot": "copilot/in-apps/step-1",
-   "note": "Select a passage for a focused rewrite.",
+   "left": {
+    "label": "Step 1",
+    "title": "Do this",
+    "body": "Open the document, then select Copilot"
+   },
+   "right": {
+    "label": "Then",
+    "title": "You should see",
+    "body": "Select a passage for a focused rewrite."
+   },
    "footer": "Session 1 / Module 2",
    "tone": "cream"
   },
@@ -709,45 +716,51 @@
    ],
    "rows": [
     [
-     "Legal",
-     "Draft client update.docx",
-     "Polish this draft client update for clarity and tone. Keep the facts, dates and agreed next steps unchanged. Do not add legal advice."
+     "Advisory",
+     "Draft advisory letter.docx",
+     "Polish this draft advisory letter for clarity and tone. Keep the figures, dates and agreed next steps unchanged. Do not add tax advice."
     ],
     [
-     "Legal",
-     "Internal meeting notes.docx",
-     "Turn these matter-team notes into an action table with task, owner and due date. Use only the recorded details. Mark gaps as 'to confirm'."
+     "Tax",
+     "Client meeting notes.docx",
+     "Turn these client meeting notes into an action table with task, owner and due date. Use only the recorded details. Mark gaps as 'to confirm'."
     ],
     [
-     "Administration",
-     "Team meeting minutes.docx",
-     "Tidy these draft minutes. Separate decisions from actions and standardise the headings. Keep names and dates unchanged."
+     "Admin",
+     "Client onboarding steps.docx",
+     "Turn this client onboarding procedure into a checklist for new staff. Keep every approval and owner. Do not invent steps."
     ],
     [
-     "Administration",
-     "Onboarding procedure.docx",
-     "Turn the steps in this existing procedure into a checklist. Retain the stated approvals and responsible teams. Do not invent steps."
+     "Admin",
+     "Practice newsletter.docx",
+     "Tighten this draft client newsletter. Keep every date and deadline unchanged. Flag any sentence that reads as personal tax advice."
     ]
    ],
    "footer": "Session 1 / Module 2",
-   "notes": "Client example slot (client.md, module-2, Gadens v4 slide 84). Filenames are illustrative: open your own approved file. Check facts, dates and meaning before sharing.",
+   "notes": "Client example slot (client.md, module-2). SAMPLE: fictional files, written by AIRE for this example. Open your own approved file. Check facts, dates and meaning before sharing.",
    "tone": "cream"
   },
   {
-   "layout": "walkthrough",
+   "layout": "compare",
    "eyebrow": "Inside your apps / Step 2 of 3",
    "header": "Copilot in Excel",
-   "step": 2,
-   "instruction": "Open the workbook, then select Copilot",
-   "screenshot": "copilot/in-apps/step-2",
-   "note": "Name the table, columns or range to analyse.",
+   "left": {
+    "label": "Step 2",
+    "title": "Do this",
+    "body": "Open the workbook, then select Copilot"
+   },
+   "right": {
+    "label": "Then",
+    "title": "You should see",
+    "body": "Name the table, columns or range to analyse."
+   },
    "footer": "Session 1 / Module 2",
    "tone": "cream"
   },
   {
    "layout": "table",
    "eyebrow": "Inside your apps / Excel",
-   "header": "Analyse the budget, tracker or register",
+   "header": "Analyse the tracker, ledger export or report",
    "columns": [
     "Team",
     "Example file",
@@ -760,38 +773,44 @@
    ],
    "rows": [
     [
-     "Legal",
-     "Matter budget.xlsx",
-     "In this workbook's Matters table, calculate Budget minus Actual fees. Flag overspends and chart budget versus actual. Explain the formula."
+     "Tax",
+     "Lodgement tracker.xlsx",
+     "In this tracker, highlight BAS and return due dates in the next 14 days where Status is not Lodged. Show Client, Manager and Due date."
     ],
     [
-     "Legal",
-     "Matter task tracker.xlsx",
-     "In this tracker, highlight recorded Due dates in the next 14 days where Status is not Complete. Show Matter, Owner and Due date."
+     "Advisory",
+     "Trial balance comparison.xlsx",
+     "Compare this year's trial balance with last year's by account. Flag movements over 10% and chart the 5 largest. Explain the formula."
     ],
     [
-     "Administration",
-     "Invoice register.xlsx",
-     "In this register's Invoices table, filter unpaid invoices past their Due date. Summarise Amount by Supplier and flag missing invoice numbers."
+     "Bookkeeping",
+     "Debtors ageing.xlsx",
+     "In this ageing report, filter invoices more than 60 days overdue. Summarise Amount by Client and flag missing invoice numbers."
     ],
     [
-     "Administration",
-     "Monthly expenses.xlsx",
-     "Using this expense log, create a PivotTable of Amount by Month and Expense category, then a chart. Flag blank categories."
+     "Admin",
+     "WIP report.xlsx",
+     "Using this work-in-progress export, create a PivotTable of Hours by Team and Month, then a chart. Flag blank team codes."
     ]
    ],
    "footer": "Session 1 / Module 2",
-   "notes": "Gadens v4 slide 85. Check formulas, totals and dates against the source. Do not treat generated dates as legal deadlines.",
+   "notes": "SAMPLE: fictional files (client.md, module-2). Check formulas, totals and dates against the source. Do not treat generated dates as lodgement deadlines: confirm them in the practice-management system.",
    "tone": "cream"
   },
   {
-   "layout": "walkthrough",
+   "layout": "compare",
    "eyebrow": "Inside your apps / Step 3 of 3",
    "header": "Copilot in PowerPoint",
-   "step": 3,
-   "instruction": "Open the deck, then select Copilot",
-   "screenshot": "copilot/in-apps/step-3",
-   "note": "Name the slides you want to work on.",
+   "left": {
+    "label": "Step 3",
+    "title": "Do this",
+    "body": "Open the deck, then select Copilot"
+   },
+   "right": {
+    "label": "Then",
+    "title": "You should see",
+    "body": "Name the slides you want to work on."
+   },
    "footer": "Session 1 / Module 2",
    "tone": "cream"
   },
@@ -811,28 +830,28 @@
    ],
    "rows": [
     [
-     "Legal",
-     "Client update deck.pptx",
-     "Tighten the wording on slides 3 to 5 of this draft client update. Keep approved facts, dates and caveats. Move supporting detail into speaker notes."
+     "Advisory",
+     "Year-end planning deck.pptx",
+     "Tighten the wording on slides 3 to 5 of this year-end planning deck. Keep approved figures, dates and caveats. Move supporting detail into speaker notes."
     ],
     [
-     "Legal",
-     "Partner meeting deck.pptx",
-     "Summarise this existing deck for the partner meeting. Identify decisions requested, unresolved questions and supporting slide numbers."
+     "Tax",
+     "Partners meeting pack.pptx",
+     "Summarise this pack for the monthly partners meeting. Identify decisions requested, open questions and supporting slide numbers."
     ],
     [
-     "Administration",
-     "Staff induction deck.pptx",
-     "Improve the flow of this induction deck. Group related topics and shorten dense text. Retain all required steps, contacts and policy details."
+     "Admin",
+     "New starter induction.pptx",
+     "Shorten the dense text on every slide of this induction deck. Keep all required steps, contacts and data rules."
     ],
     [
-     "Administration",
-     "Operations update.pptx",
-     "Adapt this existing deck for a 5-minute staff update. Keep every date and owner. Move supporting detail into speaker notes."
+     "Admin",
+     "Tax time briefing.pptx",
+     "Adapt this deck into a 5-minute staff briefing for tax time. Keep every date and owner. Move supporting detail into speaker notes."
     ]
    ],
    "footer": "Session 1 / Module 2",
-   "notes": "Gadens v4 slide 86. Check every claim, number and caveat against the source before presenting.",
+   "notes": "SAMPLE: fictional files (client.md, module-2). Check every claim, number and caveat against the source before presenting.",
    "tone": "cream"
   },
   {
@@ -885,13 +904,13 @@
    "tone": "cream"
   },
   {
-   "layout": "content",
+   "layout": "progress",
    "eyebrow": "Module 2 / Key learnings",
-   "header": "What you can do now",
-   "cards": [
+   "header": "Well done. Next up: The art of prompting",
+   "learnings": [
     {
      "title": "Copilot for everyday work",
-     "body": "Harvey for legal analysis, drafting and research."
+     "body": "The ledger and practice system for figures, tax and lodgements."
     },
     {
      "title": "Work, not Web",
@@ -899,17 +918,16 @@
     },
     {
      "title": "It sees what you can see",
-     "body": "Check it's the right client and the latest version."
+     "body": "Check it's the right client and the right year."
     },
     {
      "title": "Inside your apps",
      "body": "Word, Excel and PowerPoint, on the file already open."
     }
    ],
-   "takeaway": "Next: how to ask for what you actually want.",
    "footer": "Session 1 / Module 2",
-   "notes": "A new chat for a new task and a short prompt make everything go further.",
-   "tone": "cream"
+   "tone": "cream",
+   "notes": "A new chat for a new task and a short prompt make everything go further.\n\nSay: Next: how to ask for what you actually want."
   },
   {
    "layout": "section",
@@ -919,23 +937,23 @@
    "footer": "Session 1 / Module 3"
   },
   {
-   "layout": "content",
+   "layout": "compare",
    "eyebrow": "The art of prompting",
    "header": "Transactional vs conversational",
-   "cards": [
-    {
-     "title": "Transactional",
-     "body": "\"How can I be more productive with AI?\""
-    },
-    {
-     "title": "Conversational",
-     "body": "A role, the context, a clear request and the output you want."
-    }
-   ],
+   "left": {
+    "label": "Before",
+    "title": "Transactional",
+    "body": "\"How can I be more productive with AI?\""
+   },
+   "right": {
+    "label": "After",
+    "title": "Conversational",
+    "body": "A role, the context, a clear request and the output you want."
+   },
    "takeaway": "Brief it like a new colleague: full context up front, fewer rounds to finish.",
    "footer": "Session 1 / Module 3",
-   "notes": "This skill is called prompt engineering: the shift to a new dynamic. Talk track: We all learned to search with 3 keywords. This tool works better the way you would brief a new colleague.",
-   "tone": "cream"
+   "tone": "cream",
+   "notes": "This skill is called prompt engineering: the shift to a new dynamic. Talk track: We all learned to search with 3 keywords. This tool works better the way you would brief a new colleague."
   },
   {
    "layout": "content",
@@ -1006,12 +1024,12 @@
   {
    "layout": "prompt",
    "eyebrow": "The art of prompting",
-   "header": "RCRO at Gadens",
+   "header": "RCRO at Sample Co",
    "label": "Prompt / rcro-client",
-   "prompt": "Role: You are an AI productivity coach for lawyers and professional services staff.\nContext: I work at Gadens, an Australian law firm. My week is client updates, matter notes, meetings and admin in Microsoft 365.\nRequest: Suggest 5 ways I could save time this week.\nOutput: A table with each way, a sample prompt and the time it saves.",
-   "takeaway": "Compare it with the one-line ask: \"How can I be more productive with AI?\"",
+   "prompt": "Role: You are a senior client manager at an Australian accounting practice.\nContext: We have 120 small business clients who lodge quarterly BAS. The December quarter is due on 28/02/2027, and many clients send their documents late.\nRequest: Write a reminder email that gets their documents to us this week.\nOutput: A subject line and an email under 150 words, in plain English, ending with a 3-item checklist.",
+   "takeaway": "Compare it with the one-line ask: \"Write an email reminding clients about BAS.\"",
    "footer": "Session 1 / Module 3",
-   "notes": "Client example slot (client.md, module-3). Talk track: Read the 2 versions side by side and ask the room which answer they would rather get. The extra 30 seconds of typing is where the quality comes from.",
+   "notes": "Client example slot (client.md, module-3). SAMPLE: written by AIRE for this example. Talk track: Read the 2 versions side by side and ask the room which answer they would rather get. The extra 30 seconds of typing is where the quality comes from.",
    "tone": "cream"
   },
   {
@@ -1022,7 +1040,8 @@
    "prompt": "Rate my prompt out of 10 using RCRO, then rewrite it.",
    "takeaway": "Use this after any conversation that went badly too.",
    "footer": "Session 1 / Module 3",
-   "tone": "cream"
+   "tone": "cream",
+   "spotlight": true
   },
   {
    "layout": "walkthrough",
@@ -1044,7 +1063,8 @@
    "prompt": "Based on what you know about me, how could I have improved my original prompt to give me a better outcome?",
    "takeaway": "It uses your instructions and memory to sharpen the next prompt.",
    "footer": "Session 1 / Module 3",
-   "tone": "cream"
+   "tone": "cream",
+   "spotlight": true
   },
   {
    "layout": "table",
@@ -1053,7 +1073,7 @@
    "columns": [
     "Job",
     "Line to add",
-    "Use it for at Gadens"
+    "Use it for at Sample Co"
    ],
    "widths": [
     1.4,
@@ -1063,27 +1083,27 @@
    "rows": [
     [
      "Restrict",
-     "Only use this agreement. If it's missing, write NOT STATED.",
-     "Agreements, policies, matter notes"
+     "Only use this engagement letter. If it's missing, write NOT STATED.",
+     "Engagement letters, ATO notices, private rulings"
     ],
     [
      "Write",
-     "Here are 2 past client updates. Match their style.",
-     "Client updates, staff comms"
+     "Here are 2 past advice letters. Match their style.",
+     "Client advice letters, fee emails"
     ],
     [
      "Check",
-     "Act as the supervising partner. Quote every line you'd question.",
-     "Client updates and partner packs before they go out"
+     "Act as an ATO auditor. Quote every line you'd question.",
+     "Tax advice and workpapers before review"
     ],
     [
      "Think",
      "Ask me questions one at a time before you answer.",
-     "New processes, tricky matter intake"
+     "New client onboarding, hard fee conversations"
     ]
    ],
    "footer": "Session 1 / Module 3",
-   "notes": "Client example slot (client.md, module-3), written by AIRE for this example: Gadens v4 drops Part 2. Talk track: Restrict when the source is the truth, Write when the voice matters, Check before anything goes out, Think when you don't know the answer yet.",
+   "notes": "Client example slot (client.md, module-3). SAMPLE: written by AIRE for this example. Talk track: Restrict when the source is the truth, Write when the voice matters, Check before anything goes out, Think when you don't know the answer yet.",
    "tone": "cream"
   },
   {
@@ -1097,7 +1117,7 @@
     "Write it with RCRO, add the line, then run both versions"
    ],
    "footer": "Session 1 / Module 3 / 10 min",
-   "notes": "Done when you can say how the RCRO answer differs from the one-line version. No task to hand: try Restrict on the sample matter status report.",
+   "notes": "Done when you can say how the RCRO answer differs from the one-line version. No task to hand: try Restrict on the sample engagement letter.",
    "tone": "cream"
   },
   {
@@ -1105,10 +1125,10 @@
    "eyebrow": "The art of prompting",
    "header": "No task to hand? Try Restrict",
    "label": "Prompt / restrict-sample",
-   "prompt": "Using only this report, what is the agreed date for the next client update? If anything needed isn't in the report, write NOT STATED. Flag up to 3 gaps that would change the recommendation.",
-   "takeaway": "Upload the sample matter status report to a new chat first.",
+   "prompt": "Using only this report, what is the full set of fees and billing terms in the engagement letter? If anything needed isn't in the report, write NOT STATED. Flag up to 3 gaps that would change the recommendation.",
+   "takeaway": "Upload the sample engagement letter to a new chat first.",
    "footer": "Session 1 / Module 3",
-   "notes": "Client example slot: a fictional 2-page matter status report for a made-up commercial lease matter, no real client. Still to make (client.md, module-3).",
+   "notes": "Client example slot (SAMPLE): a fictional 2-page engagement letter for Harbour Café Pty Ltd (fictional), made for the training. Still to make (client.md, module-3). The template prompt says 'this report' even when the sample is a letter.",
    "tone": "cream"
   },
   {
@@ -1131,6 +1151,13 @@
    ],
    "takeaway": "One topic per chat. Keep reusable context in a saved workspace.",
    "footer": "Session 1 / Module 3",
+   "tone": "cream"
+  },
+  {
+   "layout": "question",
+   "question": "Have you ever had an AI chat lose track of the subject?",
+   "footer": "Session 1 / Module 3",
+   "notes": "Hands up. Ask 1 person what happened. The next slide explains why.",
    "tone": "cream"
   },
   {
@@ -1176,7 +1203,8 @@
    ],
    "takeaway": "A plausible answer is not the same as a checked answer.",
    "footer": "Session 1 / Module 3",
-   "tone": "cream"
+   "tone": "cream",
+   "style": "bands"
   },
   {
    "layout": "content",
@@ -1202,23 +1230,23 @@
    "tone": "cream"
   },
   {
-   "layout": "content",
+   "layout": "compare",
    "eyebrow": "Accuracy guardrails",
    "header": "One control sets behaviour, one checks evidence",
-   "cards": [
-    {
-     "title": "Custom instructions: behaviour",
-     "body": "The accuracy rules from Module 1 run on every answer, in every chat. Set once, always on."
-    },
-    {
-     "title": "Saved prompt: the evidence",
-     "body": "Source Check Mode reports the sources used and any it could not reach. Run it after the answer."
-    }
-   ],
+   "left": {
+    "label": "Always on",
+    "title": "Custom instructions: behaviour",
+    "body": "The accuracy rules from Module 1 run on every answer, in every chat. Set once, always on."
+   },
+   "right": {
+    "label": "On demand",
+    "title": "Saved prompt: the evidence",
+    "body": "Source Check Mode reports the sources used and any it could not reach. Run it after the answer."
+   },
    "takeaway": "Set the behaviour once. Run the evidence check when the answer matters.",
    "footer": "Session 1 / Module 3",
-   "notes": "In a chat: you write a prompt, Copilot answers, you run the check. The saved prompt is off by default. Talk track: Behaviour stays on in the background. Evidence reporting comes on only when you ask for it.",
-   "tone": "cream"
+   "tone": "cream",
+   "notes": "In a chat: you write a prompt, Copilot answers, you run the check. The saved prompt is off by default. Talk track: Behaviour stays on in the background. Evidence reporting comes on only when you ask for it."
   },
   {
    "layout": "prompt",
@@ -1244,23 +1272,23 @@
    ],
    "rows": [
     [
-     "Contract reviews: summaries and drafts. Legal analysis goes to Harvey",
+     "Engagement letters: fees and scope",
      "Brainstorming"
     ],
     [
-     "Risk analysis",
+     "Tax advice letters",
+     "Newsletter ideas"
+    ],
+    [
+     "BAS and lodgement checks",
      "Workshop design"
     ],
     [
-     "Due diligence",
-     "Marketing ideas"
+     "Client advisory reports",
+     "Social posts"
     ],
     [
-     "Board papers",
-     "Draft LinkedIn posts"
-    ],
-    [
-     "Policy reviews",
+     "ATO notices and rulings",
      ""
     ],
     [
@@ -1269,7 +1297,7 @@
     ]
    ],
    "footer": "Session 1 / Module 3",
-   "notes": "Client example slot (client.md, module-3, Gadens v4 slide 54).",
+   "notes": "Client example slot (client.md, module-3). SAMPLE: written by AIRE for this example.",
    "tone": "cream"
   },
   {
@@ -1302,7 +1330,7 @@
      "body": "Pick it, then add your task."
     }
    ],
-   "takeaway": "For example: \"Review this contract for termination clauses.\"",
+   "takeaway": "For example: \"Check this engagement letter against the fee schedule.\"",
    "footer": "Session 1 / Module 3",
    "notes": "Save: {{facts.path.saved_prompts}}. Reuse: {{facts.path.saved_prompts.reuse}}. Saved prompts are private to you.",
    "tone": "cream"
@@ -1313,10 +1341,11 @@
    "header": "Use our prompt booster",
    "label": "Prompt / prompt-booster",
    "prompt": "Based on what you know about me, can you rewrite my prompt to give me a better outcome?\n[INSERT PROMPT]",
-   "takeaway": "Try: \"I work at Gadens and spend hours on client updates, matter notes and admin. How can Copilot help me?\"",
+   "takeaway": "Try: \"I work at Sample Co and spend hours on client emails about BAS deadlines. How can Copilot help me?\"",
    "footer": "Session 1 / Module 3",
-   "notes": "Client example slot (client.md, module-3): the starting prompt goes in the takeaway; [INSERT PROMPT] stays as written.",
-   "tone": "cream"
+   "notes": "Client example slot (client.md, module-3), SAMPLE: the starting prompt goes in the takeaway; [INSERT PROMPT] stays as written.",
+   "tone": "cream",
+   "spotlight": true
   },
   {
    "layout": "timer",
@@ -1359,13 +1388,14 @@
     }
    ],
    "footer": "Session 1 / Module 3",
-   "tone": "cream"
+   "tone": "cream",
+   "style": "grid"
   },
   {
-   "layout": "content",
+   "layout": "progress",
    "eyebrow": "Module 3 / Key learnings",
-   "header": "What you can do now",
-   "cards": [
+   "header": "Well done. Next up: Deep research",
+   "learnings": [
     {
      "title": "RCRO first",
      "body": "Then the line for your job: Restrict, Write, Check or Think."
@@ -1379,9 +1409,9 @@
      "body": "Accuracy rules always on. Source Check Mode when it matters."
     }
    ],
-   "takeaway": "That's Session 1. Next session: research, workspaces and agents.",
    "footer": "Session 1 / Module 3",
-   "tone": "cream"
+   "tone": "cream",
+   "notes": "Say: That's Session 1. Next session: research, workspaces and agents."
   },
   {
    "layout": "section",
@@ -1389,7 +1419,7 @@
    "headline": "Welcome back",
    "sub": "Session 1 set Copilot up and sharpened your prompts. Session 2 puts it to work.",
    "footer": "Session 2",
-   "notes": "Quick check-in: who used their custom instructions or Source Check Mode since Session 1? Recap the road map: Modules 1 to 3 done; 4 and 6 today (Module 5 is hidden for Gadens)."
+   "notes": "Quick check-in: who used their custom instructions or Source Check Mode since Session 1? Recap the road map: Modules 1 to 3 done; 4 and 6 today (Module 5 is hidden for Sample Co)."
   },
   {
    "layout": "section",
@@ -1427,20 +1457,20 @@
   {
    "layout": "content",
    "eyebrow": "Deep research",
-   "header": "Why research matters at Gadens",
+   "header": "Why research matters at Sample Co",
    "cards": [
     {
-     "title": "Legal professionals",
-     "body": "Brief yourself on a client or industry before a pitch. Track regulatory and case law developments. Pull together what the firm knows."
+     "title": "Tax and advisory",
+     "body": "Brief yourself on a client's industry before a planning meeting. Track ATO and Tax Practitioners Board changes. Pull together what the practice knows."
     },
     {
-     "title": "Administration and operations",
-     "body": "Compare vendors, tools or venues, with sources. Benchmark policies and processes against peers. Build a project's background."
+     "title": "Admin and practice management",
+     "body": "Compare software, suppliers or venues, with sources. Benchmark fees and processes against peers. Build a project's background."
     }
    ],
-   "takeaway": "Case law found by research still goes to Harvey and primary sources to verify.",
+   "takeaway": "Rates and rulings found by research still get checked on the ATO website before advice goes out.",
    "footer": "Session 2 / Module 4",
-   "notes": "Client example slot (client.md, module-4, Gadens v4 slide 69)."
+   "notes": "Client example slot (client.md, module-4). SAMPLE: written by AIRE for this example."
   },
   {
    "layout": "content",
@@ -1449,20 +1479,20 @@
    "cards": [
     {
      "title": "The question",
-     "body": "[Client example: run a report on Gadens before the session, e.g. regulatory changes due in the next 12 months]"
+     "body": "How Australian accounting practices of 20 to 60 staff use generative AI for client communication."
     },
     {
      "title": "The scale",
-     "body": "[Client example: sources read and minutes taken]"
+     "body": "180 sources read in 9 minutes."
     },
     {
      "title": "What it found",
-     "body": "[Client example: 2 or 3 findings]"
+     "body": "Client emails are the most common use. Practices that set rules first adopt faster. A person still reviews all advice."
     }
    ],
    "takeaway": "Now you'll run one on your own work.",
    "footer": "Session 2 / Module 4",
-   "notes": "Hidden until a Researcher report is run on Gadens (suggested topic: regulatory changes due in the next 12 months) and its topic, sources, minutes and findings are in client.md, module-4. Client example slot not filled: Gadens v4 shows an illustrative idea only. Talk track: Show the report, scroll the citations and open one live. The point is that every claim is traceable.",
+   "notes": "Client example slot (client.md, module-4). SAMPLE: the report and its figures are invented for this example, so the slide stays hidden; show it only to demonstrate the slot. Talk track: Show the report, scroll the citations and open one live. The point is that every claim is traceable.",
    "hidden": true
   },
   {
@@ -1511,7 +1541,7 @@
    "prompt": "Help me write a deep research prompt for idea [X]. Focus on the decision, audience, stakeholder groups, sources, exclusions and final report structure.",
    "takeaway": "Or open {{facts.name.prompt_helper}} and ask it to write the research prompt for you.",
    "footer": "Session 2 / Module 4",
-   "notes": "Gadens variant: \"Help me write a deep research prompt on the following idea: [your research idea]\" in Prompt Coach (research-prompt-coach)."
+   "notes": "Alternative: \"Help me write a deep research prompt on the following idea: [your research idea]\" in Prompt Coach (research-prompt-coach)."
   },
   {
    "layout": "walkthrough",
@@ -1524,24 +1554,36 @@
    "footer": "Session 2 / Module 4"
   },
   {
-   "layout": "walkthrough",
+   "layout": "compare",
    "eyebrow": "Deep research / Step 3 / 2 of 3",
    "header": "Run it",
-   "step": 2,
-   "instruction": "Choose the model, then paste your prompt",
-   "screenshot": "copilot/deep-research/step-2",
-   "note": "{{facts.name.research_models}}. Auto is the default.",
+   "left": {
+    "label": "Step 2",
+    "title": "Do this",
+    "body": "Choose the model, then paste your prompt"
+   },
+   "right": {
+    "label": "Then",
+    "title": "You should see",
+    "body": "{{facts.name.research_models}}. Auto is the default."
+   },
    "footer": "Session 2 / Module 4",
-   "notes": "Roles as Gadens v4 describes them: Auto, GPT drafts and Claude refines; GPT, fast multi-step reasoning; Claude, strong at synthesis and long reports; Model Council, models compare answers. These are the deck's words, not Microsoft's. Admins can switch Claude models off."
+   "notes": "Confirm on screen which models the tenant offers. Admins can switch Claude models off."
   },
   {
-   "layout": "walkthrough",
+   "layout": "compare",
    "eyebrow": "Deep research / Step 3 / 3 of 3",
    "header": "Run it",
-   "step": 3,
-   "instruction": "Read the research plan, edit it, then start",
-   "screenshot": "copilot/deep-research/step-3",
-   "note": "It normally takes 5 to 10 minutes. Move on while it runs.",
+   "left": {
+    "label": "Step 3",
+    "title": "Do this",
+    "body": "Read the research plan, edit it, then start"
+   },
+   "right": {
+    "label": "Then",
+    "title": "You should see",
+    "body": "It normally takes 5 to 10 minutes. Move on while it runs."
+   },
    "footer": "Session 2 / Module 4",
    "notes": "Talk track: Changing the plan now is cheaper than rerunning the report."
   },
@@ -1585,13 +1627,13 @@
     ]
    ],
    "footer": "Session 2 / Module 4",
-   "notes": "Prompts research-to-word, research-to-powerpoint, research-to-excel (Copilot platform note). Then finish editing with Copilot in each app. Deck outline: executive summary; what is changing and when; impact on clients and the firm; recommended actions; sources and citations."
+   "notes": "Prompts research-to-word, research-to-powerpoint, research-to-excel (Copilot platform note). Then finish editing with Copilot in each app. Deck outline: executive summary; what is changing and when; impact on clients and the practice; recommended actions; sources and citations."
   },
   {
-   "layout": "content",
+   "layout": "progress",
    "eyebrow": "Module 4 / Key learnings",
-   "header": "What you can do now",
-   "cards": [
+   "header": "Well done. Next up: Agents, built-in and your own",
+   "learnings": [
     {
      "title": "Start from the decision",
      "body": "Research ideas tied to a decision you face."
@@ -1605,8 +1647,8 @@
      "body": "Check 3 citations, then finish it in the apps."
     }
    ],
-   "takeaway": "Next: keep each workstream in one place.",
-   "footer": "Session 2 / Module 4"
+   "footer": "Session 2 / Module 4",
+   "notes": "Say: Next: keep each workstream in one place."
   },
   {
    "layout": "section",
@@ -1614,7 +1656,7 @@
    "headline": "Saved workspaces",
    "sub": "When did I have that chat about that important thing?",
    "footer": "Session 2 / Module 5",
-   "notes": "Module 5 is hidden for Gadens: v4 does not teach saved workspaces. Show it only if the client asks. In Copilot a saved workspace is {{facts.name.saved_workspace}}, renamed from Notebooks. Gadens v4 still says Notebook. Talk track: Ask the room who has lost a good chat in a long list.",
+   "notes": "Module 5 is hidden for Sample Co (SAMPLE): the 2 sessions leave no time for it. Show it only if the client asks. In Copilot a saved workspace is {{facts.name.saved_workspace}}, renamed from Notebooks. Older screens still say Notebook. Talk track: Ask the room who has lost a good chat in a long list.",
    "hidden": true
   },
   {
@@ -1660,29 +1702,30 @@
    "takeaway": "The commonest mistake: pasting background into the instructions.",
    "footer": "Session 2 / Module 5",
    "notes": "A chat started outside the workspace doesn't get its instructions. Talk track: Instructions say how to behave, files say what is true.",
-   "hidden": true
+   "hidden": true,
+   "style": "bands"
   },
   {
    "layout": "content",
    "eyebrow": "Saved workspaces",
-   "header": "Workspaces at Gadens",
+   "header": "Workspaces at Sample Co",
    "cards": [
     {
-     "title": "Client updates",
-     "body": "Past updates, the house style guide and the update template."
+     "title": "Tax time 2027",
+     "body": "Last year's client checklist, the ATO key dates list and the fee schedule."
     },
     {
-     "title": "Monthly partner meeting",
-     "body": "The last 3 packs, the agenda template and the open decisions list."
+     "title": "Monthly partners meeting",
+     "body": "The last 3 agendas, the WIP summary and the actions list."
     },
     {
-     "title": "Staff induction",
-     "body": "The onboarding procedure, the induction deck and the policy index."
+     "title": "CPD log",
+     "body": "Your CPD plan, course certificates and the hours record."
     }
    ],
    "takeaway": "Each with instructions, existing material and the related chats.",
    "footer": "Session 2 / Module 5",
-   "notes": "Client example slot (client.md, module-5), written by AIRE for this example: Gadens v4 does not teach saved workspaces.",
+   "notes": "Client example slot (client.md, module-5). SAMPLE: written by AIRE for this example.",
    "hidden": true
   },
   {
@@ -1693,7 +1736,7 @@
     "Level",
     "Name",
     "Fits when",
-    "Gadens example"
+    "Sample Co example"
    ],
    "widths": [
     1,
@@ -1706,23 +1749,23 @@
      "1",
      "Hub",
      "3 or more chats on the same subject. No instructions, maybe one file",
-     "Policy and procedure questions"
+     "ATO rulings Q&A"
     ],
     [
      "2",
      "Workspace",
      "You keep re-explaining context or correcting the same style",
-     "Client updates in the Gadens voice"
+     "SMSF annual audits"
     ],
     [
      "3",
      "System",
      "The same sequence across the same apps every time",
-     "Weekly matter task check"
+     "Monday BAS lodgement check"
     ]
    ],
    "footer": "Session 2 / Module 5",
-   "notes": "Level 2 tells it what to know. Level 3 tells it what to do, in order. Weekly matter task check: the matter task tracker, then an email to each owner. Talk track: Most people should start at Level 1 or 2.",
+   "notes": "Level 2 tells it what to know. Level 3 tells it what to do, in order. Monday BAS lodgement check: the lodgement tracker, then an email to each client manager. SAMPLE. Talk track: Most people should start at Level 1 or 2.",
    "hidden": true
   },
   {
@@ -1756,28 +1799,40 @@
    "screenshot": "copilot/saved-workspace/step-1",
    "note": "Older screens call it Notebooks.",
    "footer": "Session 2 / Module 5",
-   "notes": "No path fact for Workspaces yet. Gadens v4 opens Notebooks from the 9 dots in the app bar. Confirm on screen.",
+   "notes": "No path fact for Workspaces yet. Older screens open Notebooks from the 9 dots in the app bar. Confirm on screen.",
    "hidden": true
   },
   {
-   "layout": "walkthrough",
+   "layout": "compare",
    "eyebrow": "Saved workspace / Step 2 of 3",
    "header": "Create your workspace",
-   "step": 2,
-   "instruction": "Name it and paste the instructions",
-   "screenshot": "copilot/saved-workspace/step-2",
-   "note": "Put an owner and a review date in the description.",
+   "left": {
+    "label": "Step 2",
+    "title": "Do this",
+    "body": "Name it and paste the instructions"
+   },
+   "right": {
+    "label": "Then",
+    "title": "You should see",
+    "body": "Put an owner and a review date in the description."
+   },
    "footer": "Session 2 / Module 5",
    "hidden": true
   },
   {
-   "layout": "walkthrough",
+   "layout": "compare",
    "eyebrow": "Saved workspace / Step 3 of 3",
    "header": "Create your workspace",
-   "step": 3,
-   "instruction": "Add 2 to 4 files you really reference",
-   "screenshot": "copilot/saved-workspace/step-3",
-   "note": "Then run the test prompt from Step 2.",
+   "left": {
+    "label": "Step 3",
+    "title": "Do this",
+    "body": "Add 2 to 4 files you really reference"
+   },
+   "right": {
+    "label": "Then",
+    "title": "You should see",
+    "body": "Then run the test prompt from Step 2."
+   },
    "footer": "Session 2 / Module 5",
    "hidden": true
   },
@@ -1841,13 +1896,14 @@
    ],
    "takeaway": "Authoring: short, behavioural, by interview. Do not dump.",
    "footer": "Session 2 / Module 5",
-   "hidden": true
+   "hidden": true,
+   "style": "grid"
   },
   {
-   "layout": "content",
+   "layout": "progress",
    "eyebrow": "Module 5 / Key learnings",
-   "header": "What you can do now",
-   "cards": [
+   "header": "Well done. Next up: Agents, built-in and your own",
+   "learnings": [
     {
      "title": "A knowledge base",
      "body": "Instructions and files give every chat the same context."
@@ -1861,9 +1917,9 @@
      "body": "Start with one at the right level."
     }
    ],
-   "takeaway": "Next: teach Copilot to do a task your way, every time.",
    "footer": "Session 2 / Module 5",
-   "hidden": true
+   "hidden": true,
+   "notes": "Say: Next: teach Copilot to do a task your way, every time."
   },
   {
    "layout": "section",
@@ -1899,13 +1955,19 @@
    "notes": "Talk track: An agent is not magic. It is only as good as the data and access you give it."
   },
   {
-   "layout": "walkthrough",
+   "layout": "compare",
    "eyebrow": "Agents",
    "header": "Find your agents",
-   "step": 1,
-   "instruction": "Open {{facts.path.agents}}",
-   "screenshot": "copilot/agents/step-1",
-   "note": "Researcher, Analyst, Prompt Coach and Plan My Day are ready to use.",
+   "left": {
+    "label": "Step 1",
+    "title": "Do this",
+    "body": "Open {{facts.path.agents}}"
+   },
+   "right": {
+    "label": "Then",
+    "title": "You should see",
+    "body": "Researcher, Analyst, Prompt Coach and Plan My Day are ready to use."
+   },
    "footer": "Session 2 / Module 6",
    "notes": "More prebuilt agents: {{facts.name.agent_store}}. Admins control which agents appear."
   },
@@ -1937,50 +1999,50 @@
   {
    "layout": "content",
    "eyebrow": "Agents",
-   "header": "Custom built for Gadens",
+   "header": "Custom built for Sample Co",
    "cards": [
     {
-     "title": "Precedent Finder",
-     "body": "Finds the right template in the firm's precedent library."
+     "title": "Deadline Watcher",
+     "body": "Lists BAS and return due dates in the next 14 days from the lodgement tracker."
     },
     {
-     "title": "Gadens Policy Guide",
-     "body": "Answers staff questions from Gadens policies and procedures."
+     "title": "Client Query Drafter",
+     "body": "Drafts replies to common client questions in the Sample Co voice."
     },
     {
-     "title": "Matter Intake Assistant",
-     "body": "Checks a new matter has what it needs to open."
+     "title": "Fee Variance Spotter",
+     "body": "Compares a draft engagement letter with the fee schedule and flags mismatches."
     },
     {
-     "title": "Client Update Drafter",
-     "body": "Drafts client updates in the Gadens voice and format."
+     "title": "CPD Tracker",
+     "body": "Logs CPD hours from course certificates and flags any shortfall."
     }
    ],
-   "takeaway": "Grounded in the firm's own knowledge.",
+   "takeaway": "Grounded in the practice's own knowledge.",
    "footer": "Session 2 / Module 6",
-   "notes": "Client example slot, 4 personal agent ideas (client.md, module-6, Gadens v4 slide 60). In and out, for 2 of them: Precedent Finder, in the matter type and what the document must do, out the right template from the precedent library with its link. Matter Intake Assistant, in the new matter form and engagement details, out what is missing before the matter can open."
+   "notes": "Client example slot, 4 personal agent ideas (client.md, module-6). SAMPLE: ideas written by AIRE for this example. In and out, for 2 of them: Deadline Watcher, in the lodgement tracker, out the due dates in the next 14 days with client and manager. Fee Variance Spotter, in a draft engagement letter and the fee schedule, out a table of mismatches."
   },
   {
    "layout": "content",
    "eyebrow": "Agents",
-   "header": "Let's see one in action: Client Update Drafter",
+   "header": "Let's see one in action: BAS Reminder Drafter",
    "cards": [
     {
      "title": "What it does",
-     "body": "Drafts client updates in the Gadens voice and format."
+     "body": "Drafts the quarterly BAS reminder email from the client list in Excel, in the Sample Co voice."
     },
     {
      "title": "What it knows",
-     "body": "The firm's own knowledge: past updates and the house format."
+     "body": "The practice's own knowledge: past reminder emails, the house style and the BAS due dates."
     },
     {
      "title": "Who checks",
-     "body": "It drafts. A lawyer checks facts, dates and advice before anything goes out."
+     "body": "It drafts. A client manager checks names, dates and amounts before anything goes out."
     }
    ],
-   "takeaway": "Live demo on a sanitised draft.",
+   "takeaway": "Live demo on a fictional client list.",
    "footer": "Session 2 / Module 6",
-   "notes": "Client example slot, live demo (client.md, module-6, Gadens v4 slide 60). Confirm the agent is available in the training tenant before the session."
+   "notes": "Client example slot, live demo (client.md, module-6). SAMPLE. Build the agent in the training tenant before the session."
   },
   {
    "layout": "steps",
@@ -2014,7 +2076,7 @@
    ],
    "takeaway": "The easiest first agent: your email, chats and calendar, ready when you start work.",
    "footer": "Session 2 / Module 6",
-   "notes": "Schedule: {{facts.path.scheduled_tasks}}. Find and edit it: {{facts.path.scheduled_tasks.manage}}. Gadens v4 still teaches the 3 dots at the top right of a new chat; confirm on screen."
+   "notes": "Schedule: {{facts.path.scheduled_tasks}}. Find and edit it: {{facts.path.scheduled_tasks.manage}}. Older guides teach the 3 dots at the top right of a new chat; confirm on screen."
   },
   {
    "layout": "prompt",
@@ -2097,7 +2159,7 @@
     },
     {
      "title": "No access to data",
-     "body": "A connector. At Gadens: Outlook, Teams, SharePoint, the precedent library and firm policies."
+     "body": "A connector. At Sample Co: Outlook, Teams, OneDrive and SharePoint now; the practice system and ledger later."
     },
     {
      "title": "Many steps, done for you",
@@ -2106,16 +2168,16 @@
    ],
    "takeaway": "Workspaces say what to know. Agents say how to do it.",
    "footer": "Session 2 / Module 6",
-   "notes": "Client example slot, access layer (client.md, module-6). A place vs a process: a workspace is where you work, an agent is how it gets done."
+   "notes": "Client example slot, access layer (client.md, module-6). SAMPLE. A place vs a process: a workspace is where you work, an agent is how it gets done."
   },
   {
    "layout": "steps",
    "eyebrow": "Agents",
-   "header": "How agents improve a partner meeting",
+   "header": "How agents improve a client planning meeting",
    "steps": [
     {
      "title": "Research",
-     "body": "Researcher briefs you on the client or industry."
+     "body": "Researcher briefs you on the client's industry and recent ATO changes."
     },
     {
      "title": "Plan",
@@ -2123,16 +2185,16 @@
     },
     {
      "title": "Discuss",
-     "body": "Copilot in PowerPoint summarises the partner deck."
+     "body": "Copilot in PowerPoint summarises the year-end planning deck."
     },
     {
      "title": "Follow up",
-     "body": "Copilot in Word turns the notes into an action table."
+     "body": "Copilot in Outlook drafts the follow-up email with the actions."
     }
    ],
    "takeaway": "Small tools, each doing one job, chained across the work.",
    "footer": "Session 2 / Module 6",
-   "notes": "Replaces the template's slash-command meeting example, which is Claude skill syntax: / in Copilot opens references."
+   "notes": "Client example slot, meeting chain (client.md, module-6). SAMPLE: a year-end client planning meeting. Replaces the template's slash-command meeting example, which is Claude skill syntax: / in Copilot opens references."
   },
   {
    "layout": "content",
@@ -2196,23 +2258,35 @@
    "footer": "Session 2 / Module 6"
   },
   {
-   "layout": "walkthrough",
+   "layout": "compare",
    "eyebrow": "Build an agent / Step 2 of 3",
    "header": "Create your agent",
-   "step": 2,
-   "instruction": "Build with Copilot: describe it and answer its questions",
-   "screenshot": "copilot/skills/step-2",
-   "note": "Review the drafted name, description and instructions, then test and create.",
+   "left": {
+    "label": "Step 2",
+    "title": "Do this",
+    "body": "Build with Copilot: describe it and answer its questions"
+   },
+   "right": {
+    "label": "Then",
+    "title": "You should see",
+    "body": "Review the drafted name, description and instructions, then test and create."
+   },
    "footer": "Session 2 / Module 6"
   },
   {
-   "layout": "walkthrough",
+   "layout": "compare",
    "eyebrow": "Build an agent / Step 3 of 3",
    "header": "Create your agent",
-   "step": 3,
-   "instruction": "Or configure it: instructions, knowledge, starter prompts",
-   "screenshot": "copilot/skills/step-3",
-   "note": "Use approved sources only. Availability depends on licence and admin settings.",
+   "left": {
+    "label": "Step 3",
+    "title": "Do this",
+    "body": "Or configure it: instructions, knowledge, starter prompts"
+   },
+   "right": {
+    "label": "Then",
+    "title": "You should see",
+    "body": "Use approved sources only. Availability depends on licence and admin settings."
+   },
    "footer": "Session 2 / Module 6",
    "notes": "Talk track: If it does not show up when you need it, the description is usually the problem. Say what it does and when."
   },
@@ -2237,7 +2311,7 @@
    "prompt": "Help me turn a prompt I reuse into a reusable instruction set ({{facts.name.reusable_instructions.one}} in {{facts.name.platform}}). Use any built-in tool for creating one if it's available to you.\nHere is my prompt:\n[paste your prompt here]\nInterview me first. Ask up to 4 questions, one at a time, multiple choice where you can, and wait for each answer. Don't ask for anything my prompt already tells you.\n[... The full prompt is in your workbook.]",
    "takeaway": "Try it on the Source Check Mode prompt you saved in Session 1.",
    "footer": "Session 2 / Module 6",
-   "notes": "The full prompt has a client review label line: for Gadens, \"AI generated. Not yet checked by a lawyer.\"",
+   "notes": "The full prompt has a client review label line: for Sample Co, \"AI generated. Not yet checked by a client manager.\"",
    "full_prompt": "Help me turn a prompt I reuse into a reusable instruction set ({{facts.name.reusable_instructions.one}} in {{facts.name.platform}}). Use any built-in tool for creating one if it's available to you.\nHere is my prompt:\n[paste your prompt here]\nInterview me first. Ask up to 4 questions, one at a time, multiple choice where you can, and wait for each answer. Don't ask for anything my prompt already tells you. Find out:\n- when I'd use this, and what I'd usually type to start it\n- what I'll give you each time\n- the exact shape of what you give back\n- anything you must never do\nThen build it:\n- a short name\n- a description under 200 characters that says what it does and when to use it\n- step-by-step instructions, with one short example of a good result\n- if it works from a source, this checking line word for word: \"Use only the material I give you. After each point, quote the exact phrase that supports it. Where the source is silent, write [NOT STATED]. Do not add figures, dates or names I have not supplied.\"\n- this line at the end of every result: \"[CLIENT REVIEW LABEL, e.g. AI generated. Not yet checked.]\"\nDon't put any client names, holdings, personal information or [CLIENT RESTRICTED MATERIAL] in it.\nPackage it as a file I can save."
   },
   {
@@ -2246,20 +2320,20 @@
    "header": "Workspace or agent? 3 quick calls",
    "cards": [
     {
-     "title": "Polishing every client update",
+     "title": "Drafting BAS reminders for each client",
      "body": "An agent: the same method on changing inputs."
     },
     {
-     "title": "The monthly partner meeting",
+     "title": "Everything on one client's SMSF audit",
      "body": "A workspace: one piece of work, the same reference material in every chat."
     },
     {
-     "title": "Checking drafts against the source",
+     "title": "Checking advice against the ruling",
      "body": "An agent, or Source Check Mode: a check you run on many drafts."
     }
    ],
    "footer": "Session 2 / Module 6",
-   "notes": "Poll: read each task, then reveal. Client example slot (client.md, module-6)."
+   "notes": "Poll: read each task, then reveal. Client example slot (client.md, module-6). SAMPLE."
   },
   {
    "layout": "timer",
@@ -2272,7 +2346,7 @@
     "Check the same structure comes back, then fix one thing"
    ],
    "footer": "Session 2 / Module 6 / 8 min",
-   "notes": "Test inputs with a known answer (client.md, module-6, still to make): the sample matter status report with 3 planted wrong dates; a fictional draft client update with one wrong date and one added line of legal advice. If it didn't pick it up, name it once, then rewrite the description."
+   "notes": "Test inputs with a known answer (client.md, module-6, SAMPLE, still to make): the sample engagement letter with 4 planted fee errors; a public ATO media release with a known lodgement date. If it didn't pick it up, name it once, then rewrite the description."
   },
   {
    "layout": "prompt",
@@ -2311,10 +2385,10 @@
    "footer": "Session 2 / Module 6"
   },
   {
-   "layout": "content",
+   "layout": "progress",
    "eyebrow": "Module 6 / Key learnings",
-   "header": "What you can do now",
-   "cards": [
+   "header": "Well done on finishing this module",
+   "learnings": [
     {
      "title": "One job each",
      "body": "Know the process first, then build the agent."
@@ -2332,8 +2406,8 @@
      "body": "Prompt Coach builds it, Plan My Day runs it, a schedule repeats it."
     }
    ],
-   "takeaway": "Trust by design, agent design and a build hackathon come in the 201.",
-   "footer": "Session 2 / Module 6"
+   "footer": "Session 2 / Module 6",
+   "notes": "Say: Trust by design, agent design and a build hackathon come in the 201."
   },
   {
    "layout": "section",
@@ -2542,7 +2616,7 @@
    ],
    "takeaway": "Thank you. Questions: [Trainer email]",
    "footer": "Session 2 / Wrap-up",
-   "notes": "Contact line from Gadens v4 slide 94. Add the review link when AIRE sets one (review_link in the template)."
+   "notes": "Contact line: the trainer's email. SAMPLE trainers, so it stays as [Trainer email]. Add the review link when AIRE sets one (review_link in the template)."
   }
  ]
 }

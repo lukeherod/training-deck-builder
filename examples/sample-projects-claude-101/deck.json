@@ -1,13 +1,13 @@
 {
- "source": "sources/_template/101.md (updated 19/11/2026), Claude platform notes only. Facts from sources/claude/facts.md. Client examples from examples/blackash-claude-101/client.md.",
+ "source": "sources/_template/101.md (updated 19/11/2026), Claude platform notes only. Facts from sources/claude/facts.md. Client examples from examples/sample-projects-claude-101/client.md. SAMPLE: Sample Projects Group is fictional.",
  "facts": "../../sources/claude/facts.md",
  "slides": [
   {
    "layout": "title",
-   "headline": "AI Upskilling for Blackash",
+   "headline": "AI Upskilling for Sample Projects Group (fictional)",
    "sub": "Claude AI 101 Foundations",
-   "meta": "11/11/2026 / NSW bushfire planning / 4 hours",
-   "notes": "4 hours, or 3 sessions. No approved Blackash logo file yet, so client_logo is empty."
+   "meta": "SAMPLE / 15/01/2027 / Engineering and construction / 4 hours",
+   "notes": "SAMPLE deck for a fictional client. 4 hours, or 3 sessions. No client logo: the client is fictional."
   },
   {
    "layout": "content",
@@ -20,7 +20,7 @@
     },
     {
      "title": "Your platform",
-     "body": "We train your team on the platform you chose. For Blackash, that is Claude."
+     "body": "We train your team on the platform you chose. For Sample Projects Group, that is Claude."
     },
     {
      "title": "Your trainers",
@@ -71,7 +71,8 @@
     }
    ],
    "takeaway": "Together they drive ready, fire, aim. Everyone feels behind, including the people ahead.",
-   "footer": "Introduction"
+   "footer": "Introduction",
+   "style": "bands"
   },
   {
    "layout": "stat",
@@ -99,7 +100,8 @@
    "takeaway": "If you feel behind, you are in the majority. Today moves you past the 50%.",
    "source": "AIRE, observations across our client sessions, 2026",
    "footer": "Introduction",
-   "notes": "Talk track: If you feel behind, you are in the majority. Most teams we meet sit in the 50% using a personal account as a search engine, and today moves you past that."
+   "notes": "Talk track: If you feel behind, you are in the majority. Most teams we meet sit in the 50% using a personal account as a search engine, and today moves you past that.",
+   "chart": "bars"
   },
   {
    "layout": "content",
@@ -120,7 +122,7 @@
   {
    "layout": "content",
    "eyebrow": "Introduction",
-   "header": "Is Claude safe for Blackash's work?",
+   "header": "Is Claude safe for Sample Projects Group's work?",
    "cards": [
     {
      "title": "Not used for training",
@@ -135,13 +137,13 @@
      "body": "In {{facts.data.security.storage}}, certified to {{facts.data.security.certifications}}."
     },
     {
-     "title": "The real risks at Blackash",
-     "body": "Work on a personal account, and client contracts with data residency clauses."
+     "title": "The real risks at Sample Projects Group",
+     "body": "Contracts that keep project data in Australia, and old or superseded drawings surfaced by search."
     }
    ],
    "takeaway": "Sources: Anthropic Privacy Center and Claude Help Centre, checked 10/11/2026.",
    "footer": "Introduction",
-   "notes": "Talk track: The business account is the safe one. The risk is the personal account on your phone, so keep work inside the work account. Work under a contract with a data residency clause stays out of Claude, as Claude stores data in the US."
+   "notes": "Talk track: The business account is the safe one. The risk is the personal account on your phone, so keep work inside the work account. Work under a contract with a data residency clause stays out of Claude, as Claude stores data in the US. Client example slot (SAMPLE): the 2 risks come from the fictional Sample Projects Group."
   },
   {
    "layout": "table",
@@ -192,24 +194,12 @@
    "footer": "Introduction"
   },
   {
-   "layout": "content",
-   "eyebrow": "Introduction",
-   "header": "A reminder before we start",
-   "cards": [
-    {
-     "title": "Be open",
-     "body": "This is a new digital skill set. Be open to challenges."
-    },
-    {
-     "title": "Be patient",
-     "body": "We all learn at different paces."
-    },
-    {
-     "title": "Be ambitious",
-     "body": "Bring real work and try it on that."
-    }
-   ],
-   "footer": "Introduction"
+   "layout": "statement",
+   "eyebrow": "A reminder before we start",
+   "statement": "Be open. Be patient. Be ambitious.",
+   "sub": "This is a new digital skill set, and we all learn at different paces.",
+   "footer": "Introduction",
+   "notes": "On the slide before: Be open: This is a new digital skill set. Be open to challenges.; Be patient: We all learn at different paces.; Be ambitious: Bring real work and try it on that."
   },
   {
    "layout": "content",
@@ -234,7 +224,8 @@
     }
    ],
    "takeaway": "Open a few Claude tabs: separate tabs, separate tasks.",
-   "footer": "Introduction"
+   "footer": "Introduction",
+   "style": "grid"
   },
   {
    "layout": "content",
@@ -260,6 +251,12 @@
    "headline": "Personalising Claude",
    "sub": "Claude works better when it knows who you are and how you work.",
    "footer": "Module 1 / Personalising Claude"
+  },
+  {
+   "layout": "question",
+   "question": "Who has personalised the settings in their AI tools?",
+   "footer": "Module 1 / Personalising Claude",
+   "notes": "Hands up. Ask 1 or 2 people what they changed and whether it helped, then move on."
   },
   {
    "layout": "content",
@@ -356,24 +353,36 @@
    "footer": "Module 1 / Personalising Claude"
   },
   {
-   "layout": "walkthrough",
+   "layout": "compare",
    "eyebrow": "Custom instructions / Step 2 of 3",
    "header": "Save your instructions",
-   "step": 2,
-   "instruction": "Go to {{facts.path.custom_instructions}}",
-   "screenshot": "claude/custom-instructions/step-1",
-   "note": "The instructions box, empty or with your earlier instructions.",
+   "left": {
+    "label": "Step 2",
+    "title": "Do this",
+    "body": "Go to {{facts.path.custom_instructions}}"
+   },
+   "right": {
+    "label": "Then",
+    "title": "You should see",
+    "body": "The instructions box, empty or with your earlier instructions."
+   },
    "footer": "Module 1 / Personalising Claude",
    "notes": "Older layout: {{facts.path.custom_instructions.alt}}."
   },
   {
-   "layout": "walkthrough",
+   "layout": "compare",
    "eyebrow": "Custom instructions / Step 3 of 3",
    "header": "Save your instructions",
-   "step": 3,
-   "instruction": "Paste your instructions and save",
-   "screenshot": "claude/custom-instructions/step-2",
-   "note": "Your instructions now apply to every new chat.",
+   "left": {
+    "label": "Step 3",
+    "title": "Do this",
+    "body": "Paste your instructions and save"
+   },
+   "right": {
+    "label": "Then",
+    "title": "You should see",
+    "body": "Your instructions now apply to every new chat."
+   },
    "footer": "Module 1 / Personalising Claude"
   },
   {
@@ -421,61 +430,91 @@
    "notes": "Talk track: Check your memory once a month and delete anything out of date."
   },
   {
-   "layout": "walkthrough",
+   "layout": "compare",
    "eyebrow": "Memory",
    "header": "Check your memory",
-   "step": 1,
-   "instruction": "Open {{facts.path.memory}}",
-   "screenshot": "claude/memory/step-1",
-   "note": "What Claude has saved. Delete anything out of date.",
+   "left": {
+    "label": "Step 1",
+    "title": "Do this",
+    "body": "Open {{facts.path.memory}}"
+   },
+   "right": {
+    "label": "Then",
+    "title": "You should see",
+    "body": "What Claude has saved. Delete anything out of date."
+   },
    "footer": "Module 1 / Personalising Claude"
   },
   {
-   "layout": "walkthrough",
+   "layout": "compare",
    "eyebrow": "SharePoint into Claude / Step 1 of 4",
    "header": "Add your SharePoint files to Claude",
-   "step": 1,
-   "instruction": "Turn on the connector: {{facts.path.m365_connector}}",
-   "screenshot": "claude/m365-connector/step-1",
-   "note": "Microsoft 365 shows as connected.",
+   "left": {
+    "label": "Step 1",
+    "title": "Do this",
+    "body": "Turn on the connector: {{facts.path.m365_connector}}"
+   },
+   "right": {
+    "label": "Then",
+    "title": "You should see",
+    "body": "Microsoft 365 shows as connected."
+   },
    "footer": "Module 1 / 5 min",
-   "notes": "Claude platform note (Asics). Blackash has the Microsoft 365 connector on now: Outlook, SharePoint, OneDrive and Teams."
+   "notes": "Claude platform note. Sample Projects Group (SAMPLE) has the Microsoft 365 connector on now: Outlook, SharePoint, OneDrive and Teams."
   },
   {
-   "layout": "walkthrough",
+   "layout": "compare",
    "eyebrow": "SharePoint into Claude / Step 2 of 4",
    "header": "Add your SharePoint files to Claude",
-   "step": 2,
-   "instruction": "Log in to OneDrive",
-   "screenshot": "claude/sharepoint-shortcut/step-2",
-   "note": "Your OneDrive files, in the browser.",
+   "left": {
+    "label": "Step 2",
+    "title": "Do this",
+    "body": "Log in to OneDrive"
+   },
+   "right": {
+    "label": "Then",
+    "title": "You should see",
+    "body": "Your OneDrive files, in the browser."
+   },
    "footer": "Module 1 / 5 min"
   },
   {
-   "layout": "walkthrough",
+   "layout": "compare",
    "eyebrow": "SharePoint into Claude / Step 3 of 4",
    "header": "Add your SharePoint files to Claude",
-   "step": 3,
-   "instruction": "Add the SharePoint site you use most as a shortcut",
-   "screenshot": "claude/sharepoint-shortcut/step-3",
-   "note": "In the site's documents, select Add shortcut to OneDrive.",
+   "left": {
+    "label": "Step 3",
+    "title": "Do this",
+    "body": "Add the SharePoint site you use most as a shortcut"
+   },
+   "right": {
+    "label": "Then",
+    "title": "You should see",
+    "body": "In the site's documents, select Add shortcut to OneDrive."
+   },
    "footer": "Module 1 / 5 min"
   },
   {
-   "layout": "walkthrough",
+   "layout": "compare",
    "eyebrow": "SharePoint into Claude / Step 4 of 4",
    "header": "Add your SharePoint files to Claude",
-   "step": 4,
-   "instruction": "Connect the shortcut folder in {{facts.name.hand_off}}",
-   "screenshot": "claude/sharepoint-shortcut/step-4",
-   "note": "{{facts.name.hand_off}} desktop users: Claude reads and saves files there, and asks before it touches anything.",
+   "left": {
+    "label": "Step 4",
+    "title": "Do this",
+    "body": "Connect the shortcut folder in {{facts.name.hand_off}}"
+   },
+   "right": {
+    "label": "Then",
+    "title": "You should see",
+    "body": "{{facts.name.hand_off}} desktop users: Claude reads and saves files there, and asks before it touches anything."
+   },
    "footer": "Module 1 / 5 min"
   },
   {
-   "layout": "content",
+   "layout": "progress",
    "eyebrow": "Module 1 / Key learnings",
-   "header": "What you can do now",
-   "cards": [
+   "header": "Well done. Next up: Platform tour",
+   "learnings": [
     {
      "title": "Reflective modelling",
      "body": "Ask the tool to ask you questions before it writes."
@@ -489,8 +528,8 @@
      "body": "They do different jobs. Instructions are the rules."
     }
    ],
-   "takeaway": "You are here: module 1 of 6. Next, a tour of every control you need.",
-   "footer": "Module 1 / Personalising Claude"
+   "footer": "Module 1 / Personalising Claude",
+   "notes": "Say: You are here: module 1 of 6. Next, a tour of every control you need."
   },
   {
    "layout": "section",
@@ -554,7 +593,7 @@
    ],
    "takeaway": "Effort is how much work Claude will do. The model is its fixed capability.",
    "footer": "Module 2 / Platform tour",
-   "notes": "Claude platform note (Asics).",
+   "notes": "Claude platform note.",
    "tone": "cream"
   },
   {
@@ -650,7 +689,7 @@
     ]
    ],
    "footer": "Module 2 / Platform tour",
-   "notes": "Claude platform note, from sources/claude/101.md (Asics workbook table).",
+   "notes": "Claude platform note, from sources/claude/101.md.",
    "tone": "cream"
   },
   {
@@ -663,17 +702,17 @@
      "body": "{{facts.connectors.visibility}}"
     },
     {
-     "title": "On now at Blackash",
+     "title": "On now at Sample Projects Group",
      "body": "Microsoft 365: Outlook, SharePoint, OneDrive and Teams."
     },
     {
      "title": "Later",
-     "body": "WorkflowMax. There is no connector yet."
+     "body": "The project-management, document-control and safety-reporting systems. There is no connector yet."
     }
    ],
    "takeaway": "{{facts.name.connected_apps}} read your email, calendar and files, so you stop copying and pasting.",
    "footer": "Module 2 / Platform tour",
-   "notes": "Screenshot: claude/connectors/step-1. Talk track: A connector is not a back door. It sees only what you can already open, so the permissions you have today still apply.",
+   "notes": "Screenshot: claude/connectors/step-1. Talk track: A connector is not a back door. It sees only what you can already open, so the permissions you have today still apply. Client example slot (SAMPLE): connectors on now and later.",
    "tone": "cream"
   },
   {
@@ -708,53 +747,71 @@
      "body": "{{facts.name.in_apps}}."
     },
     {
-     "title": "Word at Blackash",
-     "body": "Tighten a draft bushfire assessment report section."
+     "title": "Word at Sample Projects Group",
+     "body": "Tighten a draft section of a monthly project report."
     },
     {
-     "title": "Excel at Blackash",
-     "body": "Summarise a WorkflowMax job export by status."
+     "title": "Excel at Sample Projects Group",
+     "body": "Summarise a site diary export from the project-management system by project."
     },
     {
-     "title": "Outlook at Blackash",
-     "body": "Summarise and answer a long council RFI thread."
+     "title": "Outlook at Sample Projects Group",
+     "body": "Summarise and answer a long subcontractor email thread."
     }
    ],
    "takeaway": "You stay in the document or the inbox, and it works on what is open in front of you.",
    "footer": "Module 2 / Platform tour",
-   "notes": "Use an approved file or a sanitised copy.",
+   "notes": "Use an approved file or a sanitised copy. Client example slot (SAMPLE): all 3 files are fictional.",
    "tone": "cream"
   },
   {
-   "layout": "walkthrough",
+   "layout": "compare",
    "eyebrow": "Inside your apps / Step 1 of 3",
    "header": "Claude inside your apps",
-   "step": 1,
-   "instruction": "In Word, open Claude from the Home ribbon",
-   "screenshot": "claude/in-apps/step-1",
-   "note": "The Claude sidebar opens next to your document.",
+   "left": {
+    "label": "Step 1",
+    "title": "Do this",
+    "body": "In Word, open Claude from the Home ribbon"
+   },
+   "right": {
+    "label": "Then",
+    "title": "You should see",
+    "body": "The Claude sidebar opens next to your document."
+   },
    "footer": "Module 2 / Platform tour",
    "tone": "cream"
   },
   {
-   "layout": "walkthrough",
+   "layout": "compare",
    "eyebrow": "Inside your apps / Step 2 of 3",
    "header": "Claude inside your apps",
-   "step": 2,
-   "instruction": "In Excel, ask Claude to summarise the open export",
-   "screenshot": "claude/in-apps/step-2",
-   "note": "A summary table, built from the sheet in front of you.",
+   "left": {
+    "label": "Step 2",
+    "title": "Do this",
+    "body": "In Excel, ask Claude to summarise the open export"
+   },
+   "right": {
+    "label": "Then",
+    "title": "You should see",
+    "body": "A summary table, built from the sheet in front of you."
+   },
    "footer": "Module 2 / Platform tour",
    "tone": "cream"
   },
   {
-   "layout": "walkthrough",
+   "layout": "compare",
    "eyebrow": "Inside your apps / Step 3 of 3",
    "header": "Claude inside your apps",
-   "step": 3,
-   "instruction": "In Outlook, open Claude on a long thread",
-   "screenshot": "claude/in-apps/step-3",
-   "note": "A summary and a draft reply. Nothing is sent.",
+   "left": {
+    "label": "Step 3",
+    "title": "Do this",
+    "body": "In Outlook, open Claude on a long thread"
+   },
+   "right": {
+    "label": "Then",
+    "title": "You should see",
+    "body": "A summary and a draft reply. Nothing is sent."
+   },
    "footer": "Module 2 / Platform tour",
    "tone": "cream"
   },
@@ -774,7 +831,7 @@
    "header": "Summarise a long email and draft a reply",
    "label": "Prompt / email-thread-reply",
    "prompt": "Summarise this thread in 5 bullet points: what the client is asking, any figures or dates, and what they need from us. Then draft a reply in my tone that answers each question. If I need to check something before replying, list it at the top. Don't send anything.",
-   "takeaway": "Try it on a long council RFI thread.",
+   "takeaway": "Try it on a long subcontractor email thread.",
    "footer": "Module 2 / 10 min",
    "tone": "cream"
   },
@@ -829,10 +886,10 @@
    "tone": "cream"
   },
   {
-   "layout": "content",
+   "layout": "progress",
    "eyebrow": "Module 2 / Key learnings",
-   "header": "What you can do now",
-   "cards": [
+   "header": "Well done. Next up: The art of prompting",
+   "learnings": [
     {
      "title": "The chat box",
      "body": "Models, effort, files, connectors and skills all start here."
@@ -850,9 +907,9 @@
      "body": "Claude works on the file you have open."
     }
    ],
-   "takeaway": "Next: how to ask for what you actually want.",
    "footer": "Module 2 / Platform tour",
-   "tone": "cream"
+   "tone": "cream",
+   "notes": "Say: Next: how to ask for what you actually want."
   },
   {
    "layout": "section",
@@ -862,23 +919,23 @@
    "footer": "Module 3 / The art of prompting"
   },
   {
-   "layout": "content",
+   "layout": "compare",
    "eyebrow": "The art of prompting",
    "header": "Transactional vs conversational",
-   "cards": [
-    {
-     "title": "Transactional",
-     "body": "\"How can I be more productive with AI?\""
-    },
-    {
-     "title": "Conversational",
-     "body": "A role, the context, a clear request and the output you want."
-    }
-   ],
+   "left": {
+    "label": "Before",
+    "title": "Transactional",
+    "body": "\"How can I be more productive with AI?\""
+   },
+   "right": {
+    "label": "After",
+    "title": "Conversational",
+    "body": "A role, the context, a clear request and the output you want."
+   },
    "takeaway": "This skill is called prompt engineering: the shift to a new dynamic.",
    "footer": "Module 3 / The art of prompting",
-   "notes": "Talk track: We all learned to search with 3 keywords. This tool works better the way you would brief a new colleague: full context up front, fewer rounds to finish.",
-   "tone": "cream"
+   "tone": "cream",
+   "notes": "Talk track: We all learned to search with 3 keywords. This tool works better the way you would brief a new colleague: full context up front, fewer rounds to finish."
   },
   {
    "layout": "content",
@@ -907,21 +964,20 @@
    "tone": "cream"
   },
   {
-   "layout": "content",
+   "layout": "compare",
    "eyebrow": "The art of prompting",
    "header": "Better prompts come in 2 parts",
-   "cards": [
-    {
-     "number": "Part 1",
-     "title": "Use a framework",
-     "body": "RCRO is the base for every prompt."
-    },
-    {
-     "number": "Part 2",
-     "title": "Match the prompt to the job",
-     "body": "Add one line to RCRO: Restrict, Write, Check or Think."
-    }
-   ],
+   "left": {
+    "label": "Part 1",
+    "title": "Use a framework",
+    "body": "RCRO is the base for every prompt."
+   },
+   "right": {
+    "label": "Part 2",
+    "title": "Match the prompt to the job",
+    "body": "Add one line to RCRO: Restrict, Write, Check or Think."
+   },
+   "takeaway": null,
    "footer": "Module 3 / The art of prompting",
    "tone": "cream"
   },
@@ -968,12 +1024,12 @@
   {
    "layout": "prompt",
    "eyebrow": "The art of prompting",
-   "header": "The Blackash example: one line or RCRO",
+   "header": "The Sample Projects Group example: one line or RCRO",
    "label": "Prompt / rcro-client",
-   "prompt": "One line:\nHow can AI save me time this week?\n\nRCRO:\nRole: You are an AI productivity coach for a NSW bushfire planning consultancy.\nContext: I am a [role] at Blackash. We write bushfire assessment reports, council submissions and client emails.\nRequest: Give me 5 ways to save time this week.\nOutput: For each, an example prompt, who it affects and one check.",
+   "prompt": "One line:\nHow can AI save me time this week?\n\nRCRO:\nRole: You are an AI productivity coach for an engineering and construction services firm.\nContext: I am a [role] at Sample Projects Group. We write tender responses, site diary summaries, safety incident reports and monthly project reports.\nRequest: Give me 5 ways to save time this week.\nOutput: For each, an example prompt, who it affects and one check.",
    "takeaway": "Which answer would you rather get?",
    "footer": "Module 3 / The art of prompting",
-   "notes": "Talk track: Read the 2 versions side by side and ask the room which answer they would rather get. The extra 30 seconds of typing is where the quality comes from.",
+   "notes": "Talk track: Read the 2 versions side by side and ask the room which answer they would rather get. The extra 30 seconds of typing is where the quality comes from. Client example slot (SAMPLE): a worked RCRO prompt for the fictional Sample Projects Group.",
    "tone": "cream"
   },
   {
@@ -984,7 +1040,8 @@
    "prompt": "Rate my prompt out of 10 using RCRO, then rewrite it.",
    "takeaway": "Use this after any bad conversation too.",
    "footer": "Module 3 / The art of prompting",
-   "tone": "cream"
+   "tone": "cream",
+   "spotlight": true
   },
   {
    "layout": "prompt",
@@ -994,7 +1051,8 @@
    "prompt": "Based on what you know about me, how could I have improved my original prompt to give me a better outcome?",
    "takeaway": "Run it at the end of the chat that went badly.",
    "footer": "Module 3 / The art of prompting",
-   "tone": "cream"
+   "tone": "cream",
+   "spotlight": true
   },
   {
    "layout": "table",
@@ -1004,7 +1062,7 @@
     "Job",
     "What it does",
     "Line to add",
-    "Use it for at Blackash"
+    "Use it for at Sample Projects Group"
    ],
    "widths": [
     1.2,
@@ -1017,29 +1075,29 @@
      "Restrict",
      "Keep it to your source and nothing else",
      "Only use this report. If it's missing, write NOT STATED.",
-     "Reports, consents, legislation"
+     "Inspection reports, contracts, specifications"
     ],
     [
      "Write",
      "Draft or rewrite in your house voice",
-     "Here are 2 paragraphs from past reports. Match their style.",
-     "Report sections, client emails"
+     "Here are 2 paragraphs from past tenders. Match their style.",
+     "Tender responses, monthly project reports"
     ],
     [
      "Check",
      "Stress-test a draft before it goes out",
-     "Act as a council assessor. Quote every line you'd question.",
-     "Expert evidence, council submissions"
+     "Act as a tender assessor. Quote every line you'd question.",
+     "Tender responses, safety incident reports"
     ],
     [
      "Think",
      "Work through a problem that isn't clear yet",
      "Ask me questions one at a time before you answer.",
-     "New processes, tricky client situations"
+     "New site processes, tricky subcontractor issues"
     ]
    ],
    "footer": "Module 3 / The art of prompting",
-   "notes": "Talk track: Most work fits one of these 4. Restrict when the source is the truth, Write when the voice matters, Check before anything goes out, Think when you don't know the answer yet.",
+   "notes": "Talk track: Most work fits one of these 4. Restrict when the source is the truth, Write when the voice matters, Check before anything goes out, Think when you don't know the answer yet. Client example slot (SAMPLE): wording and uses for the fictional Sample Projects Group.",
    "tone": "cream"
   },
   {
@@ -1061,10 +1119,10 @@
    "eyebrow": "The art of prompting",
    "header": "No task to hand? Try Restrict",
    "label": "Prompt / restrict-sample",
-   "prompt": "Using only this report, what is the BAL rating for the site? If anything needed isn't in the report, write NOT STATED. Flag up to 3 gaps that would change the recommendation.",
-   "takeaway": "Upload the sample bushfire report to a new chat first.",
+   "prompt": "Using only this report, which defects does it list as needing action within 7 days? If anything needed isn't in the report, write NOT STATED. Flag up to 3 gaps that would change the recommendation.",
+   "takeaway": "Upload the sample site inspection report to a new chat first.",
    "footer": "Module 3 / 10 min",
-   "notes": "The sample bushfire report is a fictional 2-page PDF made for the training.",
+   "notes": "Client example slot (SAMPLE): the site inspection report for Lot 12 Riverside Drive (fictional) is a fictional 2-page PDF made for the training.",
    "tone": "cream"
   },
   {
@@ -1113,6 +1171,13 @@
    "tone": "cream"
   },
   {
+   "layout": "question",
+   "question": "Have you ever had an AI chat lose track of the subject?",
+   "footer": "Module 3 / The art of prompting",
+   "notes": "Hands up. Ask 1 person what happened. The next slide explains why.",
+   "tone": "cream"
+  },
+  {
    "layout": "content",
    "eyebrow": "The art of prompting",
    "header": "Long conversations reduce model performance",
@@ -1155,7 +1220,8 @@
    ],
    "takeaway": "A plausible answer is not the same as a checked answer.",
    "footer": "Module 3 / The art of prompting",
-   "tone": "cream"
+   "tone": "cream",
+   "style": "bands"
   },
   {
    "layout": "content",
@@ -1195,7 +1261,7 @@
     },
     {
      "title": "When to run the check",
-     "body": "BAL assessments, bushfire management plans, council submissions, fee proposals. Skip it for brainstorming."
+     "body": "Tender responses, safety incident reports, site inspection reports, monthly project reports. Skip it for brainstorming."
     }
    ],
    "takeaway": "Save the 3 guardrails as one reusable prompt to start.",
@@ -1209,9 +1275,11 @@
    "header": "Use our prompt booster",
    "label": "Prompt / prompt-booster",
    "prompt": "Based on what you know about me, can you rewrite my prompt to give me a better outcome?\n[INSERT PROMPT]",
-   "takeaway": "\"I work at Blackash and spend hours writing bushfire reports and council submissions. How can AI help me?\"",
+   "takeaway": "\"I work at Sample Projects Group and spend hours writing tenders and project reports. How can AI help me?\"",
    "footer": "Module 3 / 5 min",
-   "tone": "cream"
+   "tone": "cream",
+   "notes": "Client example slot (SAMPLE): the starting prompt goes in the takeaway.",
+   "spotlight": true
   },
   {
    "layout": "timer",
@@ -1254,10 +1322,10 @@
    "tone": "cream"
   },
   {
-   "layout": "content",
+   "layout": "progress",
    "eyebrow": "Module 3 / Key learnings",
-   "header": "What you can do now",
-   "cards": [
+   "header": "Well done. Next up: Deep research",
+   "learnings": [
     {
      "title": "RCRO, then the job line",
      "body": "Restrict, Write, Check or Think."
@@ -1275,9 +1343,9 @@
      "body": "Examples and strict instructions keep it accurate."
     }
    ],
-   "takeaway": "Next: one prompt, a hundred sources.",
    "footer": "Module 3 / The art of prompting",
-   "tone": "cream"
+   "tone": "cream",
+   "notes": "Say: Next: one prompt, a hundred sources."
   },
   {
    "layout": "section",
@@ -1315,15 +1383,15 @@
   {
    "layout": "content",
    "eyebrow": "Deep research",
-   "header": "We ran a research report on Blackash",
+   "header": "We ran a research report on Sample Projects Group",
    "cards": [
     {
      "title": "The question",
-     "body": "How NSW bushfire planning consultancies are using AI in assessment and reporting work."
+     "body": "How Australian engineering and construction services firms use AI in tender and site reporting work."
     },
     {
      "title": "The scale",
-     "body": "Ask us for the full report and its source list."
+     "body": "SAMPLE figures: 150 sources in 11 minutes."
     },
     {
      "title": "Every claim cited",
@@ -1332,7 +1400,7 @@
    ],
    "takeaway": "Now you'll run one on your own work.",
    "footer": "Module 4 / Deep research",
-   "notes": "Talk track: Show the report, scroll the citations and open one live. The point is not the length, it is that every claim is traceable. The topic is a draft; replace it and the scale with the real Blackash report's. Run the Blackash report and record its source count and minutes in client.md, module-4, then show the scale here."
+   "notes": "Talk track: Show the report, scroll the citations and open one live. The point is not the length, it is that every claim is traceable. Client example slot (SAMPLE): the topic, source count and minutes are invented for this fictional client; there is no real report to show."
   },
   {
    "layout": "steps",
@@ -1405,19 +1473,25 @@
    "eyebrow": "Deep research / Step 3 / 2 of 3",
    "header": "Run it",
    "step": 2,
-   "instruction": "Paste your prompt and answer any follow-up questions",
+   "instruction": "Paste your prompt and send it",
    "screenshot": "claude/deep-research/step-2",
-   "note": "Claude may ask a few questions before it starts.",
+   "note": "Research stays on in blue. Claude may ask a few questions before it starts.",
    "footer": "Module 4 / Deep research"
   },
   {
-   "layout": "walkthrough",
+   "layout": "compare",
    "eyebrow": "Deep research / Step 3 / 3 of 3",
    "header": "Run it",
-   "step": 3,
-   "instruction": "Read the research plan, then start it",
-   "screenshot": "claude/deep-research/step-3",
-   "note": "It normally takes 5 to 10 minutes.",
+   "left": {
+    "label": "Step 3",
+    "title": "Do this",
+    "body": "Read the research plan, then start it"
+   },
+   "right": {
+    "label": "Then",
+    "title": "You should see",
+    "body": "It normally takes 5 to 10 minutes."
+   },
    "footer": "Module 4 / Deep research",
    "notes": "Talk track: If it shows you a research plan, read it. Changing the plan now is cheaper than rerunning the report. Reports are stored in {{facts.path.research_outputs}}."
   },
@@ -1465,10 +1539,10 @@
    "notes": "Done when you have one finished report and 3 citations checked against what the report says."
   },
   {
-   "layout": "content",
+   "layout": "progress",
    "eyebrow": "Module 4 / Key learnings",
-   "header": "What you can do now",
-   "cards": [
+   "header": "Well done. Next up: Saved workspaces",
+   "learnings": [
     {
      "title": "Start with the decision",
      "body": "The research supports a decision you actually face."
@@ -1482,8 +1556,8 @@
      "body": "Check the citations, then turn the report into a document."
     }
    ],
-   "takeaway": "Next: keep each workstream in one place.",
-   "footer": "Module 4 / Deep research"
+   "footer": "Module 4 / Deep research",
+   "notes": "Say: Next: keep each workstream in one place."
   },
   {
    "layout": "section",
@@ -1555,28 +1629,30 @@
    ],
    "takeaway": "The commonest mistake: pasting background into the instructions.",
    "footer": "Module 5 / {{facts.name.saved_workspace}}",
-   "notes": "A chat started outside the project doesn't get its instructions. Talk track: Instructions say how to behave, files say what is true. Keep the instructions short, and let the files carry the detail."
+   "notes": "A chat started outside the project doesn't get its instructions. Talk track: Instructions say how to behave, files say what is true. Keep the instructions short, and let the files carry the detail.",
+   "style": "bands"
   },
   {
    "layout": "content",
    "eyebrow": "{{facts.name.saved_workspace}}",
-   "header": "Projects for Blackash's teams",
+   "header": "Projects for Sample Projects Group's teams",
    "cards": [
     {
-     "title": "Assessments",
-     "body": "One project per report type, with the templates and past reports it should match."
+     "title": "Estimating and tenders",
+     "body": "One project per tender type, with the templates and past responses it should match."
     },
     {
-     "title": "Planning",
-     "body": "One project per council submission type, with the rules and past submissions."
+     "title": "Health and safety",
+     "body": "One project for toolbox talk notes, with the safety procedures and past talks."
     },
     {
-     "title": "Operations",
-     "body": "One project for weekly job updates from WorkflowMax exports."
+     "title": "Project delivery",
+     "body": "One project per site for monthly project reports, with its site diary summaries."
     }
    ],
    "takeaway": "Each with instructions, existing material and related chats.",
-   "footer": "Module 5 / {{facts.name.saved_workspace}}"
+   "footer": "Module 5 / {{facts.name.saved_workspace}}",
+   "notes": "Client example slot (SAMPLE): use cases for the fictional Sample Projects Group's teams."
   },
   {
    "layout": "table",
@@ -1586,7 +1662,7 @@
     "Level",
     "Name",
     "Fits when",
-    "At Blackash"
+    "At Sample Projects Group"
    ],
    "widths": [
     1,
@@ -1599,23 +1675,23 @@
      "1",
      "Hub",
      "3 or more chats on the same subject. No instructions, maybe one reference file",
-     "Planning rules Q&A"
+     "Safety procedures Q&A"
     ],
     [
      "2",
      "Workspace",
      "You keep re-explaining context, re-uploading files or correcting the same style",
-     "Bushfire hazard assessment"
+     "Tender responses"
     ],
     [
      "3",
      "System",
      "The same sequence across the same apps every time",
-     "Monday inbox triage"
+     "Weekly site diary summary"
     ]
    ],
    "footer": "Module 5 / {{facts.name.saved_workspace}}",
-   "notes": "Level 2 tells Claude what to know. Level 3 tells it what to do, in order. Talk track: Most people should start at Level 1 or 2. Level 3 only works once you can write the steps down, which is where skills come in next."
+   "notes": "Level 2 tells Claude what to know. Level 3 tells it what to do, in order. Talk track: Most people should start at Level 1 or 2. Level 3 only works once you can write the steps down, which is where skills come in next. Client example slot (SAMPLE)."
   },
   {
    "layout": "content",
@@ -1680,13 +1756,19 @@
    "footer": "Module 5 / 15 min"
   },
   {
-   "layout": "walkthrough",
+   "layout": "compare",
    "eyebrow": "Create a project / Step 3 of 3",
    "header": "Stand up your project",
-   "step": 3,
-   "instruction": "Add 2 to 4 files with the + in the knowledge panel",
-   "screenshot": "claude/saved-workspace/step-3",
-   "note": "Your files listed in the project knowledge.",
+   "left": {
+    "label": "Step 3",
+    "title": "Do this",
+    "body": "Add 2 to 4 files with the + in the knowledge panel"
+   },
+   "right": {
+    "label": "Then",
+    "title": "You should see",
+    "body": "Your files listed in the project knowledge."
+   },
    "footer": "Module 5 / 15 min"
   },
   {
@@ -1771,13 +1853,14 @@
     }
    ],
    "takeaway": "Projects are decisions, not folders.",
-   "footer": "Module 5 / {{facts.name.saved_workspace}}"
+   "footer": "Module 5 / {{facts.name.saved_workspace}}",
+   "style": "grid"
   },
   {
-   "layout": "content",
+   "layout": "progress",
    "eyebrow": "Module 5 / Key learnings",
-   "header": "What you can do now",
-   "cards": [
+   "header": "Well done. Next up: Skills and scheduled tasks",
+   "learnings": [
     {
      "title": "A knowledge base",
      "body": "Instructions and files give every chat the same context."
@@ -1795,8 +1878,8 @@
      "body": "Behaviour in instructions, information in files."
     }
    ],
-   "takeaway": "Next: teach Claude to do a task your way, every time.",
-   "footer": "Module 5 / {{facts.name.saved_workspace}}"
+   "footer": "Module 5 / {{facts.name.saved_workspace}}",
+   "notes": "Say: Next: teach Claude to do a task your way, every time."
   },
   {
    "layout": "section",
@@ -1854,7 +1937,7 @@
    "columns": [
     "Bottleneck",
     "Container",
-    "At Blackash"
+    "At Sample Projects Group"
    ],
    "widths": [
     3.2,
@@ -1865,22 +1948,22 @@
     [
      "Lost context",
      "A project: background and standing context",
-     "Bushfire hazard assessment"
+     "Tender responses"
     ],
     [
      "Inconsistent method",
      "A skill: the method, loaded on demand",
-     "email-triage, fee-proposal-drafter"
+     "email-triage, tender-response-drafter"
     ],
     [
      "No access to data",
      "A connector, or MCP for other systems",
-     "Microsoft 365 now; WorkflowMax later"
+     "Microsoft 365 now; project systems later"
     ],
     [
      "Many steps, done for you",
      "{{facts.name.hand_off}}",
-     "A monthly summary from job exports"
+     "A monthly project report from site diaries"
     ],
     [
      "Work on code and files",
@@ -1889,7 +1972,7 @@
     ]
    ],
    "footer": "Module 6 / {{facts.name.reusable_instructions}}",
-   "notes": "Projects say what to know. Skills say how to do things. Claude platform note adds Claude Code and MCP. The access layer at Blackash: Microsoft 365 (Outlook, SharePoint, OneDrive, Teams) through the connector now; WorkflowMax later, no connector yet."
+   "notes": "Projects say what to know. Skills say how to do things. Claude platform note adds Claude Code and MCP. The access layer at Sample Projects Group (SAMPLE): Microsoft 365 (Outlook, SharePoint, OneDrive, Teams) through the connector now; the project-management, document-control and safety-reporting systems later, no connector yet."
   },
   {
    "layout": "content",
@@ -1940,11 +2023,11 @@
    "steps": [
     {
      "title": "Research",
-     "body": "/site-history, /planning-rules-check"
+     "body": "/site-diary-summary, /open-defects-check"
     },
     {
      "title": "Plan",
-     "body": "/council-requirements, /prepare-agenda"
+     "body": "/programme-status, /prepare-agenda"
     },
     {
      "title": "Discuss",
@@ -1957,7 +2040,7 @@
    ],
    "takeaway": "Small skills, each doing one job, chained across the work.",
    "footer": "Module 6 / {{facts.name.reusable_instructions}}",
-   "notes": "Client example slot, meeting chain (client.md, module-6): a council pre-lodgement meeting. Call a skill with / and its name."
+   "notes": "Client example slot (SAMPLE), meeting chain (client.md, module-6): a monthly client progress meeting on one project. Call a skill with / and its name."
   },
   {
    "layout": "content",
@@ -2001,19 +2084,20 @@
   {
    "layout": "content",
    "eyebrow": "{{facts.name.reusable_instructions}}",
-   "header": "For Blackash, this could look like",
+   "header": "For Sample Projects Group, this could look like",
    "cards": [
     {
-     "title": "fee-proposal-drafter",
-     "body": "Inputs: the enquiry email and site details. Output: a fee proposal in Blackash's format. Repeats: scoping and pricing a new job."
+     "title": "tender-response-drafter",
+     "body": "Inputs: the tender brief and 2 past responses. Output: a draft response in the house format, pricing left blank. Repeats: each new tender."
     },
     {
-     "title": "bal-report-checker",
-     "body": "Inputs: a draft bushfire report and its sources. Output: every claim with its source or NOT IN SOURCE. Repeats: the pre-issue check."
+     "title": "site-report-checker",
+     "body": "Inputs: a draft site inspection report and its site notes. Output: every claim with its source or NOT IN SOURCE. Repeats: the pre-issue check."
     }
    ],
    "takeaway": "Start with the step you repeat most often.",
-   "footer": "Module 6 / {{facts.name.reusable_instructions}}"
+   "footer": "Module 6 / {{facts.name.reusable_instructions}}",
+   "notes": "Client example slot (SAMPLE): 2 skill ideas with inputs, outputs and the process each repeats."
   },
   {
    "layout": "prompt",
@@ -2023,7 +2107,7 @@
    "prompt": "Help me build a reusable instruction set ({{facts.name.reusable_instructions.one}} in {{facts.name.platform}}) called email-triage. Read my email inbox and sort each one into Action today, Action this week, FYI or Delegate. For each action, give the project, what's needed, by when and who it's from. Draft a short reply in my tone for anything that needs one. Before you build it, ask me up to 4 questions, one at a time, about how I handle email now.",
    "takeaway": "Needs the Microsoft 365 connector. Save it, then test it on 5 recent emails.",
    "footer": "Module 6 / 10 min",
-   "notes": "10 minutes. Paste the prompt into a new chat, answer the questions, save it, test it on 5 recent emails. Blackash's categories: Action today, Action this week, FYI, Delegate."
+   "notes": "10 minutes. Paste the prompt into a new chat, answer the questions, save it, test it on 5 recent emails. Sample Projects Group's categories (SAMPLE): Action today, Action this week, FYI, Delegate."
   },
   {
    "layout": "prompt",
@@ -2050,13 +2134,19 @@
    "notes": "Done when it is saved and appears at {{facts.path.skills}}. If Skills don't appear, check the admin setting {{facts.setting.code_execution}} first. With no save option, ask \"Package this as a Skill file I can save\" and upload it: {{facts.path.skills_upload}}."
   },
   {
-   "layout": "walkthrough",
+   "layout": "compare",
    "eyebrow": "{{facts.name.reusable_instructions}} / Step 1 of 2",
    "header": "Where to find it",
-   "step": 1,
-   "instruction": "Open {{facts.path.skills}}",
-   "screenshot": "claude/skills/step-2",
-   "note": "Your saved skills. It runs when the task matches.",
+   "left": {
+    "label": "Step 1",
+    "title": "Do this",
+    "body": "Open {{facts.path.skills}}"
+   },
+   "right": {
+    "label": "Then",
+    "title": "You should see",
+    "body": "Your saved skills. It runs when the task matches."
+   },
    "footer": "Module 6 / {{facts.name.reusable_instructions}}",
    "notes": "Talk track: If it does not show up, the description is usually the problem. The description tells the tool when to use it, so say what it does and when ({{facts.limit.skill_description}})."
   },
@@ -2079,7 +2169,7 @@
    "takeaway": "For a series, when people saved a prompt in an earlier session.",
    "footer": "Module 6 / {{facts.name.reusable_instructions}}",
    "hidden": true,
-   "notes": "Hidden: Blackash runs the 101 as one session.",
+   "notes": "Hidden: Sample Projects Group runs the 101 as one session.",
    "full_prompt": "Help me turn a prompt I reuse into a reusable instruction set ({{facts.name.reusable_instructions.one}} in {{facts.name.platform}}). Use any built-in tool for creating one if it's available to you.\nHere is my prompt:\n[paste your prompt here]\nInterview me first. Ask up to 4 questions, one at a time, multiple choice where you can, and wait for each answer. Don't ask for anything my prompt already tells you. Find out:\n- when I'd use this, and what I'd usually type to start it\n- what I'll give you each time\n- the exact shape of what you give back\n- anything you must never do\nThen build it:\n- a short name\n- a description under 200 characters that says what it does and when to use it\n- step-by-step instructions, with one short example of a good result\n- if it works from a source, this checking line word for word: \"Use only the material I give you. After each point, quote the exact phrase that supports it. Where the source is silent, write [NOT STATED]. Do not add figures, dates or names I have not supplied.\"\n- this line at the end of every result: \"[CLIENT REVIEW LABEL, e.g. AI generated. Not yet checked.]\"\nDon't put any client names, holdings, personal information or [CLIENT RESTRICTED MATERIAL] in it.\nPackage it as a file I can save."
   },
   {
@@ -2091,7 +2181,7 @@
    "takeaway": "A prompt worth turning into a skill.",
    "footer": "Module 6 / {{facts.name.reusable_instructions}}",
    "hidden": true,
-   "notes": "Hidden with skill-from-prompt. Close to Blackash's bal-report-checker idea, so show it if the room wants that one."
+   "notes": "Hidden with skill-from-prompt. Close to Sample Projects Group's site-report-checker idea, so show it if the room wants that one."
   },
   {
    "layout": "content",
@@ -2099,20 +2189,20 @@
    "header": "Project or skill? 3 quick calls",
    "cards": [
     {
-     "title": "Drafting fee proposals",
+     "title": "Drafting tender responses",
      "body": "Same method, changing inputs: a skill."
     },
     {
-     "title": "One large subdivision client",
+     "title": "One large project",
      "body": "One piece of work, the same reference material in every chat: a project."
     },
     {
-     "title": "Checking every bushfire report",
+     "title": "Checking every site inspection report",
      "body": "A check you run on many different drafts: a skill."
     }
    ],
    "footer": "Module 6 / {{facts.name.reusable_instructions}}",
-   "notes": "Poll: ask the room before you reveal each answer."
+   "notes": "Poll: ask the room before you reveal each answer. Client example slot (SAMPLE): the 3 poll tasks."
   },
   {
    "layout": "timer",
@@ -2125,7 +2215,7 @@
     "Fix one thing"
    ],
    "footer": "Module 6 / 8 min",
-   "notes": "Test inputs with a known answer: the sample bushfire report (BAL rating known), and a past fee proposal with 3 planted errors. Done when both inputs came back in the same shape and you didn't explain the task again. If it didn't pick it up, name it once (\"Use my [name] instructions on this\"), then rewrite the description."
+   "notes": "Test inputs with a known answer (SAMPLE): the sample site inspection report (the 7-day defects are known), and a past tender response with 3 planted errors. Done when both inputs came back in the same shape and you didn't explain the task again. If it didn't pick it up, name it once (\"Use my [name] instructions on this\"), then rewrite the description."
   },
   {
    "layout": "prompt",
@@ -2181,27 +2271,28 @@
   {
    "layout": "content",
    "eyebrow": "Scheduled tasks",
-   "header": "Scheduled task ideas for Blackash",
+   "header": "Scheduled task ideas for Sample Projects Group",
    "cards": [
     {
-     "title": "Planning Rules Guide",
-     "body": "Answers questions from the planning rules you give it."
+     "title": "Safety Procedures Guide",
+     "body": "Answers questions from the safety procedures you give it."
     },
     {
-     "title": "Job Intake Assistant",
-     "body": "Turns a new enquiry into a job record and a fee proposal draft."
+     "title": "Tender Intake Assistant",
+     "body": "Turns a new tender invitation into a bid checklist and a response outline."
     },
     {
-     "title": "Council RFI Responder",
-     "body": "Drafts answers to council requests for information."
+     "title": "Subcontractor Query Responder",
+     "body": "Drafts answers to subcontractor questions from the project documents."
     },
     {
-     "title": "Weekly Job Update",
-     "body": "Drafts the weekly update from the job exports."
+     "title": "Weekly Site Diary Summary",
+     "body": "Drafts the weekly summary from the site diary exports."
     }
    ],
-   "takeaway": "Each one grounded in Blackash's own knowledge.",
-   "footer": "Module 6 / Scheduled tasks"
+   "takeaway": "Each one grounded in Sample Projects Group's own knowledge.",
+   "footer": "Module 6 / Scheduled tasks",
+   "notes": "Client example slot (SAMPLE): 4 scheduled task ideas."
   },
   {
    "layout": "prompt",
@@ -2235,10 +2326,10 @@
    "notes": "Timing, for example weekdays at 07:30. What happens next: draft replies only, nothing sent. In Claude the daily brief runs as {{facts.name.scheduled_run}}. Done when the brief has run once on your real inbox and you know when it will run next. Talk track: Keep the agent to drafting. Nothing gets sent, deleted or changed without you reading it first."
   },
   {
-   "layout": "content",
+   "layout": "progress",
    "eyebrow": "Module 6 / Key learnings",
-   "header": "What you can do now",
-   "cards": [
+   "header": "Well done on finishing this module",
+   "learnings": [
     {
      "title": "One job each",
      "body": "Know the process first, then save it as a skill."
@@ -2256,8 +2347,8 @@
      "body": "Instructions plus tools plus a trigger. Schedule your daily brief."
     }
    ],
-   "takeaway": "We've only scratched the surface. Team skills, connected skills and custom agents come in the 201.",
-   "footer": "Module 6 / {{facts.name.reusable_instructions}}"
+   "footer": "Module 6 / {{facts.name.reusable_instructions}}",
+   "notes": "Say: We've only scratched the surface. Team skills, connected skills and custom agents come in the 201."
   },
   {
    "layout": "section",
@@ -2330,11 +2421,12 @@
     {
      "number": "{{facts.name.hand_off}}",
      "title": "A first solo task",
-     "body": "Point it at last month's WorkflowMax job exports and ask for one summary deck. Check every number."
+     "body": "Point it at last month's site diary exports and ask for one summary deck. Check every number."
     }
    ],
    "takeaway": "Low-stakes work first, so you can spot what Claude gets right.",
-   "footer": "Wrapping up"
+   "footer": "Wrapping up",
+   "notes": "Client example slot (SAMPLE): the first solo hand-off task."
   },
   {
    "layout": "handout",
@@ -2470,7 +2562,7 @@
    "layout": "section",
    "label": "AIRE / Claude AI 101",
    "headline": "Thank you",
-   "sub": "AI Upskilling for Blackash.",
+   "sub": "AI Upskilling for Sample Projects Group (fictional).",
    "footer": "Wrapping up"
   }
  ]

@@ -1,0 +1,7 @@
+python-pptx==1.0.2
+PyYAML>=6.0
+lxml>=5.0
+Pillow>=10.0
+certifi
+# screenshots only: capture_screenshots.py and its test
+playwright>=1.40

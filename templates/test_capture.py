@@ -12,7 +12,7 @@ html = tmp / "app.html"
 html.write_text("""<html><body>
 <button aria-label="Settings and help" onclick="document.getElementById('menu').hidden=false">Gear</button>
 <div id="menu" hidden><div role="menuitem" onclick="document.getElementById('panel').hidden=false">Saved info</div></div>
-<div id="panel" hidden><h1>Your saved info</h1></div></body></html>""", encoding="utf-8")
+<div id="panel" hidden><h1>Your saved info</h1></div><p id="who">pat@example.com</p><a id="old" href="/chat/1">Old chat</a></body></html>""", encoding="utf-8")
 with sync_playwright() as pw:
     ctx = pw.chromium.launch_persistent_context(str(tmp / "profile"), channel="chrome", headless=True,
                                                 viewport={"width": 1440, "height": 900}, device_scale_factor=2)
@@ -34,6 +34,8 @@ with sync_playwright() as pw:
     assert c.wait_for_key(ctx, "next")[0] == "skip"
     out = c.capture(page, tmp / "lib", "test/saved-info/step-1", date(2026, 11, 29))
     assert Image.open(out).size == (2880, 1800), Image.open(out).size
+    assert "blur" in page.eval_on_selector("#who", "e => getComputedStyle(e).filter"), "email not blurred"
+    assert "blur" in page.eval_on_selector("#old", "e => getComputedStyle(e).filter"), "chat link not blurred"
     try:
         c.replay(page, {"url": html.as_uri(), "steps": [{"label": "Renamed button"}]})
         raise SystemExit("a changed screen should fail the replay")

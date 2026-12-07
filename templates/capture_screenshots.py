@@ -5,7 +5,7 @@
     python templates/capture_screenshots.py --auto         # replay saved recipes only, no questions (scheduled runs)
     python templates/capture_screenshots.py --list --json  # the same list with instructions and start pages, for a skill
     python templates/capture_screenshots.py --add gemini/settings/step-1 shot.png   # file a screenshot taken any other way
-    options: --platform gemini   --id gemini/settings/step-1   --all (recapture everything)   --library DIR
+    options: --platform gemini   --id gemini/settings/step-1   --all (recapture everything)   --library DIR   --browser msedge
 
 Runs on a trainer's computer, in Chrome with a profile kept only for capture (~/.aire-capture), signed in
 once per platform with an AIRE training account. GitHub cannot run it: the platforms need a real sign-in.
@@ -142,14 +142,37 @@ def replay(page, recipe, navigate=True):
     page.wait_for_timeout(int(recipe.get("wait", 1.5) * 1000))  # let animations settle
 
 
+# Blurs past chats in each platform's sidebar and any text holding an email address, so a capture never
+# shows real history or a person's address (docs/screenshots.md, rule 1). Runs right before every capture.
+BLUR_JS = """
+() => {
+  const css = 'a[href^="/chat/"],a[href^="/project/"],a[href^="/artifact/"],a[href^="/c/"],a[href^="/g/"],'
+    + 'a[href^="/project"],a[href^="/app/"],a[href*="/chat/conversation/"]{filter:blur(6px)!important}';
+  if (!document.getElementById('aire-blur')) {
+    const s = document.createElement('style'); s.id = 'aire-blur'; s.textContent = css; document.head.appendChild(s);
+  }
+  const email = /[\\w.+-]+@[\\w-]+\\.[\\w.]+/;
+  const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let n = 0;
+  while (walk.nextNode()) {
+    const el = walk.currentNode.parentElement;
+    if (el && email.test(walk.currentNode.textContent) && !el.closest('#aire-bar')) { el.style.filter = 'blur(6px)'; n++; }
+  }
+  return n;
+}
+"""
+
+
 def capture(page, library, shot, today):
     out = library / shot / f"{today:%Y-%m-%d}.png"
     out.parent.mkdir(parents=True, exist_ok=True)
+    page.evaluate("document.getElementById('aire-bar')?.remove()")
+    page.evaluate(BLUR_JS)
     page.screenshot(path=str(out))  # ponytail: whole window; add a crop selector to the recipe if a panel is needed
     return out
 
 
-def run(todo, info, library, auto, today):
+def run(todo, info, library, auto, today, browser="chrome"):
     from playwright.sync_api import sync_playwright
     book = yaml.safe_load(RECIPES.read_text(encoding="utf-8")) or {}
     starts, recipes = book.get("platforms", {}), book.setdefault("shots", {}) or {}
@@ -157,7 +180,7 @@ def run(todo, info, library, auto, today):
     done, skipped = [], []
     with sync_playwright() as pw:
         ctx = pw.chromium.launch_persistent_context(
-            str(PROFILE), channel="chrome", headless=False, viewport={"width": 1440, "height": 900},
+            str(PROFILE), channel=browser, headless=False, viewport={"width": 1440, "height": 900},
             device_scale_factor=2, color_scheme="light", locale="en-AU")
         ctx.add_init_script(RECORD_JS)
         page = ctx.pages[0] if ctx.pages else ctx.new_page()
@@ -213,8 +236,11 @@ def main(argv):
         if sys.platform == "win32" and not str(src).startswith("\\\\?\\"):  # Claude's saved images can pass Windows' 260-character limit
             src = Path("\\\\?\\" + str(src.resolve()))
         out = library / shot / f"{today:%Y-%m-%d}.png"
+        im = Image.open(src)
+        if im.width < 1200:
+            sys.exit(f"{src} is {im.width} px wide; the library needs 1200 or more. Take it at 1440 x 900, or use the capture window.")
         out.parent.mkdir(parents=True, exist_ok=True)
-        Image.open(src).convert("RGB").save(out)
+        im.convert("RGB").save(out)
         return print(f"saved {out}")
     if "--json" in argv:
         starts = (yaml.safe_load(RECIPES.read_text(encoding="utf-8")) or {}).get("platforms", {})
@@ -236,7 +262,9 @@ def main(argv):
         print(f"\n{len(info)} ids: {counts['have']} have, {counts['missing']} missing, {counts['stale']} stale")
         return
     if not pick: return print("Nothing to capture.")
-    run(pick, info, library, "--auto" in argv, today)
+    browser = opt("--browser", "chrome")  # chrome or msedge: the installed browser Playwright drives
+    if browser not in ("chrome", "msedge"): sys.exit("--browser is chrome or msedge")
+    run(pick, info, library, "--auto" in argv, today, browser)
 
 
 if __name__ == "__main__":

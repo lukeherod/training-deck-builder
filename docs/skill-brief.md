@@ -1,6 +1,6 @@
 # Skill brief: /training-deck-builder
 
-The design for the main skill, final and ready to build (29/11/2026). Everything it calls already exists and is tested; the skill itself is not written yet.
+The design for the main skill (29/11/2026). Built 07/12/2026 in `.claude/skills/training-deck-builder/`. Changed in the build: screenshots use Claude in Chrome first, with `capture_screenshots.py` for pages it cannot open; client files and built decks go to `engagements/<slug>/` or the Drive folder, never the repository; the skill can draft `client.md` from the SOW and survey, and writes a trainer brief.
 
 ## Purpose
 
@@ -81,8 +81,8 @@ Before the skill is used for a client:
 ## Tested so far (29/11/2026)
 
 - The 4 example decks build. With the screenshot library, captured screenshots replace their frames.
-- The screenshot library, in the repository at `templates/screenshots/`, holds 37 of the 82 ids the decks use (29/11/2026): 7 Claude, 9 ChatGPT, 11 Gemini, 10 Copilot (some ids share one screenshot). The other 45 need a paid ChatGPT plan, settings pages Claude in Chrome cannot open, a client's own files (in-app ids), or creating a project, notebook, workspace or agent in the account. About 25 MB per full set, so size is no concern.
+- The screenshot library, in the repository at `templates/screenshots/`, holds all 40 ids the example decks use (07/12/2026). Steps on screens the demonstration accounts could not show are "Do this / You should see" compare slides in the examples. Those screens need a paid ChatGPT plan, settings pages Claude in Chrome cannot open, a client's own files (in-app ids), or creating a project, notebook, workspace or agent in the account. About 25 MB per full set, so size is no concern.
 - Capturing confirmed 4 Gemini facts on screen (3 changed: Settings is now labelled Settings, Deep Research moved under More tools, and the models are now 4 Hydrogen, 4 Neon and 4 Carbon), found Gemini's instructions and saved info missing on a Workspace account, and found Copilot's Agents list differs from the slide. Each platform's `facts.md` records it.
-- The 201 content includes the Drive material up to 29/11/2026, including the Stand Forestry Copilot 101-201 and the WV Tech planning decisions. Its modules marked "(written from outline)" still need the trainer review in acceptance test 3.
+- The 201 content includes the Drive material up to 29/11/2026, including a Copilot 101-201 and a set of planning decisions from 2 delivered engagements. Its modules marked "(written from outline)" still need the trainer review in acceptance test 3.
 - The workbook-generator's draft and lint pass on all 4 with their `.copyables.json`.
 - The deck check runs on every build and in the Checks workflow; the weekly update check opens pull requests on GitHub.

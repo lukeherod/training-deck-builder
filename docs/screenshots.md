@@ -23,7 +23,7 @@ Each screenshot is tied to the platform fact it proves. When the weekly check (`
 
 ## Where they live
 
-The library lives in the repository, in `templates/screenshots/`, under the naming rule above. The build, `capture_screenshots.py` and the `deck-screenshots` skill use it by default, and a new capture is committed like any other change. To use another folder, point the spec's `screenshots` field at a folder. The builder uses `screenshots/<id>.png` or the newest file in `screenshots/<id>/`. A missing id is listed at build and the slide shows a labelled empty frame.
+The library lives in the repository, in `templates/screenshots/`, under the naming rule above. The build, `capture_screenshots.py` and the skill's `screenshots` command use it by default, and a new capture is committed like any other change. To use another folder, point the spec's `screenshots` field at a folder. The builder uses `screenshots/<id>.png` or the newest file in `screenshots/<id>/`. A missing id is listed at build and the slide shows a labelled empty frame.
 
 ## Capturing
 
@@ -35,7 +35,7 @@ The library lives in the repository, in `templates/screenshots/`, under the nami
 4. **A changed screen heals itself.** When a recipe fails because a label or menu changed, `--auto` lists the id; the next interactive run asks you to click through again and saves the new recipe.
 5. **Commit the recipes.** `screenshots.yaml` is shared, so every trainer's capture computer replays the same clicks.
 
-**Without the capture computer.** Anyone with Claude in Chrome and a platform login can fill gaps from their own Chrome: the `deck-screenshots` skill (`.claude/skills/deck-screenshots/`) lists what is missing or stale, clicks to each screen, takes the screenshot and files it with `capture_screenshots.py --add <id> <image>`. The same command files a screenshot taken any other way. The main deck build never opens a browser; it reads whatever the library holds.
+**From the skill.** `/training-deck-builder screenshots` lists what is missing or stale and takes them in Claude in Chrome, in the trainer's own signed-in Chrome. At a sign-in page it stops and asks the trainer to sign in. Claude Settings and Customize pages are closed to Claude in Chrome, so those ids, and any run without the extension, go to this script in the background (`--browser msedge` for Edge). Screens the script cannot reach (the desktop Office apps, OneDrive) are taken by hand and filed with `capture_screenshots.py --add <id> <image>`. The script blurs past chats and email addresses before every capture. The main deck build never opens a browser; it reads whatever the library holds.
 
 Captures are whole-window, 1440 x 900 at 2x, light theme. Check each one against the standard below before the next build.
 
