@@ -4,7 +4,7 @@ Usage:  python tools/lint_content.py [paths...]
         (no paths = every file git tracks, or every text file under the repo if git is not available)
 
 The client register is read from $AIRE_CLIENT_REGISTER, else reference/client-register.txt.
-It is never committed. In CI it comes from the CLIENT_REGISTER secret.
+It is never committed, so this check runs on the computer that has it, not on GitHub.
 Exit code 0 = clean, 1 = findings, 2 = register missing.
 """
 import os

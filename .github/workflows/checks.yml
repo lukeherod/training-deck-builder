@@ -12,14 +12,6 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pyyaml python-pptx lxml pillow certifi
-      - name: Client names and style
-        # the register lists past clients and is never committed; add it as the CLIENT_REGISTER repository secret
-        env:
-          CLIENT_REGISTER: ${{ secrets.CLIENT_REGISTER }}
-        run: |
-          if [ -z "$CLIENT_REGISTER" ]; then echo "Add the CLIENT_REGISTER secret (contents of reference/client-register.txt)."; exit 1; fi
-          printf '%s\n' "$CLIENT_REGISTER" > "$RUNNER_TEMP/client-register.txt"
-          AIRE_CLIENT_REGISTER="$RUNNER_TEMP/client-register.txt" python tools/lint_content.py
       - name: Source files
         working-directory: sources
         run: |
