@@ -11,6 +11,21 @@ Training content lives in Markdown, in layers. A weekly update check keeps the p
           -> slide spec (deck.json) -> build_deck.py -> .pptx + .copyables.json -> workbook-generator
 ```
 
+## Where the course content is
+
+The root `101.md` and `201.md` are short on purpose: they hold the agenda only (sections, order, outcomes and exercise minutes). The full course, every slide, prompt, exercise and talk track, is in the shared content:
+
+| To read or change | Open |
+|---|---|
+| The AI 101 agenda | [`101.md`](101.md) (68 lines) |
+| The AI 101 slides, prompts and exercises | [`sources/_template/101.md`](sources/_template/101.md) (745 lines) |
+| The AI 201 agenda | [`201.md`](201.md) (70 lines) |
+| The AI 201 slides, prompts and exercises | [`sources/_template/201.md`](sources/_template/201.md) (704 lines) |
+| What changes on one platform | `sources/<platform>/101.md` and `201.md`, for example [`sources/claude/101.md`](sources/claude/101.md) |
+| Feature names, menu paths and limits | `sources/<platform>/facts.md`, for example [`sources/claude/facts.md`](sources/claude/facts.md) |
+
+Change the course in these files, never in a built deck: every deck is rebuilt from them.
+
 ## What is in this pack
 
 | Path | What it holds |
