@@ -2,6 +2,21 @@
 
 All notable changes to this skill. Format follows Keep a Changelog. Newest first.
 
+## [0.6.0] - 2026-12-11
+
+### Added
+- Every build writes a PDF beside the deck with all 7 AIRE fonts inside, for the client. A PDF without Alfabet is deleted and reported. `--no-pdf` skips it.
+- Screenshot highlights: `capture_screenshots.py --add <id> <file> --highlight x0,y0,x1,y1` records what the step asks the reader to click. The build dims the rest and outlines the box in AIRE Orange. A box only applies to the capture it was drawn on.
+
+### Changed
+- `updates` separates likely changes (a model, a menu path, a feature of more than one word, or a change word such as renamed, replaces or retires) from passing mentions, which share only an everyday word with the course and go on one line. Entries no newer than a fact's last check are dropped. On today's ChatGPT notes: 3 likely changes and 6 mentions, from 11 flags.
+- Speaker notes point to a prompt's place in the workbook instead of repeating the full prompt, so the workbook generator's leak check passes.
+- Course content: the Claude skills, plugins and Microsoft 365 paths moved to the Plugins page (confirmed on screen and on the help page, 11/12/2026); ChatGPT Work models are GPT-6.2 Astra and Sol. 6 Claude screenshots retaken on the Team plan.
+
+### Fixed
+- 18 older screenshots showed the trainer's name, and 6 of the ChatGPT ones the Free plan label: names and plan labels are blurred. The ChatGPT screenshots were taken on a Free account and still need retaking on ChatGPT Business.
+- A trainer's confirmed note now adds to a fact's note instead of replacing it.
+
 ## [0.5.3] - 2026-12-11
 
 ### Added

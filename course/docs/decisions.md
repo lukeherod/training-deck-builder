@@ -57,3 +57,20 @@ The service catalogue in the proposal-generator skill is not changed by this dec
 | Shipping the skill | Built to the AIRE skills-library format. `tools/build_skill.py` checks the rules and writes the zip. Upload to the library is the training lead's step, not the skill's (07/12/2026). |
 | Slide variety | The newest client decks (Nov 2026) vary the slide shape far more than the builder did. Added `statement`, `question`, `progress` and `compare`, plus content `bands` and `grid`, stat `bars` and prompt `spotlight`, all from design-system shapes and type (07/12/2026). Plain card rows rotate through 4 designs (`cards`, `list`, `feature`, `columns`) so no 2 in a row look alike; `check_spec.py` warns only on 4 rows forced to `cards`. Line illustrations and logo grids are left out: the design system has no files for them, and nothing is drawn. Would change if the design system adds illustration assets. |
 | Missing screenshots | A deck with a missing screenshot is not ready (07/12/2026). The skill runs `screenshots` at once, asks the trainer to sign in or switch to the business account when blocked, and reports Not ready, with the id, reason and fix, only for a screen the trainer says cannot be taken today. Two Copilot screens (Settings > Personalisation) came from AIRE's own recent client deck, checked for client data and blurred outside the dialog. |
+
+## 11/12/2026: speaker notes point to the full prompt instead of repeating it
+
+**Decision.** A prompt slide's notes say where the full prompt is (the workbook, under its label, and the deck's `.copyables.json`). They no longer carry the prompt text.
+
+**Why.** The workbook generator refuses any speaker-note text on its pages, which is right for a client-facing pack, and the full prompt appears there as a copy button. Repeating it in the notes made every pack fail its leak check. Trainers present with the workbook beside the deck, so the prompt is one click away.
+
+**What would change it.** The workbook generator exempting copyable prompts from its leak check.
+
+## 11/12/2026: the client gets the PDF
+
+**Decision.** Every build writes a PDF with the AIRE fonts inside, and that is the copy for clients. The .pptx is for presenting on a computer with the fonts installed.
+
+**Why.** A .pptx carries no fonts, and Alfabet's licence allows embedding for viewing and printing only, so a client opening the .pptx sees substitute fonts. The PDF keeps every font and the layout.
+
+**What would change it.** A client needing to edit the deck, which the font licence does not allow anyway.
+

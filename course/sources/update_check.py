@@ -33,7 +33,8 @@ OPEN_IN_BROWSER = {  # the page a person reads, where it differs from what the s
 }
 BROWSER_ONLY = {}  # every platform now runs through the same matching, whether the script or the browser read the page
 FRESH_DAYS = 2      # a page read in the browser counts for this long
-CHANGE_WORDS = ['renamed', 'now called', 'formerly', 'moved to', 'retire', 'deprecat', 'replac']
+CHANGE_WORDS = ['renamed', 'now called', 'formerly', 'moved to', 'moves to', 'retire', 'deprecat', 'replac',
+                'no longer', 'removed', 'leaves the', 'new home for', 'instead of']
 STOP = {'settings', 'profile', 'more', 'home', 'new chat', 'chat', 'search', 'tools', 'files', 'apps', 'help',
         # app names: every Microsoft and Google entry names one, so they flag everything
         'word', 'excel', 'powerpoint', 'outlook', 'teams', 'onenote', 'sharepoint', 'onedrive', 'gmail', 'docs', 'sheets', 'slides', 'google drive'}
@@ -142,6 +143,13 @@ def terms(platform):
     return out, facts
 
 
+def likely_change(hits, change):
+    """True when an entry probably changes what the course says: it uses a change word (renamed, retires,
+    replaces...), or names a model, a menu path or a feature of more than one word. An entry that only shares
+    an everyday word with the course ("work", "space", "plugins") is a mention, listed but not flagged."""
+    return bool(change) or any(' ' in w or any(c.isdigit() for c in w) for w in hits)
+
+
 def flagged_entries(platform, since, words):
     """Release-note entries since a date that name one of the given terms: (date, text, fact keys, change words, url),
     or (None, error, ...) for a page that could not be read."""
@@ -153,18 +161,20 @@ def flagged_entries(platform, since, words):
             entries = list(atom_entries(raw) if is_feed else page_entries(raw))
         except Exception as e:
             yield None, (f'Could not read {url}: {str(e)[:120]}. Open {OPEN_IN_BROWSER.get(url, url)} in the browser '
-                         f'and pass its text with --use-page {url} <file>.'), [], [], url; continue
+                         f'and pass its text with --use-page {url} <file>.'), [], [], url, True; continue
         if not entries:
-            yield None, f'{url}: the page held no dated entries. Open {OPEN_IN_BROWSER.get(url, url)} and check it loaded.', [], [], url; continue
+            yield None, f'{url}: the page held no dated entries. Open {OPEN_IN_BROWSER.get(url, url)} and check it loaded.', [], [], url, True; continue
         if cached(url) is not None and min(d for d, _ in entries) > since:
             yield None, (f'{url}: the text read in the browser only goes back to {min(d for d, _ in entries):%d/%m/%Y}, '
-                         f'so entries from {since:%d/%m/%Y} to then were not checked. Expand or scroll the page and read it again.'), [], [], url
+                         f'so entries from {since:%d/%m/%Y} to then were not checked. Expand or scroll the page and read it again.'), [], [], url, True
         for d, text in entries:
             if d < since or text[:80] in seen or text.startswith('Updates released between'): continue
             seen.add(text[:80])
-            keys = sorted({k for w, ks in words.items() if re.search(r'\b' + re.escape(w) + r'\b', text, re.I) for k in ks})
+            hits = {w: ks for w, ks in words.items() if re.search(r'\b' + re.escape(w) + r'\b', text, re.I)}
+            keys = sorted({k for ks in hits.values() for k in ks})
             if keys:
-                yield d, text, keys, [w for w in CHANGE_WORDS if w in text.lower()], url
+                change = [w for w in CHANGE_WORDS if w in text.lower()]
+                yield d, text, keys, change, url, likely_change(hits, change)
 
 
 def deck_check(deck_path, today=None, fetch_notes=True):
@@ -191,8 +201,9 @@ def deck_check(deck_path, today=None, fetch_notes=True):
         out.append(f'{platform} release notes since {since:%d/%m/%Y} need reading in a browser: {BROWSER_ONLY[platform]}')
     elif fetch_notes:
         mine = {w: ks & used for w, ks in words.items() if ks & used}
-        for d, text, keys, change, url in flagged_entries(platform, since, mine):
+        for d, text, keys, change, url, likely in flagged_entries(platform, since, mine):
             if d is None: out.append(text); continue
+            if not likely: continue  # a passing mention is not worth a check line on every build
             # a note older than a fact's last check was already reviewed for that fact
             keys = [k for k in keys if k not in checked or d > checked[k]]
             if keys:
@@ -234,21 +245,29 @@ def main():
         return print(f'kept {n} dated entries, {first:%d/%m/%Y} to {last:%d/%m/%Y}, for {sys.argv[i + 1]} ({out})')
     days = int(sys.argv[sys.argv.index('--days') + 1]) if '--days' in sys.argv else 7
     since = date.today() - timedelta(days=days)
-    lines, flagged, unread = [], 0, []
+    lines, flagged, unread, mentioned = [], 0, [], 0
     for platform in PAGES:
         words, facts = terms(platform)
         lines.append(f'\n## {platform.capitalize()}\n')
-        for d, text, keys, change, url in flagged_entries(platform, since, words):
+        mentions = []
+        for d, text, keys, change, url, likely in flagged_entries(platform, since, words):
             if d is None: unread.append((platform, text)); lines.append(f'- {text}'); continue
+            # a note no newer than a fact's last check was already reviewed for that fact
+            keys = [k for k in keys if not (aire_local.parse_date(facts[k].get('checked')) or date.min) >= d]
+            if not keys: continue
+            if not likely:
+                mentions.append(f'{d:%d/%m} {text[:60].rstrip()}'); mentioned += 1; continue
             flagged += 1
             used = sorted({u for k in keys for u in (facts[k].get('used_in') or [])})
             lines.append(f'- **{d:%d/%m/%Y}**{" (" + ", ".join(change) + ")" if change else ""}: {text[:400]}\n'
                          f'  - Facts: {", ".join(f"`{k}`" for k in keys)}\n  - Used in: {", ".join(used) or "none"}\n  - Source: {url}')
+        if mentions:
+            lines.append('- Also mentioned, probably no change unless the screen differs: ' + '; '.join(mentions) + '.')
         if len(lines) and lines[-1].startswith('\n## '):
             lines.append('Nothing that touches the course.')
     for platform, url in BROWSER_ONLY.items():
         lines.append(f'\n## {platform.capitalize()}\n\nRead {url} in a browser: the site refuses scripts.')
-    print(f'{flagged} flagged since {since:%d/%m/%Y}')
+    print(f'{flagged} likely changes since {since:%d/%m/%Y}' + (f', and {mentioned} passing mentions' if mentioned else ''))
     total = sum(len(v) for v in PAGES.values())
     if unread:
         print(f'INCOMPLETE: {len(unread)} of {total} release-note pages could not be read. '
@@ -265,7 +284,7 @@ def main():
         out = aire_local.updates_dir() / f'{date.today():%Y-%m-%d}.md'
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(f'# Update check, {date.today():%d/%m/%Y}\n' + warning
-                       + f'\nRelease-note entries since {since:%d/%m/%Y} that name a feature or menu item the course teaches. '
+                       + f'\nRelease-note entries since {since:%d/%m/%Y} that probably change what the course says: they name a model, a menu path or a feature, or say something was renamed, moved, replaced or retired. Passing mentions are listed in one line per platform. '
                        'For each: confirm on screen, then edit the fact in this pull request (value, `source`, `checked`, change-log line) '
                        'or note that nothing changed.\n' + '\n'.join(lines) + '\n', encoding='utf-8')
         print('wrote', out)

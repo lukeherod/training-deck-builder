@@ -94,15 +94,16 @@ def deep_merge(base, over):
 
 def apply_facts(platform, facts):
     """The bundled facts with this computer's confirmed ones laid over them. A local fact wins
-    only while its `checked` date is newer than the bundled one's, so it retires itself once a
-    release carries the same confirmation. Each fact that came from here carries local: True."""
+    while its `checked` date is the same as or newer than the bundled one's (on the same day the
+    trainer's look is the later one), so it retires itself once a release carries a newer
+    confirmation. Each fact that came from here carries local: True."""
     for key, mine in local_facts(platform).items():
         theirs = facts.get(key)
         if theirs is None:
             facts[key] = {**mine, "local": True}
             continue
         a, b = parse_date(mine.get("checked")), parse_date(theirs.get("checked"))
-        if a and (b is None or a > b):
+        if a and (b is None or a >= b):
             facts[key] = {**deep_merge(theirs, {k: v for k, v in mine.items() if k != "log"}), "local": True}
     return facts
 

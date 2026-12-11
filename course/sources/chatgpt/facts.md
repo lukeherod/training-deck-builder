@@ -139,13 +139,13 @@ facts:
       paid: GPT-6 Sol (Plus, Pro, Business, Enterprise)
       free: GPT-6 Luna (Free, Go)
       pro_reasoning: GPT-6 Astra
-      work: GPT-6.1 Sol and GPT-6.1 Terra
+      work: GPT-6.2 Astra and GPT-6.2 Sol
     applies_to: [all]
     seen_in: release-notes
-    source: https://help.openai.com/en/articles/6825453-chatgpt-release-notes (07/10 and 26/10/2026)
-    checked: 16/11/2026
+    source: https://help.openai.com/en/articles/12003714-chatgpt-business-models-limits-2 (help page, read 11/12/2026)
+    checked: 11/12/2026
     used_in: [101.all, 201.all]
-    note: Not in the source deck. Reasoning runs from Instant to Extra High. Intelligent UI (visuals and small tools inside answers) arrived with GPT-6 on 07/10/2026.
+    note: 'Not in the source deck. Reasoning runs from Instant to Extra High. Intelligent UI (visuals and small tools inside answers) arrived with GPT-6 on 07/10/2026. Work and Codex offer GPT-6.2 Astra and Sol as they roll out (help page). The Chat model is not confirmed: the 23/11/2026 release note puts GPT-6.2 in the chat tab for Business, but the help page says regular Chat keeps its existing choices. Check on a Business screen.'
 
   path.settings:
     value: [Your name (bottom left), Settings]
@@ -290,3 +290,4 @@ Everything in the ChatGPT 101 and 201 that changes when OpenAI ships an update l
 | 18/11/2026 | name.platform | Added, for the shared 101 and 201 templates | Shared templates |
 | 18/11/2026 | connectors.visibility, name.agent, name.in_apps, path.memory | Added for the shared 101 and 201 templates, derived from facts already here; not yet checked | This file |
 | 19/11/2026 | name.models, name.reusable_instructions, name.saved_workspace, name.agent, name.hand_off, name.scheduled_run, path.settings, used_in on the 18 template keys | Template fixes: name.models is one sentence, with the plans under `by_plan`, so the template builds; singular forms (`one`); `available` on hand-off and agent; added name.scheduled_run (to confirm); path.settings as a menu path; used_in set to the whole course. New values unchecked | Shared template review |
+| 11/12/2026 | name.models | Confirmed on screen by a trainer (by_plan) | https://help.openai.com/en/articles/12003714-chatgpt-business-models-limits-2 (help page, read 11/12/2026) |

@@ -6,8 +6,55 @@
 #   A step is one of: {label: aria-label}, {role: button, name: text}, {text: visible text}, {press: Escape}.
 #   wait: seconds to let the screen settle before the capture (default 1.5).
 platforms:
-  claude: {start: "https://claude.ai/new"}
-  chatgpt: {start: "https://chatgpt.com/"}
-  copilot: {start: "https://m365.cloud.microsoft/chat"}
-  gemini: {start: "https://gemini.google.com/app"}
+  claude:
+    start: https://claude.ai/new
+  chatgpt:
+    start: https://chatgpt.com/
+  copilot:
+    start: https://m365.cloud.microsoft/chat
+  gemini:
+    start: https://gemini.google.com/app
 shots: {}
+highlights:
+  claude/home/step-1:
+    taken: '2026-12-11'
+    box:
+    - 633
+    - 300
+    - 1170
+    - 385
+  claude/model-picker/step-1:
+    taken: '2026-12-11'
+    box:
+    - 857
+    - 390
+    - 1110
+    - 638
+  claude/deep-research/step-1:
+    taken: '2026-12-11'
+    box:
+    - 645
+    - 491
+    - 842
+    - 516
+  claude/settings/step-1:
+    taken: '2026-12-11'
+    box:
+    - 12
+    - 461
+    - 226
+    - 485
+  claude/saved-workspace/step-1:
+    taken: '2026-12-11'
+    box:
+    - 1206
+    - 60
+    - 1291
+    - 87
+  claude/skills/step-3:
+    taken: '2026-12-11'
+    box:
+    - 634
+    - 20
+    - 830
+    - 300

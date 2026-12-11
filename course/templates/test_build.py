@@ -30,11 +30,12 @@ for spec in ["master.json", "test/claude-101-module-3.json"]:
     out = Path(tempfile.mkdtemp()) / "out.pptx"
     n = b.build(json.loads((here / spec).read_text(encoding="utf-8")), out)
     assert len(Presentation(out).slides) == n
-# full_prompt lands in the speaker notes; a missing screenshot id is listed
+# the notes point to the full prompt without repeating it (the workbook's leak check); a missing screenshot id is listed
 out = Path(tempfile.mkdtemp()) / "out.pptx"
 b.build({"slides": [{"layout": "prompt", "header": "x", "label": "Prompt / x", "prompt": "Short [...]", "full_prompt": "Whole text"},
                     {"layout": "walkthrough", "header": "x", "instruction": "Click", "screenshot": "test/nothing/step-1"}]}, out)
-assert "Whole text" in Presentation(out).slides[0].notes_slide.notes_text_frame.text
+notes = Presentation(out).slides[0].notes_slide.notes_text_frame.text
+assert "Whole text" not in notes and "in the workbook" in notes, notes
 # the workbook-generator gets the whole prompt from the copyables file, not the notes
 cps = json.loads(out.with_suffix(".copyables.json").read_text(encoding="utf-8"))
 assert cps == [{"id": "x", "label": "x", "slide": 1, "page": "", "text": "Whole text"}], cps

@@ -2,7 +2,7 @@
 name: training-deck-builder
 description: Builds AIRE AI 101 and 201 training decks (.pptx) on Claude, ChatGPT, Copilot or Gemini, and their screenshots, release-note checks and workbooks. Use for any client training deck.
 metadata:
-  version: 0.5.3
+  version: 0.6.0
   category: DELIVERY
   owner: luke
 dependencies:
@@ -122,7 +122,9 @@ Every walkthrough slide carries its screenshot in the .pptx. A deck with a label
 
 ### 7. Fonts
 
-Windows with PowerPoint: `powershell -ExecutionPolicy Bypass -File <course>/templates/embed_fonts.ps1 <deck>.pptx`. Anywhere else, skip it and say the fonts are not embedded: the deck must be opened where the fonts in `<course>/templates/fonts/` are installed, or embedded on Windows before it goes to the client.
+The build also writes `<deck>.pdf` beside the deck, with every AIRE font inside it (LibreOffice, in a profile of its own). The PDF is what goes to the client: it looks right on any computer. The build deletes a PDF that came out without Alfabet and says so. Without LibreOffice it says the PDF was not made: export one from PowerPoint on a computer with the AIRE fonts.
+
+The .pptx itself carries no fonts. Present it only where the fonts in `<course>/templates/fonts/` are installed. On Windows with PowerPoint, `powershell -ExecutionPolicy Bypass -File <course>/templates/embed_fonts.ps1 <deck>.pptx` embeds the ones PowerPoint can (Alfabet's licence allows viewing and printing only).
 
 ### 8. Trainer brief and report
 
@@ -134,11 +136,11 @@ A change request ("swap the example", "drop the daily brief") goes into `client.
 
 ## Output
 
-Files in `engagements/<deck>/`: the `.pptx`, its `.copyables.json`, `deck.json`, `client.md` and `trainer-brief.md`.
+Files in `engagements/<deck>/`: the `.pptx`, the `.pdf` for the client, the `.copyables.json`, `deck.json`, `client.md` and `trainer-brief.md`.
 
 **Keep the reply short.** Hand over the deck, not a report. Send the `.pptx` itself where the session can send files, otherwise give its path, and write no more than 3 lines:
 
-1. What was built, with the slide count.
+1. What was built, with the slide count. Send the PDF with the deck, and say it is the copy for the client.
 2. One line pointing at the brief, for example "Some details still need filling in, see `trainer-brief.md`."
 3. One offer, and only where there is a real one: `updates` for flagged facts, or `workbook` for the deck.
 

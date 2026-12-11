@@ -18,7 +18,7 @@ check "SKILL.md at the top"                 "test -f $SK/SKILL.md"
 check "name and description valid"          "$PY -c \"import yaml,re;m=yaml.safe_load(open('$SK/SKILL.md').read().split('---')[1]);assert m['name']=='training-deck-builder' and len(m['description'])<200\""
 check "house rules packaged"                "test -f $C/CLAUDE.md"
 check "course present"                      "test -f $C/101.md -a -f $C/201.md -a -d $C/sources -a -f $C/requirements.txt"
-check "40 screenshots"                      "test \$(find $C/templates/screenshots \( -name '*.png' -o -name '*.jpg' \) | wc -l) -eq 40"
+check "40 screenshots"                      "test \$(find $C/templates/screenshots -mindepth 3 -maxdepth 3 -type d | wc -l) -eq 40"
 check "fonts present"                       "test \$(ls $C/templates/fonts | wc -l) -ge 4"
 check "help page present and routed"        "test -f $SK/reference/help.md && grep -q 'reference/help.md' $SK/SKILL.md"
 missing=$($PY - "$SK" <<'PY'
@@ -76,7 +76,7 @@ assert any(Image.open(io.BytesIO(z.read(n))).convert('RGB').getpixel((10,10))==(
 
 echo "== updates"
 out=$($PY $C/sources/update_check.py --days 7 2>&1)
-if echo "$out" | grep -q "^0 flagged" && ! echo "$out" | grep -q INCOMPLETE; then ok "weekly check: nothing changed, no report needed"
+if echo "$out" | grep -q "^0 likely changes" && ! echo "$out" | grep -q INCOMPLETE; then ok "weekly check: nothing changed, no report needed"
 elif ls $HOME/.aire-training/updates/*.md >/dev/null 2>&1; then ok "weekly check writes to the trainer's folder"
 else bad "weekly check writes to the trainer's folder" "$(echo "$out"|tail -3)"; fi
 out=$($PY $C/sources/update_check.py --deck engagements/demo-chatgpt-101/deck.json 2>&1 | head -1); echo "$out" | grep -q "demo-chatgpt-101" && ok "deck check" || bad "deck check" "$out"
@@ -89,16 +89,35 @@ check "status"  "$PY $C/sources/aire_local.py status | grep -q 'confirmed facts'
 check "export"  "$PY $C/sources/aire_local.py export $T/export.zip && test -s $T/export.zip"
 check "import into a new session" "HOME=$T/home2 $PY $C/sources/aire_local.py import $T/export.zip && test -f $T/home2/.aire-training/facts/chatgpt.yaml"
 
+echo "== PDF and highlights"
+$PY $C/templates/build_deck.py engagements/demo-chatgpt-101/deck.json engagements/demo-chatgpt-101/pdf.pptx > $T/pdf.log 2>&1
+if command -v soffice >/dev/null 2>&1; then
+  check "a PDF with the AIRE fonts beside the deck" "test -f engagements/demo-chatgpt-101/pdf.pdf && grep -q 'Alfabet' engagements/demo-chatgpt-101/pdf.pdf"
+else
+  check "no LibreOffice: says the PDF was not made" "grep -q 'PDF not made' $T/pdf.log"
+fi
+$PY $C/templates/capture_screenshots.py --add chatgpt/memory/step-1 $T/good.png --highlight 100,100,400,300 > /dev/null 2>&1
+check "a highlight is recorded with its capture" "grep -q 'chatgpt/memory/step-1' $HOME/.aire-training/screenshots.yaml"
+check "the build dims the screenshot and outlines the box" "$PY -c \"
+import sys; sys.path.insert(0, '$C/templates'); import build_deck
+build_deck.SHOTS = build_deck.HERE / 'screenshots'
+from PIL import Image
+im = Image.open(build_deck.screenshot('chatgpt/memory/step-1')).convert('RGB')
+assert im.getpixel((250, 200)) == (30, 120, 200), 'box kept bright'
+assert sum(im.getpixel((1000, 700))) < sum((30, 120, 200)), 'rest dimmed'\""
+! $PY $C/templates/capture_screenshots.py --add chatgpt/memory/step-1 $T/good.png --highlight 0,0,5000,10 >/dev/null 2>&1 && ok "a box outside the image is refused" || bad "a box outside the image is refused"
+
 echo "== Release notes read in the browser"
 check "package records its version"      "test -f $C/RELEASE.yaml"
 $PY $C/templates/build_deck.py $C/examples/sample-projects-claude-101/deck.json $T/rel.pptx > $T/rel.log 2>&1
 check "every build says which version built it" "grep -q 'Course v' $T/rel.log"
 TODAY=$($PY -c "import datetime;print(datetime.date.today().strftime('%B %-d, %Y'))")
-printf '[{"type":"text","text":"[navigate] Navigated to x"},{"type":"text","text":"[get_page_text] Title: ChatGPT release notes\\nURL: x\\nSource element: <article>\\n---\\n%s\\nGPT-6.2, now in the chat tab\\nWe are rolling out GPT-6.2 for Business.\\n"}]' "$TODAY" > $T/page.json
+printf '[{"type":"text","text":"[navigate] Navigated to x"},{"type":"text","text":"[get_page_text] Title: ChatGPT release notes\\nURL: x\\nSource element: <article>\\n---\\n%s\\nRetiring Advanced and Standard Voice\\nWe are retiring Advanced voice. GPT-Live replaces it.\\n"}]' "$TODAY" > $T/page.json
 check "a page saved by Chrome is taken in" "$PY $C/sources/update_check.py --use-page https://help.openai.com/en/articles/6825453-chatgpt-release-notes $T/page.json | grep -q 'kept 1 dated'"
 check "pages list shows it as read"         "$PY $C/sources/update_check.py --pages | grep -A3 chatgpt | grep -q '\"read_in_browser\": \"[0-9]'"
 $PY $C/sources/update_check.py --days 3 > $T/wk.log 2>&1
-check "a model change flags the model fact" "grep -q 'name.models' $HOME/.aire-training/updates/*.md"
+check "a retirement flags the fact it changes" "grep -q 'name.voice' $HOME/.aire-training/updates/*.md"
+check "model names are matched, not the whole sentence" "$PY $C/sources/update_check.py --terms chatgpt | grep -q '\"gpt-6\"'"
 check "term list for a web fetch"           "$PY $C/sources/update_check.py --terms claude | grep -q since"
 
 echo "== Safety"

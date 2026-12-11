@@ -14,7 +14,8 @@ Everyone takes screenshots the same way, with or without the repository. A new c
 
 - **Never sign in for the trainer, never type a password.** At a sign-in page, stop, tell them which tab and which account (the AIRE training account for that platform), and wait until they say it is done.
 - **AIRE training accounts or neutral sample data only.** Look at every new capture before filing it. A client name, a real person's email, real chat history or a client file name: delete the file and say what showed.
-- **Blur before every capture.** Past chats and email addresses are blurred by the page script in Route A step 4, or by the capture script in Route B.
+- **Blur before every capture.** Past chats, email addresses and the trainer's own name (the greeting, such as "Back at it, <name>", and the account button) are blurred: by the page script in Route A step 4 where it can run, or in the saved image with Pillow where it cannot (claude.ai and claude.com refuse page scripts). Also cover browser-extension icons that sit over the page, such as Grammarly. Pinned or recent chat titles are history: blur them.
+- **Highlight what to click.** Every capture records the box around the part of the screen its instruction asks the reader to click or look at, in the saved image's pixels: `--highlight x0,y0,x1,y1` with `--add`. The build dims the rest of the screenshot and outlines the box in AIRE Orange. A box belongs to its capture: a retaken screenshot needs its own.
 - **Look, open and click only.** Never send a message, save a setting, upload or delete. Close any dialog you opened.
 - **A screen that no longer matches its slide** (renamed menu, missing option): skip it, report the id and what the screen shows. The fact behind it may be out of date (`facts.md`).
 
@@ -39,7 +40,7 @@ Uses the trainer's own Chrome, where they are already signed in.
    ```
    Take the screenshot with `computer` action `screenshot` and `save_to_disk: true`. Look at it. If it passes the rules, file it:
    ```
-   <python> <course>/templates/capture_screenshots.py --add <id> <saved screenshot path>
+   <python> <course>/templates/capture_screenshots.py --add <id> <saved screenshot path> --highlight <x0,y0,x1,y1>
    ```
    The script refuses an image under 1200 px wide: then use Route B for that id.
 5. **Close the tabs you opened** when the platform is done.

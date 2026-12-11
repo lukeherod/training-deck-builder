@@ -436,9 +436,47 @@ def screenshot(shot):
     p = Path(shot)
     if p.suffix and p.exists(): return p
     found = aire_local.newest_shot(shot, aire_local.shots_dir(), SHOTS)  # a trainer's newer capture wins
-    if found: return found
+    if found:
+        mark = highlights().get(shot) or {}
+        if str(mark.get("taken")) == found.stem and mark.get("box"):  # a box only fits the capture it was drawn on
+            return highlight_shot(found, mark["box"])
+        return found
     MISSING.append(shot)
     return None
+
+_HIGHLIGHTS = None
+
+
+def highlights():
+    """{id: {"taken": "yyyy-mm-dd", "box": [x0, y0, x1, y1]}}: what each screenshot asks the reader to click,
+    from the course's screenshots.yaml with the trainer's own laid over it."""
+    global _HIGHLIGHTS
+    if _HIGHLIGHTS is None:
+        import yaml
+        _HIGHLIGHTS = {}
+        for f in (HERE / "screenshots.yaml", aire_local.recipes_file()):
+            if f.exists():
+                _HIGHLIGHTS.update((yaml.safe_load(f.read_text(encoding="utf-8")) or {}).get("highlights") or {})
+    return _HIGHLIGHTS
+
+
+def highlight_shot(path, box):
+    """The screenshot dimmed, with the box at full brightness and an AIRE Orange outline. Written to a
+    temporary file: the library keeps the plain capture."""
+    import tempfile
+    from PIL import Image, ImageDraw, ImageEnhance
+    im = Image.open(path).convert("RGB")
+    w, h = im.size
+    pad = max(6, w // 220)
+    x0, y0, x1, y1 = max(0, box[0] - pad), max(0, box[1] - pad), min(w, box[2] + pad), min(h, box[3] + pad)
+    mask = Image.new("L", im.size, 0)
+    ImageDraw.Draw(mask).rounded_rectangle((x0, y0, x1, y1), radius=pad * 2, fill=255)
+    out = Image.composite(im, ImageEnhance.Brightness(im).enhance(0.42), mask)
+    ImageDraw.Draw(out).rounded_rectangle((x0, y0, x1, y1), radius=pad * 2, outline=(0xDF, 0x6F, 0x2C), width=max(3, w // 420))
+    tmp = Path(tempfile.mkdtemp(prefix="aire-shot-")) / f"{Path(path).stem}.png"
+    out.save(tmp)
+    return tmp
+
 
 def walkthrough(slide, s, n):
     body_head(slide, s, n)
@@ -901,8 +939,9 @@ def build(spec, out, base=Path(".")):
         try: LAYOUTS[s["layout"]](slide, s, n)
         finally: L = base
         notes = s.get("notes", "")
-        if s.get("full_prompt"):  # for the trainer; the workbook gets it from the copyables file, never from notes
-            notes = (notes + "\n\n" if notes else "") + f"Full prompt ({s.get('label', '')}):\n{s['full_prompt']}"
+        if s.get("full_prompt"):  # point to it, never repeat it: the workbook's leak check refuses any notes text on its pages
+            notes = (notes + "\n\n" if notes else "") + (f"Full prompt: in the workbook under \"{s.get('label', '')}\", "
+                                                       "and in the deck's .copyables.json.")
         if notes: slide.notes_slide.notes_text_frame.text = notes
         if s.get("hidden"): slide._element.set("show", "0")
     for shot in MISSING: print(f"  missing screenshot: {shot}")
@@ -955,10 +994,44 @@ def set_theme(prs):
         master._element.find(qn("p:clrMap")).attrib.update({"bg1": "dk1", "tx1": "lt1", "bg2": "dk2", "tx2": "lt2"})
 
 
+def make_pdf(pptx):
+    """Write <deck>.pdf beside the deck with every AIRE font embedded, so it looks right on any computer.
+    Uses LibreOffice with the course fonts, in a profile of its own so nothing on the computer changes.
+    Returns the PDF path, or a reason it was not made. A PDF that came out without Alfabet is deleted:
+    a client must never get substitute fonts."""
+    import os, shutil, subprocess, tempfile
+    soffice = (shutil.which("soffice") or shutil.which("libreoffice")
+               or next((p for p in ["/Applications/LibreOffice.app/Contents/MacOS/soffice",
+                                    r"C:\Program Files\LibreOffice\program\soffice.exe"] if Path(p).exists()), None))
+    if not soffice:
+        return None, "LibreOffice is not installed: export it from PowerPoint (File > Export > PDF) on a computer with the AIRE fonts"
+    pptx = Path(pptx).resolve()
+    with tempfile.TemporaryDirectory() as tmp:
+        home = Path(tmp) / "home"
+        (home / ".fonts").mkdir(parents=True)
+        for f in (HERE / "fonts").glob("*.[ot]tf"):
+            shutil.copy(f, home / ".fonts" / f.name)
+        env = {**os.environ, "HOME": str(home)}
+        subprocess.run(["fc-cache", "-f"], env=env, capture_output=True) if shutil.which("fc-cache") else None
+        r = subprocess.run([soffice, "--headless", f"-env:UserInstallation=file://{Path(tmp, 'profile').as_posix()}",
+                            "--convert-to", "pdf", "--outdir", str(pptx.parent), str(pptx)],
+                           env=env, capture_output=True, text=True, timeout=600)
+    pdf = pptx.with_suffix(".pdf")
+    if not pdf.exists():
+        return None, f"LibreOffice did not write a PDF ({(r.stderr or r.stdout).strip()[:160]})"
+    if b"Alfabet" not in pdf.read_bytes():
+        pdf.unlink()
+        return None, "the PDF came out without the Alfabet font, so it was deleted: export it from PowerPoint on a computer with the AIRE fonts"
+    return pdf, None
+
+
 if __name__ == "__main__":
     spec_path, out = sys.argv[1], sys.argv[2]
     n = build(json.loads(Path(spec_path).read_text(encoding="utf-8")), out, Path(spec_path).parent)
     print(f"{out}: {n} slides")
+    if "--no-pdf" not in sys.argv:
+        pdf, why = make_pdf(out)
+        print(f"  PDF: {pdf}" if pdf else f"  PDF not made: {why}")
     release = HERE.parent / "RELEASE.yaml"  # written into every package by tools/build_skill.py
     if release.exists():
         import yaml

@@ -72,15 +72,15 @@ facts:
     value: [Fable, Opus, Sonnet, Haiku]
     applies_to: [all]
     seen_in: workbook
-    source: Anthropic help pages (Models overview; Model, effort and thinking settings)
-    checked: 12/11/2026
+    source: on screen, Claude Team (AIRE), 11/12/2026
+    checked: 11/12/2026
     used_in: [101.all, 201.all]
     roles:
       Fable: Your hardest work. The most autonomous model, for work that takes planning, not just reasoning.
       Opus: Specialised complex tasks. Deep reasoning for difficult problems.
       Sonnet: Everyday work. The versatile collaborator for most problems.
       Haiku: Instant answers. The most efficient model for small, routine requests.
-    note: A recent deck pairs models with effort ("Fable at any effort", "Opus at low effort", "Sonnet at high effort"). Admins can switch models off, Fable included. Opus costs twice as much per token as Sonnet.
+    note: A recent deck pairs models with effort ("Fable at any effort", "Opus at low effort", "Sonnet at high effort"). Admins can switch models off, Fable included. Opus costs twice as much per token as Sonnet. The picker shows Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5, with Effort in the same menu.
 
   name.effort_levels:
     value: [Low, Medium, High, Max]
@@ -198,40 +198,41 @@ facts:
     note: Add knowledge with the "+" in the project's knowledge panel. Share with "Share project", beside the project name.
 
   path.skills:
-    value: [Customize, Skills]
+    value: [Plugins (in the sidebar), Your plugins]
     alt: [Settings, Capabilities, Skills]
     applies_to: [all]
     seen_in: vendor
-    source: https://support.claude.com (Use skills in Claude)
-    checked: 12/11/2026
+    source: on screen, Claude Team (AIRE), 11/12/2026, with https://support.claude.com/en/articles/12512180-use-skills-in-claude
+    checked: 11/12/2026
     used_in: [101.all, 201.all]
-    note: A recent deck gives 3 ways to reach a skill. The "+" in the chat bar, "Customize" in the sidebar, or typing "/" in a chat. In the Office add-ins, type / in the Claude sidebar.
+    note: A recent deck gives 3 ways to reach a skill. The "+" in the chat bar, "Customize" in the sidebar, or typing "/" in a chat. In the Office add-ins, type / in the Claude sidebar. The sidebar shows Plugins where Customize was; skills also sit under + > Plugins in a chat.
 
   path.skills_upload:
-    value: [Customize, Skills, "+", Create skill, Upload a skill]
+    value: [Plugins (in the sidebar), Add, Upload plugin]
     applies_to: [all]
     seen_in: vendor
-    source: https://support.claude.com (Use skills in Claude)
-    checked: 12/11/2026
+    source: https://support.claude.com/en/articles/12512180-use-skills-in-claude (help page, read 11/12/2026)
+    checked: 11/12/2026
     used_in: [101.module-6]
+    note: Plugins replaced the Skills tab for uploads (changelog 20/11/2026, Team from 30/11/2026). Older sidebars still show Customize > Skills > + > Create skill > Upload a skill.
 
   path.plugins:
-    value: Customize, in claude.ai
+    value: Plugins, in the sidebar (claude.ai/plugins)
     applies_to: [team, enterprise]
     seen_in: vendor
-    source: https://support.claude.com (Connectors, skills and plugins)
-    checked: 12/11/2026
+    source: https://support.claude.com/en/articles/12512180-use-skills-in-claude (help page, read 11/12/2026)
+    checked: 11/12/2026
     used_in: [201.day1-module-5]
-    note: A plugin bundles several skills and connectors. Owners choose which plugins members can add.
+    note: A plugin bundles several skills and connectors. Owners choose which plugins members can add. Was Customize, in claude.ai, before the single Plugins page (changelog 20/11/2026).
 
   path.m365_connector:
-    value: ["+", Connectors, Microsoft 365]
+    value: [+, Plugins, Connectors, Microsoft 365]
     applies_to: [team, enterprise]
     seen_in: vendor
-    source: https://support.claude.com (Microsoft 365 connector)
-    checked: 12/11/2026
+    source: on screen, Claude Team (AIRE), 11/12/2026
+    checked: 11/12/2026
     used_in: [101.module-1, 101.module-2]
-    note: The "+" is in the message box. Connect once in Customize, Connectors. Needs one-time consent from the Microsoft 365 Global Admin. Reads SharePoint, OneDrive, Outlook and Teams with the user's own permissions; read only by default. A recent deck adds SharePoint shortcuts in OneDrive.
+    note: The "+" is in the message box. Connect once in Customize, Connectors. Needs one-time consent from the Microsoft 365 Global Admin. Reads SharePoint, OneDrive, Outlook and Teams with the user's own permissions; read only by default. A recent deck adds SharePoint shortcuts in OneDrive. Connectors moved under + > Plugins in the chat box.
 
   connectors.visibility:
     value: Connectors only see what you can already see.
@@ -391,3 +392,8 @@ New features from the release notes that are not in the course yet. Each one is 
 | 18/11/2026 | name.platform, path.custom_instructions, name.in_apps | Added name.platform. Renamed path.custom_instructions_field and name.office_addins to the shared template keys | Shared 101 and 201 templates |
 | 18/11/2026 | name.connected_apps, name.agent | Added for the shared 101 and 201 templates, derived from facts already here; not yet checked | This file |
 | 19/11/2026 | name.reusable_instructions, name.saved_workspace, name.agent, name.hand_off, name.scheduled_run, path.settings, limit.context_window, used_in on the 18 template keys | Template fixes: singular forms (`one`); `available` on hand-off and agent; added name.scheduled_run; path.settings as a menu path; context window reworded to open a sentence (CONTESTED note kept); used_in set to the whole course. New values unchecked | Shared template review |
+| 11/12/2026 | path.skills_upload | Confirmed on screen by a trainer (value) | https://support.claude.com/en/articles/12512180-use-skills-in-claude (help page, read 11/12/2026) |
+| 11/12/2026 | path.plugins | Confirmed on screen by a trainer (value) | https://support.claude.com/en/articles/12512180-use-skills-in-claude (help page, read 11/12/2026) |
+| 11/12/2026 | path.skills | Confirmed on screen by a trainer (value) | on screen, Claude Team (AIRE), 11/12/2026, with https://support.claude.com/en/articles/12512180-use-skills-in-claude |
+| 11/12/2026 | path.m365_connector | Confirmed on screen by a trainer (value) | on screen, Claude Team (AIRE), 11/12/2026 |
+| 11/12/2026 | name.models | Confirmed on screen by a trainer (value) | on screen, Claude Team (AIRE), 11/12/2026 |

@@ -118,13 +118,18 @@ def main(argv):
 
     mine = src / "screenshots.yaml"
     if mine.exists():
-        theirs = (yaml.safe_load(mine.read_text(encoding="utf-8")) or {}).get("shots") or {}
+        mine_book = yaml.safe_load(mine.read_text(encoding="utf-8")) or {}
+        theirs = mine_book.get("shots") or {}
+        marks = mine_book.get("highlights") or {}
         target = COURSE / "templates" / "screenshots.yaml"
         text = target.read_text(encoding="utf-8")
         header = "".join(l for l in text.splitlines(keepends=True) if l.startswith("#"))
         book = yaml.safe_load(text) or {}
         book["shots"] = {**(book.get("shots") or {}), **theirs}
-        if theirs:
+        book["highlights"] = {**(book.get("highlights") or {}), **marks}
+        if marks:
+            changed.append(f"{len(marks)} screenshot highlights")
+        if theirs or marks:
             changed.append(f"{len(theirs)} capture recipes")
             if not dry:
                 write_lf(target, header + yaml.safe_dump(book, sort_keys=False, allow_unicode=True))
@@ -139,9 +144,12 @@ def main(argv):
         bundled = yaml.safe_load(text.split("---")[1])["facts"]
         for key, fact in ((yaml.safe_load(ff.read_text(encoding="utf-8")) or {}).get("facts") or {}).items():
             a, b = aire_local.parse_date(fact.get("checked")), aire_local.parse_date((bundled.get(key) or {}).get("checked"))
-            if not a or (b and a <= b):
+            if not a or (b and a < b):
                 continue
             merged = aire_local.deep_merge(bundled.get(key) or {}, {k: v for k, v in fact.items() if k not in KEEP})
+            before = (bundled.get(key) or {}).get("note")
+            if fact.get("note") and before and before not in fact["note"]:
+                merged["note"] = f"{before} {fact['note']}"  # a trainer's note adds to what the fact already says
             new_text = set_fact(text, key, {k: merged[k] for k in fact if k not in KEEP})
             if new_text is None:
                 changed.append(f"SKIPPED {platform} {key}: not in facts.md, add it by hand")

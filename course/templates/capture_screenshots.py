@@ -253,6 +253,18 @@ def main(argv):
             sys.exit(f"{src} is {im.width} px wide; the library needs 1200 or more. Take it at 1440 x 900, or use the capture window.")
         out.parent.mkdir(parents=True, exist_ok=True)
         im.convert("RGB").save(out)
+        if opt("--highlight"):  # the part of the screen the step asks the reader to click: x0,y0,x1,y1 in this image
+            box = [int(v) for v in opt("--highlight").split(",")]
+            if len(box) != 4 or not (0 <= box[0] < box[2] <= im.width and 0 <= box[1] < box[3] <= im.height):
+                sys.exit(f"--highlight must be x0,y0,x1,y1 inside the {im.width} x {im.height} image")
+            book_file = (Path(opt("--library")).parent / "screenshots.yaml") if opt("--library") else aire_local.recipes_file()
+            text = book_file.read_text(encoding="utf-8") if book_file.exists() else ""
+            header = "".join(l for l in text.splitlines(keepends=True) if l.startswith("#"))
+            book = yaml.safe_load(text) or {}
+            book.setdefault("highlights", {})[shot] = {"taken": f"{today:%Y-%m-%d}", "box": box}
+            book_file.parent.mkdir(parents=True, exist_ok=True)
+            book_file.write_text(header + yaml.safe_dump(book, sort_keys=False, allow_unicode=True), encoding="utf-8")
+            print(f"highlight {box} recorded in {book_file}")
         return print(f"saved {out}")
     if "--json" in argv:
         starts = (yaml.safe_load(RECIPES.read_text(encoding="utf-8")) or {}).get("platforms", {})
