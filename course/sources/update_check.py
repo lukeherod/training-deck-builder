@@ -21,26 +21,75 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import aire_local  # facts confirmed on this computer count, and reports go to the trainer's own folder
 
 ROOT = Path(__file__).resolve().parent.parent
-PAGES = {   # platform: [(kind, url)]
-    'claude': [('page', 'https://support.claude.com/en/articles/12138966-release-notes.md')],
+PAGES = {   # platform: [(kind, url)]. A page the script cannot reach is read in the trainer's browser instead.
+    'claude': [('page', 'https://claude.com/changelog')],   # support.claude.com's release notes redirect here
+    'chatgpt': [('page', 'https://help.openai.com/en/articles/6825453-chatgpt-release-notes')],  # refuses scripts
     'copilot': [('page', 'https://learn.microsoft.com/en-us/microsoft-365-copilot/release-notes')],
     'gemini': [('page', 'https://gemini.google/release-notes/'),
                ('atom', 'https://workspaceupdates.googleblog.com/feeds/posts/default')],
 }
-BROWSER_ONLY = {'chatgpt': 'https://help.openai.com/en/articles/6825453-chatgpt-release-notes'}
+OPEN_IN_BROWSER = {  # the page a person reads, where it differs from what the script fetches
+    'https://workspaceupdates.googleblog.com/feeds/posts/default': 'https://workspaceupdates.googleblog.com/',
+}
+BROWSER_ONLY = {}  # every platform now runs through the same matching, whether the script or the browser read the page
+FRESH_DAYS = 2      # a page read in the browser counts for this long
 CHANGE_WORDS = ['renamed', 'now called', 'formerly', 'moved to', 'retire', 'deprecat', 'replac']
 STOP = {'settings', 'profile', 'more', 'home', 'new chat', 'chat', 'search', 'tools', 'files', 'apps', 'help',
         # app names: every Microsoft and Google entry names one, so they flag everything
         'word', 'excel', 'powerpoint', 'outlook', 'teams', 'onenote', 'sharepoint', 'onedrive', 'gmail', 'docs', 'sheets', 'slides', 'google drive'}
-M = 'January|February|March|April|May|June|July|August|September|October|November|December'
-DATE = re.compile(rf'^\W*(?:Week of\s+)?(?:({M})\s+(\d{{1,2}}),?\s+(20\d\d)|(\d{{1,2}})\s+({M}),?\s+(20\d\d)|(20\d\d)[.-](\d\d)[.-](\d\d))\b', re.M)
+M = 'January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept|Sep|Oct|Nov|Dec'
+DATE = re.compile(rf'^\W*(?:Week of\s+)?(?:(?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day,?\s+)?(?:({M})\s+(\d{{1,2}}),?\s+(20\d\d)|(\d{{1,2}})\s+({M}),?\s+(20\d\d)|(20\d\d)[.-](\d\d)[.-](\d\d))\b', re.M)
+MODEL = r'\b(?:[A-Z][A-Za-z]*-\d+(?:\.\d+)?(?: [A-Z][a-z]+)?|(?:Opus|Sonnet|Haiku|Gemini|Fable|Mythos) \d+(?:\.\d+)?)'
 ITEM = re.compile(r'\n(?=[^\n]{5,200}\[(?:Windows|Web|Mac|iOS|Android|Linux)[^\]]*\]\s*\n)')  # Copilot: one item per "Title [Web]" line
+
+
+def page_cache(url):
+    return aire_local.pages_dir() / (re.sub(r'[^a-z0-9]+', '-', url.lower()).strip('-')[:120] + '.txt')
+
+
+def cached(url):
+    """Text of a page read in the browser within FRESH_DAYS, or None."""
+    f = page_cache(url)
+    if f.exists() and (datetime.now() - datetime.fromtimestamp(f.stat().st_mtime)).days < FRESH_DAYS:
+        return f.read_text(encoding='utf-8')
+    return None
 
 
 @functools.lru_cache(maxsize=None)  # one read per page per run, however many decks
 def fetch(url):
+    text = cached(url)
+    if text is not None:
+        return text
     req = urllib.request.Request(url, headers={'User-Agent': 'AIRE-training-update-check'})
     return urllib.request.urlopen(req, timeout=60).read().decode('utf-8', 'replace')
+
+
+def use_page(url, path):
+    """Keep the text of a page read in the browser, for the check and every build in the next FRESH_DAYS.
+    Takes plain text, or the JSON a browser tool saves ([{"type": "text", "text": ...}])."""
+    raw = Path(path).read_text(encoding='utf-8')
+    try:
+        data = json.loads(raw)
+        parts = [x.get('text', '') for x in data] if isinstance(data, list) else [data.get('text', raw)]
+        # a batch of browser steps saves one part per step: keep the page text, drop "[navigate] ..." and the like
+        parts = [re.sub(r'\A\[get_page_text\]\s*', '', t) for t in parts if not re.match(r'\[(?!get_page_text)[a-z_:]+\]', t)]
+        raw = '\n'.join(parts)
+    except ValueError:
+        pass
+    raw = re.sub(r'(?m)^(?:Title|URL|Source element):[^\n]*\n(?=(?:(?:URL|Source element):[^\n]*\n)*---\n)', '', raw)
+    raw = re.sub(r'(?m)^(?:URL|Source element):[^\n]*\n', '', raw)
+    raw = re.sub(r'(?m)^---\n', '', raw, count=1)
+    dates = [d for d, _ in page_entries(raw)]
+    if not dates:
+        sys.exit(f'{path}: no dated entries found. Check it is the release-notes page for {url}.')
+    out = page_cache(url)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    aire_local.write_lf(out, raw)
+    return out, min(dates), max(dates), len(dates)
+
+
+def month_date(month, day, year):
+    return datetime.strptime(f'{month[:3]} {day} {year}', '%b %d %Y').date()
 
 
 def page_entries(raw):
@@ -52,8 +101,8 @@ def page_entries(raw):
     ms = list(DATE.finditer(text))
     for a, b in zip(ms, ms[1:] + [None]):
         m = a.groups()
-        d = (datetime.strptime(f'{m[0]} {m[1]} {m[2]}', '%B %d %Y').date() if m[0] else
-             datetime.strptime(f'{m[4]} {m[3]} {m[5]}', '%B %d %Y').date() if m[3] else date(int(m[6]), int(m[7]), int(m[8])))
+        d = (month_date(m[0], m[1], m[2]) if m[0] else
+             month_date(m[4], m[3], m[5]) if m[3] else date(int(m[6]), int(m[7]), int(m[8])))
         body = text[a.end(): b.start() if b else len(text)]
         for item in ITEM.split(body):
             yield d, re.sub(r'\s+', ' ', item).strip()
@@ -84,6 +133,12 @@ def terms(platform):
     for key, f in facts.items():
         if key.split('.')[0] in ('name', 'path', 'setting') and key != 'name.platform':  # the product name matches every entry
             walk(f.get('value'), key)
+            if 'model' in key:  # release notes name a new version ("GPT-6.2 Astra"), never the course's whole sentence
+                text = json.dumps([f.get('value'), f.get('by_plan')])
+                for name in set(re.findall(MODEL, text)):
+                    out.setdefault(name.lower(), set()).add(key)                     # GPT-6 Sol, Opus 5
+                    stem = re.match(r'\D*\d+', name).group(0)                         # GPT-6 or Gemini 4: matches GPT-6.2 too
+                    out.setdefault(stem.lower(), set()).add(key)
     return out, facts
 
 
@@ -94,9 +149,16 @@ def flagged_entries(platform, since, words):
     for kind, url in PAGES.get(platform, []):
         try:  # parsing is inside the try: a malformed feed must report like an unreachable page, not crash the run
             raw = fetch(url)
-            entries = list(atom_entries(raw) if kind == 'atom' else page_entries(raw))
+            is_feed = raw.lstrip()[:200].startswith('<?xml') or '<feed' in raw[:500]
+            entries = list(atom_entries(raw) if is_feed else page_entries(raw))
         except Exception as e:
-            yield None, f'Could not read {url}: {e}. Read it in a browser.', [], [], url; continue
+            yield None, (f'Could not read {url}: {str(e)[:120]}. Open {OPEN_IN_BROWSER.get(url, url)} in the browser '
+                         f'and pass its text with --use-page {url} <file>.'), [], [], url; continue
+        if not entries:
+            yield None, f'{url}: the page held no dated entries. Open {OPEN_IN_BROWSER.get(url, url)} and check it loaded.', [], [], url; continue
+        if cached(url) is not None and min(d for d, _ in entries) > since:
+            yield None, (f'{url}: the text read in the browser only goes back to {min(d for d, _ in entries):%d/%m/%Y}, '
+                         f'so entries from {since:%d/%m/%Y} to then were not checked. Expand or scroll the page and read it again.'), [], [], url
         for d, text in entries:
             if d < since or text[:80] in seen or text.startswith('Updates released between'): continue
             seen.add(text[:80])
@@ -152,6 +214,24 @@ def deck_main(paths):
 
 def main():
     if '--deck' in sys.argv: return deck_main(sys.argv[sys.argv.index('--deck') + 1:])
+    if '--pages' in sys.argv:  # what to read in the browser: every source, and whether a fresh copy is already kept
+        rows = [{'platform': p, 'source': u, 'open': OPEN_IN_BROWSER.get(u, u),
+                 'read_in_browser': (f'{datetime.fromtimestamp(page_cache(u).stat().st_mtime):%d/%m/%Y %H:%M}'
+                                     if cached(u) is not None else None)}
+                for p, srcs in PAGES.items() for _, u in srcs]
+        return print(json.dumps(rows, indent=1))
+    if '--terms' in sys.argv:  # the features and menu items the course teaches, for reading a page some other way
+        platform = sys.argv[sys.argv.index('--terms') + 1]
+        words, facts = terms(platform)
+        checked = [aire_local.parse_date(f.get('checked')) for f in facts.values()]
+        since = min((c for c in checked if c), default=date.today() - timedelta(days=30))
+        return print(json.dumps({'platform': platform, 'since': f'{since:%d/%m/%Y}',
+                                 'sources': [OPEN_IN_BROWSER.get(u, u) for _, u in PAGES.get(platform, [])],
+                                 'terms': sorted(words)}, indent=1))
+    if '--use-page' in sys.argv:
+        i = sys.argv.index('--use-page')
+        out, first, last, n = use_page(sys.argv[i + 1], sys.argv[i + 2])
+        return print(f'kept {n} dated entries, {first:%d/%m/%Y} to {last:%d/%m/%Y}, for {sys.argv[i + 1]} ({out})')
     days = int(sys.argv[sys.argv.index('--days') + 1]) if '--days' in sys.argv else 7
     since = date.today() - timedelta(days=days)
     lines, flagged, unread = [], 0, []

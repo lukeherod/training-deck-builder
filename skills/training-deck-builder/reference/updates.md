@@ -4,12 +4,16 @@ Everyone runs this the same way, with or without the repository. The check only 
 
 ## Steps
 
-1. **Run the check.** From the repository root, with the certificate line from SKILL.md set:
+1. **Run the check** over the window since the facts were last confirmed. `<python> <course>/sources/update_check.py --terms <platform>` gives each platform's `since` date; use the oldest:
    ```
-   <python> <course>/sources/update_check.py --days 7
+   <python> <course>/sources/update_check.py --days <days back to that date>
    ```
-   Use `--days 30` when the person asks for a longer window. It lists each release-note entry that names a fact the decks use, with the facts and sections, and writes the report to `<local>/updates/<yyyy-mm-dd>.md`. Claude, Copilot and Gemini are fetched by the script. If it prints `INCOMPLETE`, those platforms were not checked: read their release notes with a web fetch or in the browser instead, and say which ones you read that way.
-2. **ChatGPT by hand.** Its help centre refuses scripts. Open https://help.openai.com/en/articles/6825453-chatgpt-release-notes in the built-in browser (`preview_start` with the URL, then `get_page_text`). It needs no sign-in. Take the entries since the oldest `checked` date in the ChatGPT facts, match them against those facts, and replace the report's `## Chatgpt` section (in `<local>/updates/<yyyy-mm-dd>.md`) with the matches in the same format as the other platforms: date, entry, facts, effect on the course, source. List the entries that touch no fact in one line.
+   With the certificate line from SKILL.md set on a Mac. It matches every release-note entry against the features and menu items the course teaches, writes the report to `<local>/updates/<yyyy-mm-dd>.md`, and prints `INCOMPLETE` with each page it could not read. A page read earlier in the browser counts for 2 days (`--pages` lists them).
+2. **Read every page it could not, in this order, then run step 1 again.** Say which way each platform was read.
+   1. **Claude in Chrome, first.** Load its tools, open the page in a new tab and call `get_page_text`. When the result is saved to a file, hand it to the check: `<python> <course>/sources/update_check.py --use-page <source url> <file>`. It prints the date range it kept; when that does not reach back to the `since` date, scroll or expand the page and read it again. This works for the ChatGPT release notes and the Gemini app release notes. Close the tab after.
+   2. **A web fetch, where Chrome cannot hand the page over.** `get_page_text` takes only the first entry on the Claude changelog (claude.com/changelog), Microsoft Learn and the Google Workspace updates blog. Fetch those pages instead, giving the platform's `terms` from `--terms`: ask for every entry since the `since` date that names a term, or renames, retires, moves or replaces a feature, menu, setting or model, and follow "View more" or the next page until the dates pass `since`. Add the matches to that platform's section of the report in the same format, marked "(read by web fetch)".
+   3. **Neither works:** that platform stays unchecked. Say so in the report and the reply; never describe the check as clean.
+   Never run JavaScript on claude.ai or claude.com, and never sign in for the trainer.
 3. **Open pull requests (course owner only).** If `gh` is signed in with access to the repository, `gh pr list --search "update check"` and say which facts each one flags. Otherwise skip this step without comment: most trainers have no access, and the local results are complete without it.
 4. **For each flagged fact:** say what changed and which decks use it (`grep -rl "facts.<key>" <course>/examples engagements 2>/dev/null`). To confirm it on screen, open the platform in the built-in browser. If a sign-in page shows, ask the person to sign in there themselves, then look and click only (the rules in `screenshots.md`). Retake the fact's screenshot with `screenshots` afterwards.
 5. **Record the fact only when the screen confirms it**, in the trainer's own folder:

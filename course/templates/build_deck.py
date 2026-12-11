@@ -959,6 +959,16 @@ if __name__ == "__main__":
     spec_path, out = sys.argv[1], sys.argv[2]
     n = build(json.loads(Path(spec_path).read_text(encoding="utf-8")), out, Path(spec_path).parent)
     print(f"{out}: {n} slides")
+    release = HERE.parent / "RELEASE.yaml"  # written into every package by tools/build_skill.py
+    if release.exists():
+        import yaml
+        from datetime import date, datetime
+        r = yaml.safe_load(release.read_text(encoding="utf-8")) or {}
+        age = (date.today() - datetime.strptime(str(r.get("released")), "%d/%m/%Y").date()).days
+        print(f"  Course v{r.get('version')}, released {r.get('released')} ({age} days ago)")
+        if age > 30:
+            print(f"  check: this copy of the course is {age} days old. Ask the course owner for the latest version, "
+                  "and run updates before the deck goes to a client")
     sys.path.insert(0, str(HERE.parent / "sources"))  # every build checks its facts against the latest release notes
     import update_check
     update_check.deck_main([spec_path])

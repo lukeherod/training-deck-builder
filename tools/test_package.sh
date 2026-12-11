@@ -89,6 +89,18 @@ check "status"  "$PY $C/sources/aire_local.py status | grep -q 'confirmed facts'
 check "export"  "$PY $C/sources/aire_local.py export $T/export.zip && test -s $T/export.zip"
 check "import into a new session" "HOME=$T/home2 $PY $C/sources/aire_local.py import $T/export.zip && test -f $T/home2/.aire-training/facts/chatgpt.yaml"
 
+echo "== Release notes read in the browser"
+check "package records its version"      "test -f $C/RELEASE.yaml"
+$PY $C/templates/build_deck.py $C/examples/sample-projects-claude-101/deck.json $T/rel.pptx > $T/rel.log 2>&1
+check "every build says which version built it" "grep -q 'Course v' $T/rel.log"
+TODAY=$($PY -c "import datetime;print(datetime.date.today().strftime('%B %-d, %Y'))")
+printf '[{"type":"text","text":"[navigate] Navigated to x"},{"type":"text","text":"[get_page_text] Title: ChatGPT release notes\\nURL: x\\nSource element: <article>\\n---\\n%s\\nGPT-6.2, now in the chat tab\\nWe are rolling out GPT-6.2 for Business.\\n"}]' "$TODAY" > $T/page.json
+check "a page saved by Chrome is taken in" "$PY $C/sources/update_check.py --use-page https://help.openai.com/en/articles/6825453-chatgpt-release-notes $T/page.json | grep -q 'kept 1 dated'"
+check "pages list shows it as read"         "$PY $C/sources/update_check.py --pages | grep -A3 chatgpt | grep -q '\"read_in_browser\": \"[0-9]'"
+$PY $C/sources/update_check.py --days 3 > $T/wk.log 2>&1
+check "a model change flags the model fact" "grep -q 'name.models' $HOME/.aire-training/updates/*.md"
+check "term list for a web fetch"           "$PY $C/sources/update_check.py --terms claude | grep -q since"
+
 echo "== Safety"
 check "nothing written into the installed skill" "test \$(find $SK -newer $T/start -type f | wc -l) -eq 0"
 mkdir -p $T/bare && cp -r $SK/scripts $T/bare/ && chmod -R u+w $T/bare

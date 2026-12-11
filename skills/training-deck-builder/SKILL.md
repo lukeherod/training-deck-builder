@@ -2,7 +2,7 @@
 name: training-deck-builder
 description: Builds AIRE AI 101 and 201 training decks (.pptx) on Claude, ChatGPT, Copilot or Gemini, and their screenshots, release-note checks and workbooks. Use for any client training deck.
 metadata:
-  version: 0.5.2
+  version: 0.5.3
   category: DELIVERY
   owner: luke
 dependencies:
@@ -53,7 +53,7 @@ Before starting, check what is available and say what will be skipped:
 - **Working folder (required).** `<skill>` below is the folder holding this SKILL.md. Treat it and `<course>` as read only: an upgrade replaces them. Build into `engagements/<deck>/` under the folder the trainer is working in, never under `<skill>` or `<course>`.
 - **Trainer's own folder (writable).** `<local>` is `$AIRE_LOCAL`, or `.aire-training` in the home folder. Every screenshot this trainer takes, every fact they confirm on screen and every release-note report goes here, and every build reads it ahead of `<course>`. That is how `screenshots` and `updates` work the same for everyone, with or without the repository. In a chat session that runs in the cloud rather than on the trainer's computer, `<local>` lasts only for that conversation: after a `screenshots` or `updates` run, export it (`<python> <course>/sources/aire_local.py export`) and send the trainer the zip to keep and pass to the course owner. If the trainer attaches an earlier export, bring it in first with `aire_local.py import <zip>`.
 - **Web access (optional).** The build's release-note check and `updates` read vendor pages. On a Mac set `export SSL_CERT_FILE=$(<python> -c "import certifi;print(certifi.where())")` first, or every fetch fails with `CERTIFICATE_VERIFY_FAILED`.
-- **Claude in Chrome (optional).** Takes screenshots in the trainer's own signed-in Chrome. Without it, `screenshots` uses `<course>/templates/capture_screenshots.py`. ChatGPT's release notes are read in the built-in browser pane (`reference/updates.md`).
+- **Claude in Chrome (optional).** Takes screenshots in the trainer's own signed-in Chrome. Without it, `screenshots` uses `<course>/templates/capture_screenshots.py`. `updates` reads in it any release-notes page the script cannot reach, ChatGPT's included (`reference/updates.md`).
 - **Google Drive (optional).** Reads `client.md` and engagement files from the Drive folder. Without it, ask the trainer to paste them.
 
 Read `<course>/CLAUDE.md`. Its rules apply to every command.

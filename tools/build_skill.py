@@ -117,6 +117,9 @@ def main(argv):
                 if p.is_file() and "__pycache__" not in p.parts and "updates" not in p.relative_to(course).parts:
                     z.write(p, Path(SKILL.name) / "course" / p.relative_to(course)); n += 1
             z.write(ROOT / "CLAUDE.md", Path(SKILL.name) / "course" / "CLAUDE.md"); n += 1  # the house rules SKILL.md reads
+            from datetime import date as _d
+            z.writestr(str(Path(SKILL.name) / "course" / "RELEASE.yaml"),  # read by every build: how old this copy is
+                       f"version: '{version}'\nreleased: '{_d.today():%d/%m/%Y}'\n"); n += 1
     print(f"wrote {out.relative_to(ROOT)} ({out.stat().st_size // 1024} KB, {n} files"
           f"{', course left out' if lean else ', course included'})")
 

@@ -2,6 +2,17 @@
 
 All notable changes to this skill. Format follows Keep a Changelog. Newest first.
 
+## [0.5.3] - 2026-12-11
+
+### Added
+- `updates` reads release notes in the trainer's Chrome when the script cannot reach them, with no admin setting needed. `update_check.py --use-page <url> <file>` takes the page text Claude in Chrome saves and runs it through the same matching; it is kept for 2 days, so builds that day use it too. `--pages` lists every source and whether it has been read; `--terms <platform>` gives the terms and the `since` date for reading a page by web fetch where Chrome cannot hand it over.
+- Every package records its version and release date. Every build prints them, and warns once a copy is over 30 days old.
+
+### Fixed
+- Model changes were never flagged: the check looked for the course's whole sentence ("GPT-6 Sol on paid plans and ...") instead of the model names. It now matches names and families, so "GPT-6.2" flags `name.models`.
+- Short month names ("Dec 10, 2026") were not read as dates.
+- ChatGPT goes through the same matching as the other platforms instead of a separate manual step. Claude's release notes moved to claude.com/changelog.
+
 ## [0.5.2] - 2026-12-11
 
 ### Fixed

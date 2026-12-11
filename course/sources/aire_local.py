@@ -15,6 +15,7 @@ read this folder first. Everyone works the same way, with or without the reposit
                                         newer than the bundled fact, so a release that already
                                         carries the change takes over again on its own
     updates/<yyyy-mm-dd>.md             release-note reports
+    pages/<page>.txt                    release-note pages read in the browser, kept for 2 days
 
     python aire_local.py status
     python aire_local.py confirm <platform> <key> [--value <text or JSON>] [--set <field> <text or JSON>]...
@@ -50,6 +51,10 @@ def shots_dir():
 
 def recipes_file():
     return root() / "screenshots.yaml"
+
+
+def pages_dir():
+    return root() / "pages"
 
 
 def updates_dir():
