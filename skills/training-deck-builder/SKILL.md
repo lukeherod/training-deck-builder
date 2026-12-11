@@ -2,7 +2,7 @@
 name: training-deck-builder
 description: Builds AIRE AI 101 and 201 training decks (.pptx) on Claude, ChatGPT, Copilot or Gemini, and their screenshots, release-note checks and workbooks. Use for any client training deck.
 metadata:
-  version: 0.2.0
+  version: 0.3.0
   category: DELIVERY
   owner: luke
 dependencies:
@@ -40,13 +40,14 @@ Routing:
 
 Before starting, check what is available and say what will be skipped:
 
-- **Python with python-pptx, PyYAML and lxml (required).** `<python>` below means `.venv/bin/python` when it exists, otherwise `python3`. Missing packages: `<python> -m pip install -r requirements.txt`. Without Python, stop: nothing can be built.
-- **Repository (required).** Work from the folder with `101.md`, `201.md`, `sources/` and `templates/`. If you are elsewhere, ask where it is.
+- **Python with python-pptx, PyYAML and lxml (required).** `<python>` below means `.venv/bin/python` when it exists, otherwise `python3`. Missing packages: `<python> -m pip install -r <course>/requirements.txt`. Without Python, stop: nothing can be built.
+- **Course content (bundled).** This plugin carries the whole course. `<course>` below means `${CLAUDE_PLUGIN_ROOT}/course` when this is installed as a plugin, or `course/` when working in the repository. It holds `101.md`, `201.md`, `sources/`, `templates/`, `examples/` and `docs/`. Nothing needs cloning and no repository access is needed. The content updates when the plugin updates.
+- **Working folder (required).** The plugin folder is managed by the sync and must not be written to. Build into `engagements/<deck>/` under the folder the trainer is working in, never under `<course>`.
 - **Web access (optional).** The build's release-note check and `updates` read vendor pages. On a Mac set `export SSL_CERT_FILE=$(<python> -c "import certifi;print(certifi.where())")` first, or every fetch fails with `CERTIFICATE_VERIFY_FAILED`.
 - **Claude in Chrome (optional).** Takes screenshots in the trainer's own signed-in Chrome. Without it, `screenshots` uses `templates/capture_screenshots.py`. ChatGPT's release notes are read in the built-in browser pane (`reference/updates.md`).
 - **Google Drive (optional).** Reads `client.md` and engagement files from the Drive folder. Without it, ask the trainer to paste them.
 
-Read `CLAUDE.md`. Its rules apply to every command.
+Read `<course>/CLAUDE.md`. Its rules apply to every command.
 
 ## Workflow
 
@@ -71,7 +72,7 @@ From the request, the SOW and the client file: platform, level, modules, session
 
 - **A `client.md` exists:** read it. Copy it to `engagements/<deck>/client.md` if it came from Drive.
 - `<deck>` below is `<client slug>-<platform>-<level>`, for example `sample-projects-chatgpt-101`. The client slug is the `slug` in `client.md`.
-- **No file, but engagement notes:** draft `engagements/<deck>/client.md` from `sources/_template/client.md`. Every entry carries its source ("SOW", "survey 12/02/2027", "discovery call"). A worked example written from a use the client named is marked "AIRE, from <source>". Never invent a fact: a count, a date, a figure, a system, a meeting or a result. Anything not in the notes stays `[TO CONFIRM: what]`, and a slot with no grounded use stays empty. Show the draft with its open questions and wait for the trainer's yes.
+- **No file, but engagement notes:** draft `engagements/<deck>/client.md` from `<course>/sources/_template/client.md`. Every entry carries its source ("SOW", "survey 12/02/2027", "discovery call"). A worked example written from a use the client named is marked "AIRE, from <source>". Never invent a fact: a count, a date, a figure, a system, a meeting or a result. Anything not in the notes stays `[TO CONFIRM: what]`, and a slot with no grounded use stays empty. Show the draft with its open questions and wait for the trainer's yes.
 - **Nothing:** build a generic deck. Every slot takes its **Generic default**, labelled as a sample.
 - Check the licences: the plan in `client.md` against the facts' availability rules. Name any unit the plan cannot run.
 
@@ -88,7 +89,7 @@ Show the agenda and wait for a yes before writing the spec:
 Write `engagements/<deck>/deck.json` (generic decks: `engagements/generic-<platform>-<level>/deck.json`). Follow `reference/writing-the-spec.md` and the field rules in `reference/spec-format.md`. Then:
 
 ```
-<python> .claude/skills/training-deck-builder/scripts/check_spec.py engagements/<deck>/deck.json engagements/<deck>/client.md <platform> <101|201>
+<python> ${CLAUDE_PLUGIN_ROOT}/skills/training-deck-builder/scripts/check_spec.py engagements/<deck>/deck.json engagements/<deck>/client.md <platform> <101|201>
 ```
 
 Fix every ERROR. Read every warning and fix the ones that are mistakes.
@@ -96,7 +97,7 @@ Fix every ERROR. Read every warning and fix the ones that are mistakes.
 ### 5. Build
 
 ```
-<python> templates/build_deck.py engagements/<deck>/deck.json engagements/<deck>/<deck>.pptx
+<python> <course>/templates/build_deck.py engagements/<deck>/deck.json engagements/<deck>/<deck>.pptx
 ```
 
 `Spec errors:` lists each field over its limit or against house style: shorten that field and build again. The build writes `<deck>.copyables.json` beside the .pptx and prints the facts to confirm, the missing screenshots, a `Screenshots: <n> missing` line and the check-before-delivery list.
@@ -112,7 +113,7 @@ Every walkthrough slide carries its screenshot in the .pptx. A deck with a label
 
 ### 7. Fonts
 
-Windows with PowerPoint: `powershell -ExecutionPolicy Bypass -File templates/embed_fonts.ps1 <deck>.pptx`. Anywhere else, skip it and say the fonts are not embedded: the deck must be opened where the fonts in `templates/fonts/` are installed, or embedded on Windows before it goes to the client.
+Windows with PowerPoint: `powershell -ExecutionPolicy Bypass -File <course>/templates/embed_fonts.ps1 <deck>.pptx`. Anywhere else, skip it and say the fonts are not embedded: the deck must be opened where the fonts in `<course>/templates/fonts/` are installed, or embedded on Windows before it goes to the client.
 
 ### 8. Trainer brief and report
 
@@ -124,9 +125,17 @@ A change request ("swap the example", "drop the daily brief") goes into `client.
 
 ## Output
 
-- `engagements/<deck>/<deck>.pptx` and `.copyables.json`, `deck.json`, `client.md` and `trainer-brief.md`.
-- In chat: slide count and paths; the screenshot count (0 missing, or the **Not ready** table from step 6); the check-before-delivery list and unconfirmed facts as the build printed them; every bracket left for the trainer.
-- Offer `updates` for flagged facts and `workbook` for the deck.
+Files in `engagements/<deck>/`: the `.pptx`, its `.copyables.json`, `deck.json`, `client.md` and `trainer-brief.md`.
+
+**Keep the reply short.** Hand over the deck, not a report. Send the `.pptx` itself where the session can send files, otherwise give its path, and write no more than 3 lines:
+
+1. What was built, with the slide count.
+2. One line pointing at the brief, for example "Some details still need filling in, see `trainer-brief.md`."
+3. One offer, and only where there is a real one: `updates` for flagged facts, or `workbook` for the deck.
+
+Everything else belongs in `trainer-brief.md`, never in the reply: the check-before-delivery list, the facts not confirmed, the brackets left, the licence limits, and where each client example came from. The brief is the trainer's working document. The reply is a handover note.
+
+The one exception is a blocker, which is never buried in a file. When the build reports a missing screenshot, open the reply with **Not ready: <n> screenshots missing** and the table from step 6.
 
 ## Quality gate
 

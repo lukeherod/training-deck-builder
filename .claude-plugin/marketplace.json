@@ -1,0 +1,11 @@
+{
+  "name": "aire",
+  "owner": { "name": "AIRE" },
+  "plugins": [
+    {
+      "name": "training-deck-builder",
+      "source": "./",
+      "description": "Builds AIRE AI 101 and 201 training decks (.pptx) on Claude, ChatGPT, Copilot or Gemini, and their screenshots, release-note checks and workbooks."
+    }
+  ]
+}

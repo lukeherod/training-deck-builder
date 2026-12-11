@@ -163,7 +163,34 @@ def main(deck_path, client_path, platform, level):
     return 1 if errs else 0
 
 
+def course_root():
+    """The folder holding 101.md, 201.md and sources/. Works from the repository or from the
+    plugin, where the course sits at ${CLAUDE_PLUGIN_ROOT}/course and the trainer's working
+    folder is somewhere else entirely."""
+    env = os.environ.get("AIRE_COURSE")
+    if env and (Path(env) / "101.md").exists():
+        return Path(env)
+    plugin = os.environ.get("CLAUDE_PLUGIN_ROOT")
+    if plugin and (Path(plugin) / "course" / "101.md").exists():
+        return Path(plugin) / "course"
+    if (Path.cwd() / "101.md").exists() and (Path.cwd() / "sources").is_dir():
+        return Path.cwd()
+    for d in Path(__file__).resolve().parents:
+        if (d / "101.md").exists() and (d / "sources").is_dir():
+            return d
+        if (d / "course" / "101.md").exists():
+            return d / "course"
+    return Path.cwd()
+
+
 if __name__ == "__main__":
     if len(sys.argv) != 5:
         sys.exit(__doc__)
-    sys.exit(main(*sys.argv[1:]))
+    args = list(sys.argv[1:])
+    args[0], args[1] = str(Path(args[0]).resolve()), str(Path(args[1]).resolve())  # before the chdir
+    root = course_root()
+    if not (root / "101.md").exists():
+        sys.exit(f"could not find the course content (101.md, sources/). Looked from {root}. "
+                 "Set AIRE_COURSE to the folder that holds it.")
+    os.chdir(root)  # every course path below is relative to the course root
+    sys.exit(main(*args))

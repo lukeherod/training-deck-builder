@@ -17,12 +17,12 @@ The root `101.md` and `201.md` are short on purpose: they hold the agenda only (
 
 | To read or change | Open |
 |---|---|
-| The AI 101 agenda | [`101.md`](101.md) (68 lines) |
-| The AI 101 slides, prompts and exercises | [`sources/_template/101.md`](sources/_template/101.md) (745 lines) |
-| The AI 201 agenda | [`201.md`](201.md) (70 lines) |
-| The AI 201 slides, prompts and exercises | [`sources/_template/201.md`](sources/_template/201.md) (704 lines) |
-| What changes on one platform | `sources/<platform>/101.md` and `201.md`, for example [`sources/claude/101.md`](sources/claude/101.md) |
-| Feature names, menu paths and limits | `sources/<platform>/facts.md`, for example [`sources/claude/facts.md`](sources/claude/facts.md) |
+| The AI 101 agenda | [`course/101.md`](course/101.md) (68 lines) |
+| The AI 101 slides, prompts and exercises | [`course/sources/_template/101.md`](course/sources/_template/101.md) (745 lines) |
+| The AI 201 agenda | [`course/201.md`](course/201.md) (70 lines) |
+| The AI 201 slides, prompts and exercises | [`course/sources/_template/201.md`](course/sources/_template/201.md) (704 lines) |
+| What changes on one platform | `course/sources/<platform>/101.md` and `201.md`, for example [`course/sources/claude/101.md`](course/sources/claude/101.md) |
+| Feature names, menu paths and limits | `course/sources/<platform>/facts.md`, for example [`course/sources/claude/facts.md`](course/sources/claude/facts.md) |
 
 Change the course in these files, never in a built deck: every deck is rebuilt from them.
 
@@ -46,12 +46,25 @@ Change the course in these files, never in a built deck: every deck is rebuilt f
 | ChatGPT | 26 | 20 | 755 words, 4 prompts | 519 words |
 | Gemini | 22 | 16 | 672 words | 697 words, 1 prompt |
 
+
+## Installing it
+
+This repository is a plugin marketplace. Trainers do not clone it.
+
+1. An Owner adds it once: **Organization settings > Plugins & skills > Add > Sync from GitHub**, pointing at this repository.
+2. On the **Marketplaces** tab, turn on **Sync automatically**, which needs a webhook on the repository.
+3. On **Inventory**, set the plugin's **Default access** to **Installed by default** or **Required**.
+
+Every trainer then has the skill and the whole course, and a push to the default branch updates them. Synced plugins cannot be rolled back from the admin page, so fix forward in the repository and re-sync.
+
+Decks are written to `engagements/<deck>/` in the trainer's own working folder, never inside the plugin.
+
 ## Building a deck
 
 1. Copy `sources/_template/client.md` and fill it from the client's proposal, SOW, discovery call and pre-survey.
 2. Write the slide spec from the layers, in the order `docs/rehydration.md` sets out: core agenda, shared content, platform layer, facts, client file. The examples show the result.
-3. Build: `python templates/build_deck.py deck.json out.pptx`. The build lists every unchecked fact and missing screenshot.
-4. Embed fonts (Windows with PowerPoint): `powershell -ExecutionPolicy Bypass -File templates/embed_fonts.ps1 out.pptx`.
+3. Build: `python course/templates/build_deck.py deck.json out.pptx`. The build lists every unchecked fact and missing screenshot.
+4. Embed fonts (Windows with PowerPoint): `powershell -ExecutionPolicy Bypass -File course/templates/embed_fonts.ps1 out.pptx`.
 5. Make the workbook pack with the workbook-generator skill. Give it the built .pptx and the `.copyables.json` written beside it, which holds every prompt in full. Slides show an excerpt of long prompts, and the generator never reads speaker notes, so without this file the workbook has no full prompts. Pass it to `wb_kit.py draft`, `lint` and `build` and to `check_pack.py` as `--copyables`.
 
 The look blends the 2 newest delivered decks: dark slides, Alfabet, orange labels, cream slides for the platform tour and prompting, and the design system's logo and orbs.
@@ -69,7 +82,7 @@ The look blends the 2 newest delivered decks: dark slides, Alfabet, orange label
 
 ## Fonts
 
-The fonts are in `templates/fonts/`: Alfabet, Space Mono, Instrument Serif and Montserrat. Install them to edit or build decks; `embed_fonts.ps1` embeds them in every deck so it presents correctly anywhere. Alfabet is licensed to AIRE, so keep this repository private and the font files inside AIRE.
+The fonts are in `course/templates/fonts/`: Alfabet, Space Mono, Instrument Serif and Montserrat. Install them to edit or build decks; `embed_fonts.ps1` embeds them in every deck so it presents correctly anywhere. Alfabet is licensed to AIRE, so keep this repository private and the font files inside AIRE.
 
 ## Where this lives
 

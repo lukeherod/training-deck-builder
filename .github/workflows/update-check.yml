@@ -19,11 +19,11 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pyyaml
-      - run: python sources/update_check.py --days "${{ inputs.days || '7' }}"
+      - run: python course/sources/update_check.py --days "${{ inputs.days || '7' }}"
       - uses: peter-evans/create-pull-request@v8
         with:
           branch: update-check
-          add-paths: updates/*.md
+          add-paths: course/updates/*.md
           commit-message: Weekly update check
           title: Weekly update check
           body: |

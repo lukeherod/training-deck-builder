@@ -18,7 +18,7 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
-SKILL = ROOT / ".claude" / "skills" / "training-deck-builder"
+SKILL = ROOT / "skills" / "training-deck-builder"
 SECTIONS = ["Purpose", "Inputs", "Connector check", "Workflow", "Output", "Quality gate",
             "Confirmation and write-back", "Degraded mode", "Anti-patterns"]
 
