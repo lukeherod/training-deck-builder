@@ -7,13 +7,13 @@ What `templates/build_deck.py` reads. The examples in `examples/*/deck.json` are
 ```json
 {
   "source": "sources/_template/101.md (updated dd/mm/yyyy) with sources/<platform>/101.md, sources/<platform>/facts.md and <client.md path>.",
-  "facts": "<path to sources/<platform>/facts.md, relative to this deck.json>",
+  "facts": "<absolute path to <course>/sources/<platform>/facts.md>",
   "slides": [ ... ]
 }
 ```
 
-- `facts` is relative to the folder deck.json sits in. From `engagements/<slug>/deck.json` or `examples/<name>/deck.json` it is `../../sources/<platform>/facts.md`.
-- Optional: `"look"` (`training` is the default; leave it out), `"screenshots"` (another library folder; leave it out to use `templates/screenshots/`).
+- `facts` is the absolute path to `<course>/sources/<platform>/facts.md`, written out in full, for example `/Users/sam/.claude/skills/training-deck-builder/course/sources/chatgpt/facts.md`. The deck sits in the trainer's working folder and the course sits inside the installed skill, so a relative path does not reach it. (A relative path is read from the folder deck.json sits in; the bundled examples use `../../sources/<platform>/facts.md` because they sit inside the course.)
+- Optional: `"look"` (`training` is the default; leave it out), `"screenshots"` (another library folder; leave it out to use the bundled library and the trainer's own captures).
 
 ## Every slide
 

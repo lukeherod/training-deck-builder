@@ -34,6 +34,12 @@ from pathlib import Path
 import yaml
 
 
+def write_lf(path, text):
+    """Write text with LF line endings. Path.write_text(newline=) needs Python 3.10, and Macs ship 3.9."""
+    with open(path, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(text)
+
+
 def root():
     return Path(os.environ.get("AIRE_LOCAL") or Path.home() / ".aire-training").expanduser()
 
@@ -141,7 +147,7 @@ def confirm(platform, key, value, source, note=None, today=None, fields=None):
     facts[key] = entry
     book.setdefault("log", []).append({"date": f"{today:%d/%m/%Y}", "fact": key, "source": source,
                                        "set": {**({"value": value} if value is not None else {}), **(fields or {})}})
-    f.write_text(yaml.safe_dump(book, sort_keys=False, allow_unicode=True), encoding="utf-8", newline="\n")
+    write_lf(f, yaml.safe_dump(book, sort_keys=False, allow_unicode=True))
     return f
 
 
@@ -177,7 +183,7 @@ def import_zip(src):
                     if cur is None or (a and (b is None or a > b)):
                         mine.setdefault("facts", {})[key] = fact
                 mine["log"] = (mine.get("log") or []) + [e for e in (theirs.get("log") or []) if e not in (mine.get("log") or [])]
-                dest.write_text(yaml.safe_dump(mine, sort_keys=False, allow_unicode=True), encoding="utf-8", newline="\n")
+                write_lf(dest, yaml.safe_dump(mine, sort_keys=False, allow_unicode=True))
                 n += 1
                 continue
             if dest.exists():

@@ -20,6 +20,10 @@ jobs:
       - name: Deck builder
         working-directory: course/templates
         run: python test_build.py
+      - name: Skill package, installed as a trainer gets it
+        run: |
+          python tools/build_skill.py
+          bash tools/test_package.sh python "$PWD/$(ls dist/training-deck-builder-v*.zip | grep -v lean | tail -1)"
       - name: Decks up to date
         # warnings on the pull request, never a failure: a release note needs a person to confirm it on screen
         run: python course/sources/update_check.py --deck $(git ls-files '*deck.json')

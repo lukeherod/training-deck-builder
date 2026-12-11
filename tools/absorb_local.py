@@ -25,6 +25,12 @@ COURSE = ROOT / "course"
 sys.path.insert(0, str(COURSE / "sources"))
 import aire_local  # noqa: E402
 
+
+def write_lf(path, text):
+    """Write text with LF line endings. Path.write_text(newline=) needs Python 3.10, and Macs ship 3.9."""
+    with open(path, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(text)
+
 KEEP = ("local", "log")  # bookkeeping in the trainer's file, never written into facts.md
 
 
@@ -121,7 +127,7 @@ def main(argv):
         if theirs:
             changed.append(f"{len(theirs)} capture recipes")
             if not dry:
-                target.write_text(header + yaml.safe_dump(book, sort_keys=False, allow_unicode=True), encoding="utf-8", newline="\n")
+                write_lf(target, header + yaml.safe_dump(book, sort_keys=False, allow_unicode=True))
 
     for ff in sorted((src / "facts").glob("*.yaml")) if (src / "facts").exists() else []:
         platform = ff.stem
@@ -144,7 +150,7 @@ def main(argv):
             text = add_log_row(new_text, f"| {fact['checked']} | {key} | Confirmed on screen by a trainer ({what}) | {fact.get('source', '')} |")
             changed.append(f"fact {platform} {key} ({what})")
         if not dry:
-            path.write_text(text, encoding="utf-8", newline="\n")
+            write_lf(path, text)
 
     for c in changed:
         print(("would fold in " if dry else "folded in ") + c)

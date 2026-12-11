@@ -2,6 +2,12 @@
 
 All notable changes to this skill. Format follows Keep a Changelog. Newest first.
 
+## [0.5.2] - 2026-12-11
+
+### Fixed
+- Confirming a fact, `status` and `import` crashed on Python 3.9, which is what macOS ships. Files are now written in a way 3.9 supports.
+- `spec-format.md` told the skill to reach the facts with `../../sources/<platform>/facts.md` from `engagements/`. That path only exists inside the course, so a trainer's first real deck could not find its facts. It now says to write the absolute path to `<course>/sources/<platform>/facts.md`.
+
 ## [0.5.1] - 2026-12-11
 
 ### Added
