@@ -2,7 +2,7 @@
 name: training-deck-builder
 description: Builds AIRE AI 101 and 201 training decks (.pptx) on Claude, ChatGPT, Copilot or Gemini, and their screenshots, release-note checks and workbooks. Use for any client training deck.
 metadata:
-  version: 0.5.0
+  version: 0.5.1
   category: DELIVERY
   owner: luke
 dependencies:
@@ -13,7 +13,7 @@ dependencies:
 
 ## Purpose
 
-Turns the course Markdown, the platform facts and one client's file into a branded .pptx deck, with its copyable prompts, a trainer brief and a check-before-delivery list. 3 helper commands keep the decks current: `screenshots`, `updates` and `workbook`.
+Turns the course Markdown, the platform facts and one client's file into a branded .pptx deck, with its copyable prompts, a trainer brief and a check-before-delivery list. 3 helper commands keep the decks current: `screenshots`, `updates` and `workbook`. `help` explains all of them in plain words.
 
 The course is the source of truth: the bundled copy, with the trainer's own confirmed facts and screenshots laid over it. Read the layers fresh every time, never from memory or an old deck. Client material never enters the repository: it lives in the engagement's Drive folder or in `engagements/<deck>/`, which git ignores.
 
@@ -21,10 +21,11 @@ Routing:
 
 | The request | Do |
 |---|---|
-| A deck: "Claude 101 for <client>", "rebuild the deck", any request with no command word | **Workflow**, below |
+| A deck: "Claude 101 for <client>", "rebuild the deck", any other request with no command word | **Workflow**, below |
 | `screenshots [platform or id]`, "take the missing screenshots" | `reference/screenshots.md` |
 | `updates`, "check release notes", "has anything changed on Copilot" | `reference/updates.md` |
 | `workbook <deck>`, "make the workbook" | `reference/workbook.md` |
+| `help`, "what can you do", "how does this work", or the skill called with no request at all | `reference/help.md`: show its page exactly as written |
 
 ## Inputs
 

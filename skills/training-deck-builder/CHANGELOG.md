@@ -2,6 +2,11 @@
 
 All notable changes to this skill. Format follows Keep a Changelog. Newest first.
 
+## [0.5.1] - 2026-12-11
+
+### Added
+- `help` command (`reference/help.md`): one plain page of every command, what it does and what the trainer gets back. Shown for `help`, "what can you do", or the skill called with nothing after it.
+
 ## [0.5.0] - 2026-12-11
 
 ### Added
