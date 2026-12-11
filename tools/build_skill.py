@@ -116,6 +116,7 @@ def main(argv):
             for p in sorted(course.rglob("*")):
                 if p.is_file() and "__pycache__" not in p.parts and "updates" not in p.relative_to(course).parts:
                     z.write(p, Path(SKILL.name) / "course" / p.relative_to(course)); n += 1
+            z.write(ROOT / "CLAUDE.md", Path(SKILL.name) / "course" / "CLAUDE.md"); n += 1  # the house rules SKILL.md reads
     print(f"wrote {out.relative_to(ROOT)} ({out.stat().st_size // 1024} KB, {n} files"
           f"{', course left out' if lean else ', course included'})")
 

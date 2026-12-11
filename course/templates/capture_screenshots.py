@@ -25,7 +25,10 @@ import yaml
 
 HERE = Path(__file__).parent
 ROOT = HERE.parent
-RECIPES = HERE / "screenshots.yaml"
+RECIPES = HERE / "screenshots.yaml"        # recipes that ship with the course (read only once installed)
+BUNDLED = HERE / "screenshots"             # the library that ships with the course (read only once installed)
+sys.path.insert(0, str(ROOT / "sources"))
+import aire_local                          # everyone files new captures and recipes in their own folder
 PROFILE = Path.home() / ".aire-capture"
 STALE_DAYS = 90
 
@@ -62,7 +65,10 @@ def ids_in_decks():
         raw = json.loads(p.read_text(encoding="utf-8"))
         spec = json.loads(json.dumps(raw))
         build_deck.resolve(spec, p.parent)
-        facts = yaml.safe_load((p.parent / raw["facts"]).read_text(encoding="utf-8").split("---")[1])["facts"] if raw.get("facts") else {}
+        facts = {}
+        if raw.get("facts"):
+            fp = (p.parent / raw["facts"]).resolve()
+            facts = aire_local.apply_facts(fp.parent.name, yaml.safe_load(fp.read_text(encoding="utf-8").split("---")[1])["facts"])
         for r, s in zip(raw["slides"], spec["slides"]):
             if not s.get("screenshot"): continue
             e = out.setdefault(s["screenshot"], {"instruction": s.get("instruction", ""), "note": s.get("note", ""),
@@ -75,11 +81,12 @@ def ids_in_decks():
     return out
 
 
-def status(shot, info, library, today):
-    """have, missing, or stale (older than STALE_DAYS, or older than a fact on its slide was last confirmed)."""
-    files = sorted((library / shot).glob("*.png")) if (library / shot).is_dir() else []
-    if not files: return "missing", None
-    taken = datetime.strptime(files[-1].stem, "%Y-%m-%d").date()
+def status(shot, info, libraries, today):
+    """have, missing, or stale (older than STALE_DAYS, or older than a fact on its slide was last confirmed).
+    Reads every library, the trainer's own first, and goes by the newest capture."""
+    newest = aire_local.newest_shot(shot, *libraries)
+    if not newest: return "missing", None
+    taken = datetime.strptime(newest.stem, "%Y-%m-%d").date()
     confirmed = [datetime.strptime(str(c), "%d/%m/%Y").date() for c in info["facts"].values() if c]
     if (today - taken).days > STALE_DAYS or any(c > taken for c in confirmed): return "stale", taken
     return "have", taken
@@ -174,9 +181,12 @@ def capture(page, library, shot, today):
 
 def run(todo, info, library, auto, today, browser="chrome"):
     from playwright.sync_api import sync_playwright
-    book = yaml.safe_load(RECIPES.read_text(encoding="utf-8")) or {}
-    starts, recipes = book.get("platforms", {}), book.setdefault("shots", {}) or {}
-    book["shots"] = recipes
+    bundled = yaml.safe_load(RECIPES.read_text(encoding="utf-8")) or {}
+    mine_file = aire_local.recipes_file()
+    book = (yaml.safe_load(mine_file.read_text(encoding="utf-8")) or {}) if mine_file.exists() else {}
+    book["shots"] = book.get("shots") or {}
+    starts = {**(bundled.get("platforms") or {}), **(book.get("platforms") or {})}
+    recipes = {**(bundled.get("shots") or {}), **book["shots"]}  # a recipe learned here wins
     done, skipped = [], []
     with sync_playwright() as pw:
         ctx = pw.chromium.launch_persistent_context(
@@ -210,8 +220,9 @@ def run(todo, info, library, auto, today, browser="chrome"):
                                          + "\nClick to that screen, then press F9 to capture.   F8 skips.")
                 if not cmd: break
                 if cmd == "skip": skipped.append(f"{shot}: skipped"); last = None; continue
-                recipes[shot] = {"url": start_url, "steps": recorded(page)}
-                RECIPES.write_text(yaml.safe_dump(book, sort_keys=False, allow_unicode=True), encoding="utf-8")
+                recipes[shot] = book["shots"][shot] = {"url": start_url, "steps": recorded(page)}
+                mine_file.parent.mkdir(parents=True, exist_ok=True)
+                mine_file.write_text(yaml.safe_dump(book, sort_keys=False, allow_unicode=True), encoding="utf-8")
             done.append(capture(page, library, shot, today))
             print(f"saved {done[-1].relative_to(library)}", flush=True)
             last = shot
@@ -226,7 +237,8 @@ def run(todo, info, library, auto, today, browser="chrome"):
 def main(argv):
     def opt(name, default=None):
         return argv[argv.index(name) + 1] if name in argv else default
-    library = Path(opt("--library", HERE / "screenshots"))
+    library = Path(opt("--library") or aire_local.shots_dir())  # where new captures go
+    libraries = [library, BUNDLED]                              # where captures are read from, newest wins
     today = date.today()
     info = ids_in_decks()
     if "--add" in argv:  # a screenshot taken another way (Claude in Chrome, by hand), filed under its id and date
@@ -244,12 +256,14 @@ def main(argv):
         return print(f"saved {out}")
     if "--json" in argv:
         starts = (yaml.safe_load(RECIPES.read_text(encoding="utf-8")) or {}).get("platforms", {})
+        if aire_local.recipes_file().exists():
+            starts = {**starts, **((yaml.safe_load(aire_local.recipes_file().read_text(encoding="utf-8")) or {}).get("platforms") or {})}
         return print(json.dumps([{"id": s, "status": rows_s[0], "taken": f"{rows_s[1]:%d/%m/%Y}" if rows_s[1] else None,
                                   "platform": info[s]["platform"], "start": starts.get(info[s]["platform"], {}).get("start"),
                                   "instruction": info[s]["instruction"], "should_see": info[s]["note"],
                                   "decks": sorted(set(info[s]["decks"]))}
-                                 for s in sorted(info, key=step_key) for rows_s in [status(s, info[s], library, today)]], indent=1))
-    rows = {s: status(s, i, library, today) for s, i in info.items()}
+                                 for s in sorted(info, key=step_key) for rows_s in [status(s, info[s], libraries, today)]], indent=1))
+    rows = {s: status(s, i, libraries, today) for s, i in info.items()}
     pick = [s for s in sorted(info, key=step_key)
             if (not opt("--platform") or info[s]["platform"] == opt("--platform"))
             and (not opt("--id") or s == opt("--id"))

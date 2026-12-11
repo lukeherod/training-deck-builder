@@ -2,6 +2,17 @@
 
 All notable changes to this skill. Format follows Keep a Changelog. Newest first.
 
+## [0.5.0] - 2026-12-11
+
+### Added
+- Every trainer can run `screenshots` and `updates`, with or without the repository, and gets the same result. Their captures, confirmed facts and release-note reports go to their own folder (`$AIRE_LOCAL`, default `~/.aire-training`), which every build reads ahead of the bundled course. A newer capture wins by date; a confirmed fact wins only while it is newer than the bundled one, so a release that carries it takes over again on its own.
+- `course/sources/aire_local.py`: `confirm` records a fact seen on screen, including parts such as `by_plan.paid`; `export` zips the folder to send to the course owner; `import` brings an export back, for chat sessions where the folder lasts only for the conversation; `status` lists what is there.
+- `tools/absorb_local.py`: the course owner folds a trainer's export into the course: newer screenshots, capture recipes, and confirmed facts written into `facts.md` with a change-log row. Then `check.py` runs.
+
+### Fixed
+- The package now carries the house rules: `SKILL.md` reads `<course>/CLAUDE.md`, which was missing from v0.4.0.
+- The capture script and the update check no longer write into the bundled course, which is read only once installed.
+
 ## [0.4.0] - 2026-12-11
 
 ### Changed

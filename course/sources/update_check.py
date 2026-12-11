@@ -17,6 +17,9 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 import yaml
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import aire_local  # facts confirmed on this computer count, and reports go to the trainer's own folder
+
 ROOT = Path(__file__).resolve().parent.parent
 PAGES = {   # platform: [(kind, url)]
     'claude': [('page', 'https://support.claude.com/en/articles/12138966-release-notes.md')],
@@ -67,6 +70,7 @@ def atom_entries(raw):
 def terms(platform):
     """Every feature name and menu item the course teaches on this platform, mapped to its fact keys."""
     facts = yaml.safe_load((ROOT / 'sources' / platform / 'facts.md').read_text(encoding='utf-8').split('---')[1])['facts']
+    facts = aire_local.apply_facts(platform, facts)
     out = {}
     def walk(v, key):
         if isinstance(v, str):
@@ -178,13 +182,13 @@ def main():
         warning = (f'\n> **Incomplete check.** {len(unread)} of {total} release-note pages could not be read, '
                    'so the platforms listed as unread below were not checked. Re-run once the pages are reachable.\n'
                    if unread else '')
-        out = ROOT / 'updates' / f'{date.today():%Y-%m-%d}.md'
-        out.parent.mkdir(exist_ok=True)
+        out = aire_local.updates_dir() / f'{date.today():%Y-%m-%d}.md'
+        out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(f'# Update check, {date.today():%d/%m/%Y}\n' + warning
                        + f'\nRelease-note entries since {since:%d/%m/%Y} that name a feature or menu item the course teaches. '
                        'For each: confirm on screen, then edit the fact in this pull request (value, `source`, `checked`, change-log line) '
                        'or note that nothing changed.\n' + '\n'.join(lines) + '\n', encoding='utf-8')
-        print('wrote', out.relative_to(ROOT))
+        print('wrote', out)
 
 
 if __name__ == '__main__':

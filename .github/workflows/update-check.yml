@@ -20,6 +20,8 @@ jobs:
           python-version: "3.12"
       - run: pip install pyyaml
       - run: python course/sources/update_check.py --days "${{ inputs.days || '7' }}"
+        env:
+          AIRE_UPDATES: course/updates   # the report lands in the repository, so the pull request carries it
       - uses: peter-evans/create-pull-request@v8
         with:
           branch: update-check

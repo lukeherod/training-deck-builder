@@ -63,6 +63,18 @@ Updating a trainer means building a new package and uploading it as a new versio
 
 Decks are written to `engagements/<deck>/` in the trainer's own working folder, never inside the skill.
 
+## Screenshots and release notes, for every trainer
+
+Every trainer can run `screenshots` and `updates`, with or without access to this repository, and it works the same for all of them. What they capture or confirm goes to their own folder (`$AIRE_LOCAL`, default `~/.aire-training`), and every deck they build uses it straight away.
+
+To give it to every trainer:
+
+1. The trainer exports it: the skill offers `aire_local.py export`, which writes 1 zip. In a claude.ai chat that folder lasts only for the conversation, so the skill hands over the zip at the end.
+2. The course owner folds it in: `python tools/absorb_local.py <zip>` (add `--dry-run` to see what would change). Newer screenshots, capture recipes and confirmed facts go into the course, with a change-log row for each fact.
+3. Review the diff, commit, run `python tools/build_skill.py` and upload the new version.
+
+A trainer's own copy steps aside by itself once a release carries the same or a newer confirmation.
+
 ## Building a deck
 
 1. Copy `sources/_template/client.md` and fill it from the client's proposal, SOW, discovery call and pre-survey.

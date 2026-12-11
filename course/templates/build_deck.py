@@ -29,6 +29,8 @@ from pptx.oxml.ns import qn
 from pptx.util import Inches, Pt, Emu
 
 HERE = Path(__file__).parent
+sys.path.insert(0, str(HERE.parent / "sources"))
+import aire_local  # the trainer's own screenshots and confirmed facts, read ahead of the bundled course
 ASSETS = HERE / "assets"
 
 # Design system tokens (tokens.css, Nov 2026)
@@ -433,9 +435,8 @@ def screenshot(shot):
     file path also works. None, and the id noted in MISSING, when there is no file."""
     p = Path(shot)
     if p.suffix and p.exists(): return p
-    if (SHOTS / f"{shot}.png").exists(): return SHOTS / f"{shot}.png"
-    found = sorted((SHOTS / shot).glob("*.png")) if (SHOTS / shot).is_dir() else []
-    if found: return found[-1]
+    found = aire_local.newest_shot(shot, aire_local.shots_dir(), SHOTS)  # a trainer's newer capture wins
+    if found: return found
     MISSING.append(shot)
     return None
 
@@ -798,7 +799,9 @@ def resolve(spec, base=Path(".")):
     " > ", other lists with commas and "and". Returns the unchecked facts used."""
     if not spec.get("facts"): return []
     import yaml
-    F = yaml.safe_load((base / spec["facts"]).read_text(encoding="utf-8").split("---")[1])["facts"]
+    facts_path = (base / spec["facts"]).resolve()
+    F = yaml.safe_load(facts_path.read_text(encoding="utf-8").split("---")[1])["facts"]
+    F = aire_local.apply_facts(facts_path.parent.name, F)  # facts confirmed on this computer, while newer
     unchecked = set()
     def value(ref):
         parts = ref.split(".")

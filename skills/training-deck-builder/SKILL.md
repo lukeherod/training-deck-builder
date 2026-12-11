@@ -2,7 +2,7 @@
 name: training-deck-builder
 description: Builds AIRE AI 101 and 201 training decks (.pptx) on Claude, ChatGPT, Copilot or Gemini, and their screenshots, release-note checks and workbooks. Use for any client training deck.
 metadata:
-  version: 0.4.0
+  version: 0.5.0
   category: DELIVERY
   owner: luke
 dependencies:
@@ -15,7 +15,7 @@ dependencies:
 
 Turns the course Markdown, the platform facts and one client's file into a branded .pptx deck, with its copyable prompts, a trainer brief and a check-before-delivery list. 3 helper commands keep the decks current: `screenshots`, `updates` and `workbook`.
 
-The course repository is the source of truth. Read the layers fresh every time, never from memory or an old deck. Client material never enters the repository: it lives in the engagement's Drive folder or in `engagements/<deck>/`, which git ignores.
+The course is the source of truth: the bundled copy, with the trainer's own confirmed facts and screenshots laid over it. Read the layers fresh every time, never from memory or an old deck. Client material never enters the repository: it lives in the engagement's Drive folder or in `engagements/<deck>/`, which git ignores.
 
 Routing:
 
@@ -33,7 +33,8 @@ Routing:
 | Platform and level (101 or 201) | The request or the SOW | Yes |
 | Client file (`client.md`) | Engagement Drive folder or `engagements/<slug>/`. Drafted by this skill from the SOW, proposal and survey when there is none | No: no file gives a generic deck |
 | SOW, proposal, pre-survey, discovery notes | Pasted, attached or in the engagement Drive folder | No |
-| Course layers | `101.md`, `201.md`, `sources/`, `templates/` in the repository | Yes |
+| Course layers | `<course>`: bundled with the skill, read only | Yes |
+| The trainer's own screenshots and confirmed facts | `<local>`, read ahead of `<course>` | No |
 | Change requests after the build | The trainer, in chat | No |
 
 ## Connector check
@@ -49,8 +50,9 @@ Before starting, check what is available and say what will be skipped:
 
   If none of those has `101.md`, stop and say so: the course content is missing, and the trainer either sets `AIRE_COURSE` to the folder that holds it or reinstalls the skill from a package that includes it. Do not rebuild the course from memory and do not carry on with a partial one.
 - **Working folder (required).** `<skill>` below is the folder holding this SKILL.md. Treat it and `<course>` as read only: an upgrade replaces them. Build into `engagements/<deck>/` under the folder the trainer is working in, never under `<skill>` or `<course>`.
+- **Trainer's own folder (writable).** `<local>` is `$AIRE_LOCAL`, or `.aire-training` in the home folder. Every screenshot this trainer takes, every fact they confirm on screen and every release-note report goes here, and every build reads it ahead of `<course>`. That is how `screenshots` and `updates` work the same for everyone, with or without the repository. In a chat session that runs in the cloud rather than on the trainer's computer, `<local>` lasts only for that conversation: after a `screenshots` or `updates` run, export it (`<python> <course>/sources/aire_local.py export`) and send the trainer the zip to keep and pass to the course owner. If the trainer attaches an earlier export, bring it in first with `aire_local.py import <zip>`.
 - **Web access (optional).** The build's release-note check and `updates` read vendor pages. On a Mac set `export SSL_CERT_FILE=$(<python> -c "import certifi;print(certifi.where())")` first, or every fetch fails with `CERTIFICATE_VERIFY_FAILED`.
-- **Claude in Chrome (optional).** Takes screenshots in the trainer's own signed-in Chrome. Without it, `screenshots` uses `templates/capture_screenshots.py`. ChatGPT's release notes are read in the built-in browser pane (`reference/updates.md`).
+- **Claude in Chrome (optional).** Takes screenshots in the trainer's own signed-in Chrome. Without it, `screenshots` uses `<course>/templates/capture_screenshots.py`. ChatGPT's release notes are read in the built-in browser pane (`reference/updates.md`).
 - **Google Drive (optional).** Reads `client.md` and engagement files from the Drive folder. Without it, ask the trainer to paste them.
 
 Read `<course>/CLAUDE.md`. Its rules apply to every command.

@@ -11,9 +11,9 @@ This repository builds the skill package trainers upload. `python tools/build_sk
 | `.claude-plugin/` | `plugin.json` and `marketplace.json`. The marketplace entry's source is the repository root |
 | `skills/training-deck-builder/` | The skill: workflow, references, `check_spec.py` and `compare_spec.py` |
 | `course/` | The whole course: `101.md`, `201.md`, `sources/`, `templates/`, `examples/`, `docs/` and `updates/` |
-| `tools/` | `build_skill.py` and `lint_content.py` |
+| `tools/` | `build_skill.py`, `absorb_local.py` and `lint_content.py` |
 
-Trainers build into `engagements/<deck>/` in their own working folder. Nothing is written inside the skill or `course/`: an upgrade replaces both.
+Trainers build into `engagements/<deck>/` in their own working folder. Nothing is written inside the skill or `course/`: an upgrade replaces both. Every trainer's screenshots, confirmed facts and release-note reports go to their own folder (`$AIRE_LOCAL`, default `~/.aire-training`), read ahead of the course by every build. A trainer sends an export of it (`course/sources/aire_local.py export`); `python tools/absorb_local.py <zip>` folds it into the course for the next release.
 
 ## Where things stand
 
