@@ -13,13 +13,13 @@ jobs:
           python-version: "3.12"
       - run: pip install pyyaml python-pptx lxml pillow certifi
       - name: Source files
-        working-directory: sources
+        working-directory: course/sources
         run: |
           python check.py | tee check.log
           ! grep -E "unresolved \['|unknown id refs \['|missing \['|sections missing \['|required_facts off \['|client names \[|em [1-9]" check.log
       - name: Deck builder
-        working-directory: templates
+        working-directory: course/templates
         run: python test_build.py
       - name: Decks up to date
         # warnings on the pull request, never a failure: a release note needs a person to confirm it on screen
-        run: python sources/update_check.py --deck $(git ls-files '*deck.json')
+        run: python course/sources/update_check.py --deck $(git ls-files '*deck.json')

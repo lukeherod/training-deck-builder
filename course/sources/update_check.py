@@ -88,11 +88,12 @@ def flagged_entries(platform, since, words):
     or (None, error, ...) for a page that could not be read."""
     seen = set()
     for kind, url in PAGES.get(platform, []):
-        try:
+        try:  # parsing is inside the try: a malformed feed must report like an unreachable page, not crash the run
             raw = fetch(url)
+            entries = list(atom_entries(raw) if kind == 'atom' else page_entries(raw))
         except Exception as e:
             yield None, f'Could not read {url}: {e}. Read it in a browser.', [], [], url; continue
-        for d, text in (atom_entries(raw) if kind == 'atom' else page_entries(raw)):
+        for d, text in entries:
             if d < since or text[:80] in seen or text.startswith('Updates released between'): continue
             seen.add(text[:80])
             keys = sorted({k for w, ks in words.items() if re.search(r'\b' + re.escape(w) + r'\b', text, re.I) for k in ks})
@@ -149,12 +150,12 @@ def main():
     if '--deck' in sys.argv: return deck_main(sys.argv[sys.argv.index('--deck') + 1:])
     days = int(sys.argv[sys.argv.index('--days') + 1]) if '--days' in sys.argv else 7
     since = date.today() - timedelta(days=days)
-    lines, flagged = [], 0
+    lines, flagged, unread = [], 0, []
     for platform in PAGES:
         words, facts = terms(platform)
         lines.append(f'\n## {platform.capitalize()}\n')
         for d, text, keys, change, url in flagged_entries(platform, since, words):
-            if d is None: lines.append(f'- {text}'); continue
+            if d is None: unread.append((platform, text)); lines.append(f'- {text}'); continue
             flagged += 1
             used = sorted({u for k in keys for u in (facts[k].get('used_in') or [])})
             lines.append(f'- **{d:%d/%m/%Y}**{" (" + ", ".join(change) + ")" if change else ""}: {text[:400]}\n'
@@ -164,10 +165,23 @@ def main():
     for platform, url in BROWSER_ONLY.items():
         lines.append(f'\n## {platform.capitalize()}\n\nRead {url} in a browser: the site refuses scripts.')
     print(f'{flagged} flagged since {since:%d/%m/%Y}')
-    if flagged:
+    total = sum(len(v) for v in PAGES.values())
+    if unread:
+        print(f'INCOMPLETE: {len(unread)} of {total} release-note pages could not be read. '
+              'The platforms below were not checked at all, so this run is not a clean result.')
+        for platform, text in unread:
+            print(f'  unread {platform}: {text}')
+        if os.environ.get('GITHUB_ACTIONS') == 'true':
+            print(f'::warning title={len(unread)} release-note pages could not be read::'
+                  + '%0A'.join(f'- {p}: {t}' for p, t in unread))
+    if flagged or unread:
+        warning = (f'\n> **Incomplete check.** {len(unread)} of {total} release-note pages could not be read, '
+                   'so the platforms listed as unread below were not checked. Re-run once the pages are reachable.\n'
+                   if unread else '')
         out = ROOT / 'updates' / f'{date.today():%Y-%m-%d}.md'
         out.parent.mkdir(exist_ok=True)
-        out.write_text(f'# Update check, {date.today():%d/%m/%Y}\n\nRelease-note entries since {since:%d/%m/%Y} that name a feature or menu item the course teaches. '
+        out.write_text(f'# Update check, {date.today():%d/%m/%Y}\n' + warning
+                       + f'\nRelease-note entries since {since:%d/%m/%Y} that name a feature or menu item the course teaches. '
                        'For each: confirm on screen, then edit the fact in this pull request (value, `source`, `checked`, change-log line) '
                        'or note that nothing changed.\n' + '\n'.join(lines) + '\n', encoding='utf-8')
         print('wrote', out.relative_to(ROOT))

@@ -2,6 +2,22 @@
 
 All notable changes to this skill. Format follows Keep a Changelog. Newest first.
 
+## [0.3.0] - 2026-12-11
+
+### Changed
+- Shipped as a plugin from the AIRE marketplace repository instead of an uploaded skill, so a push to the default branch updates every trainer.
+- The whole course travels with the plugin at `${CLAUDE_PLUGIN_ROOT}/course`: layers, facts, templates, fonts and the 40 screenshots. No clone and no repository access. The Connector check's repository step is replaced by a working-folder step, because the plugin folder is managed by the sync and must not be written to.
+- Builds go to `engagements/<deck>/` under the trainer's working folder, never inside the plugin.
+
+## [0.2.1] - 2026-12-11
+
+### Fixed
+- `updates` reported a false all-clear. `sources/update_check.py` counted only flagged entries, so a run where every vendor page failed printed `0 flagged` and wrote no report. It now prints `INCOMPLETE: <n> of <m> release-note pages could not be read`, lists each one, writes the report with that warning at the top, and raises a GitHub annotation in the weekly workflow.
+- A malformed release-note feed crashed the whole run, because parsing sat outside the error handling. A feed that cannot be parsed is now reported like an unreachable page, and the other platforms still get checked.
+
+### Added
+- Connector check: the repository setup a trainer needs when the skill is installed from the skills library, and a `git pull` before each build.
+
 ## [0.2.0] - 2026-12-07
 
 ### Added
