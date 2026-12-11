@@ -49,15 +49,19 @@ Change the course in these files, never in a built deck: every deck is rebuilt f
 
 ## Installing it
 
-This repository is a plugin marketplace. Trainers do not clone it.
+Trainers upload 1 file. They do not clone this repository.
 
-1. An Owner adds it once: **Organization settings > Plugins & skills > Add > Sync from GitHub**, pointing at this repository.
-2. On the **Marketplaces** tab, turn on **Sync automatically**, which needs a webhook on the repository.
-3. On **Inventory**, set the plugin's **Default access** to **Installed by default** or **Required**.
+1. Build the package: `python tools/build_skill.py`. It writes `dist/training-deck-builder-v<version>.zip`, with the whole course inside it at `course/`.
+2. In claude.ai: **Customize > Skills > + > Create skill > Upload a skill**, and choose that zip.
+3. To give it to someone else, use **Share** on the skill, or ask an owner to provision it for the organisation.
 
-Every trainer then has the skill and the whole course, and a push to the default branch updates them. Synced plugins cannot be rolled back from the admin page, so fix forward in the repository and re-sync.
+That is everything. The skill finds the course beside its own `SKILL.md`, so there is no clone, no repository access and no setup beyond Python with `python-pptx`, `PyYAML` and `lxml`.
 
-Decks are written to `engagements/<deck>/` in the trainer's own working folder, never inside the plugin.
+`python tools/build_skill.py --lean` writes a 27KB package without the course, for anyone who already works from a clone. With that one, set `AIRE_COURSE` to the folder holding `101.md` or work inside the clone.
+
+Updating a trainer means building a new package and uploading it as a new version. The `.claude-plugin/` manifests are left in place for the day an owner wants to sync this repository as a marketplace instead, which updates everyone on a push.
+
+Decks are written to `engagements/<deck>/` in the trainer's own working folder, never inside the skill.
 
 ## Building a deck
 

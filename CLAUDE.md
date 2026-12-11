@@ -4,7 +4,7 @@ Markdown course layers in, branded training decks out. Start with `README.md`, t
 
 ## Layout
 
-This repository is the plugin. The marketplace serves it from the default branch, so a push updates every trainer.
+This repository builds the skill package trainers upload. `python tools/build_skill.py` writes `dist/` with the whole course inside the skill, so a trainer uploads 1 file and needs no clone. The `.claude-plugin/` manifests stay for the day an owner syncs this repository as a marketplace instead.
 
 | Path | Holds |
 |---|---|
@@ -13,7 +13,7 @@ This repository is the plugin. The marketplace serves it from the default branch
 | `course/` | The whole course: `101.md`, `201.md`, `sources/`, `templates/`, `examples/`, `docs/` and `updates/` |
 | `tools/` | `build_skill.py` and `lint_content.py` |
 
-Trainers build into `engagements/<deck>/` in their own working folder. Nothing is written inside the plugin, which the sync manages.
+Trainers build into `engagements/<deck>/` in their own working folder. Nothing is written inside the skill or `course/`: an upgrade replaces both.
 
 ## Where things stand
 

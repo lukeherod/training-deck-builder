@@ -2,7 +2,7 @@
 name: training-deck-builder
 description: Builds AIRE AI 101 and 201 training decks (.pptx) on Claude, ChatGPT, Copilot or Gemini, and their screenshots, release-note checks and workbooks. Use for any client training deck.
 metadata:
-  version: 0.3.0
+  version: 0.4.0
   category: DELIVERY
   owner: luke
 dependencies:
@@ -41,8 +41,14 @@ Routing:
 Before starting, check what is available and say what will be skipped:
 
 - **Python with python-pptx, PyYAML and lxml (required).** `<python>` below means `.venv/bin/python` when it exists, otherwise `python3`. Missing packages: `<python> -m pip install -r <course>/requirements.txt`. Without Python, stop: nothing can be built.
-- **Course content (bundled).** This plugin carries the whole course. `<course>` below means `${CLAUDE_PLUGIN_ROOT}/course` when this is installed as a plugin, or `course/` when working in the repository. It holds `101.md`, `201.md`, `sources/`, `templates/`, `examples/` and `docs/`. Nothing needs cloning and no repository access is needed. The content updates when the plugin updates.
-- **Working folder (required).** The plugin folder is managed by the sync and must not be written to. Build into `engagements/<deck>/` under the folder the trainer is working in, never under `<course>`.
+- **Course content (required, normally bundled).** `<course>` is the folder holding `101.md`, `201.md`, `sources/`, `templates/`, `examples/` and `docs/`. Find it in this order, and say which one you used:
+  1. `$AIRE_COURSE`, if it is set.
+  2. `course/` beside this SKILL.md. The packaged skill carries the whole course here, so this is the normal case and nothing needs cloning.
+  3. `${CLAUDE_PLUGIN_ROOT}/course`, when the skill arrived inside a plugin.
+  4. `course/` or the repository root in the folder the trainer is working in, for anyone working from a clone.
+
+  If none of those has `101.md`, stop and say so: the course content is missing, and the trainer either sets `AIRE_COURSE` to the folder that holds it or reinstalls the skill from a package that includes it. Do not rebuild the course from memory and do not carry on with a partial one.
+- **Working folder (required).** `<skill>` below is the folder holding this SKILL.md. Treat it and `<course>` as read only: an upgrade replaces them. Build into `engagements/<deck>/` under the folder the trainer is working in, never under `<skill>` or `<course>`.
 - **Web access (optional).** The build's release-note check and `updates` read vendor pages. On a Mac set `export SSL_CERT_FILE=$(<python> -c "import certifi;print(certifi.where())")` first, or every fetch fails with `CERTIFICATE_VERIFY_FAILED`.
 - **Claude in Chrome (optional).** Takes screenshots in the trainer's own signed-in Chrome. Without it, `screenshots` uses `templates/capture_screenshots.py`. ChatGPT's release notes are read in the built-in browser pane (`reference/updates.md`).
 - **Google Drive (optional).** Reads `client.md` and engagement files from the Drive folder. Without it, ask the trainer to paste them.
@@ -89,7 +95,7 @@ Show the agenda and wait for a yes before writing the spec:
 Write `engagements/<deck>/deck.json` (generic decks: `engagements/generic-<platform>-<level>/deck.json`). Follow `reference/writing-the-spec.md` and the field rules in `reference/spec-format.md`. Then:
 
 ```
-<python> ${CLAUDE_PLUGIN_ROOT}/skills/training-deck-builder/scripts/check_spec.py engagements/<deck>/deck.json engagements/<deck>/client.md <platform> <101|201>
+<python> <skill>/scripts/check_spec.py engagements/<deck>/deck.json engagements/<deck>/client.md <platform> <101|201>
 ```
 
 Fix every ERROR. Read every warning and fix the ones that are mistakes.

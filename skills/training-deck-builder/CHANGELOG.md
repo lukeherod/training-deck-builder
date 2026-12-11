@@ -2,6 +2,13 @@
 
 All notable changes to this skill. Format follows Keep a Changelog. Newest first.
 
+## [0.4.0] - 2026-12-11
+
+### Changed
+- Installed as a skill, not a plugin. The packaged skill carries the whole course at `course/` beside `SKILL.md`, so a trainer uploads 1 file and builds straight away, with no clone and no repository access.
+- The Connector check finds the course in a set order (`$AIRE_COURSE`, `course/` beside the skill, `${CLAUDE_PLUGIN_ROOT}/course`, then the working folder) and says which one it used. If none holds `101.md` it stops and says the course is missing, rather than carrying on with a partial one.
+- `tools/build_skill.py` writes the course into the zip. `--lean` leaves it out for anyone working from a clone.
+
 ## [0.3.0] - 2026-12-11
 
 ### Changed

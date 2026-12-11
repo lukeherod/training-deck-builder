@@ -103,13 +103,21 @@ def main(argv):
     print(f"{SKILL.name} {version}: meets the skills-library rules")
     if "--check" in argv:
         return
-    out = ROOT / "dist" / f"{SKILL.name}-v{version}.zip"
+    lean = "--lean" in argv  # --lean leaves the course out: the trainer then needs a clone or AIRE_COURSE
+    out = ROOT / "dist" / f"{SKILL.name}-v{version}{'-lean' if lean else ''}.zip"
     out.parent.mkdir(exist_ok=True)
+    n = 0
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
         for p in sorted(SKILL.rglob("*")):
             if p.is_file() and "__pycache__" not in p.parts:
-                z.write(p, Path(SKILL.name) / p.relative_to(SKILL))
-    print(f"wrote {out.relative_to(ROOT)} ({out.stat().st_size // 1024} KB)")
+                z.write(p, Path(SKILL.name) / p.relative_to(SKILL)); n += 1
+        if not lean:  # the whole course rides inside the skill, at course/ beside SKILL.md
+            course = ROOT / "course"
+            for p in sorted(course.rglob("*")):
+                if p.is_file() and "__pycache__" not in p.parts and "updates" not in p.relative_to(course).parts:
+                    z.write(p, Path(SKILL.name) / "course" / p.relative_to(course)); n += 1
+    print(f"wrote {out.relative_to(ROOT)} ({out.stat().st_size // 1024} KB, {n} files"
+          f"{', course left out' if lean else ', course included'})")
 
 
 if __name__ == "__main__":
